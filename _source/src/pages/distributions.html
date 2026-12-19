@@ -1,0 +1,65 @@
+<!--meta {"ghost":"Q–Q","lede":"Knowing the <b>distribution</b> tells you everything about the data, and simulations and models need it. Look at it with a <b>histogram</b>; compare two data sets, or data and a theory, with a <b>Q–Q plot</b>: a straight line means the same shape.","meta":["Module 3(c) · Distributions","Midterm Q2"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Midterm Q2 was a Q–Q comparison. The trap: you must <b>sort</b> the data first.</span></li><li><span>Many tests (t-tests, ANOVA, regression) assume normal data. A Q–Q plot is how you check that before you trust the test.</span></li></ul>
+</sec>
+<sec id="approaches" t="Two ways to find a distribution">
+<p>Compare your data with a theoretical distribution. Two families of tools:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Approach</th><th>Tools</th><th>Nature</th></tr></thead><tbody>
+<tr><td>Heuristic (visual)</td><td>Histograms, Q–Q plots</td><td>Quick, shows the shape, but subjective</td></tr>
+<tr><td>Goodness-of-fit tests</td><td>Chi-square, Kolmogorov–Smirnov (<a href="workloads.html#goodness-of-fit">workloads page</a>)</td><td>A formal decision at a significance level</td></tr>
+</tbody></table></div>
+<p>Related tasks: are two data sets from the same distribution? Compare histograms, or better, draw a Q–Q plot. Is there a relationship between two variables? Draw a <a href="#scatter">scatter plot</a>.</p>
+</sec>
+<sec id="histograms" t="Histograms, and why cell size is critical">
+<ol class="steps"><li>Divide the range (max − min) into equal cells (bins).</li><li>Count the points in each cell.</li><li>Plot the relative frequency (count ÷ total) for each cell.</li></ol>
+<div class="rule"><div class="eq"><span>k = ⌊1 + log₂ n⌋  (Sturges' rule)</span></div><div class="terms"><div><var>k</var>number of bins</div><div><var>n</var>number of data points</div></div></div>
+<p>The bin count grows with the log of n: doubling the data adds one bin. Guideline: if any cell has fewer than five observations, make the cells larger or use variable-width cells.</p>
+<fig k="hist_bins" cap="The same 12 values with two cell widths. Width 1 shows one hump; width 0.5 shows empty cells and spikes. The conclusion about shape depends on the cell size."/>
+<p>With small samples every histogram has thin cells, so the shape depends on where the edges fall. The Q–Q plot uses every point on its own, with no bins: better for small samples.</p>
+</sec>
+<sec id="quantiles" t="Quantiles and the quantile plot">
+<p>Sort the data: x₁ ≤ x₂ ≤ … ≤ x<sub>n</sub>. The i-th value is the quantile at</p>
+<div class="rule"><div class="eq"><span>p<sub>i</sub> = (i − 0.5) / n,  Q(p<sub>i</sub>) = x<sub>i</sub></span></div></div>
+<p>Why − 0.5? Split (0, 1) into n equal pieces; the i-th value “owns” the piece ((i − 1)/n, i/n), and its best point is the middle. Without the 0.5 the largest value would sit at p = 1, where most theoretical quantiles are infinite. Q(p) for other p is found by <b>linear interpolation</b>. A <g k="quantile-plot">quantile plot</g> is Q(p) against p.</p>
+<p>Example (slide 9), n = 10: p = 0.05, 0.15, …, 0.95 and x = 10.5, 24.0, 28.0, 29.0, 34.0, 36.5, 40.3, 44.5, 50.3, 55.3. The p row depends only on n. A steep part of the curve means values far apart; a flat part means crowded values.</p>
+</sec>
+<sec id="qq" t="Q–Q plots: comparing shapes">
+<p>A <g k="qq-plot">Q–Q plot</g> plots (Q₁(p), Q₂(p)): quantiles of data set 1 against those of data set 2 at the same p = (i − 0.5)/n, with n the size of the <b>smaller</b> set. “Equal shape” is the same as “linearly related quantile functions”.</p>
+<div class="box why2"><span class="bt">Why a straight line means “same shape”</span><p>If Y = a + bX, every quantile of Y is a + b × the same quantile of X. The plot is then the line y = a + bx. The slope is the ratio of spreads, the intercept the shift; the shape is unchanged. So a line says “same family, maybe different location and scale”; a curve says “different shape”.</p></div>
+<h3>The midterm question</h3>
+<p>A = 6, 2, 10, 4, 8. Quantiles of B and C were given at q = 0.05, 0.1, 0.2, …, 0.9. Does A follow B or C?</p>
+<ol class="steps"><li><b>Sort A</b>: 2, 4, 6, 8, 10. (Using the original order is the trap.)</li><li>n = 5, so p = (i − 0.5)/5 = <b>0.1, 0.3, 0.5, 0.7, 0.9</b>.</li><li>Read B and C at those p: B = 6, 12, 18, 24, 30; C = 4, 16, 36, 64, 100.</li><li>Compare: B = 3 × A exactly → a straight line. C = A² → a curve.</li></ol>
+<fig k="qq_exam" cap="A against B is a straight line through the origin with slope 3: same shape, three times the scale. A against C bends upward: different shape. So A follows B's distribution."/>
+<p class="ans-final">A has the same distribution shape as B (linear Q–Q plot, B ≈ 3A), not C.</p>
+</sec>
+<sec id="theoretical" t="Data against a theoretical distribution">
+<p>Plot (x<sub>i</sub>, y<sub>(i)</sub>) where y<sub>(i)</sub> is the i-th sorted data value and x<sub>i</sub> = F⁻¹((i − 0.5)/n) is the matching quantile of the theoretical distribution. Roughly linear → the data follow that distribution.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Distribution</th><th>CDF F(x)</th><th>Inverse F⁻¹(u)</th></tr></thead><tbody>
+<tr><td>Exponential (mean a)</td><td>1 − e<sup>−x/a</sup></td><td>−a ln(1 − u)</td></tr>
+<tr><td>Pareto</td><td>1 − x<sup>−a</sup></td><td>1 / (1 − u)<sup>1/a</sup></td></tr>
+<tr><td>Geometric</td><td>1 − (1 − p)<sup>x</sup></td><td>⌈ln u / ln(1 − p)⌉</td></tr>
+</tbody></table></div>
+<p>Slide example: 1,000 values suspected exponential; the Q–Q plot is nearly a perfect line (y = 0.9642x + 0.016, R² = 0.9986), which confirms it. When F⁻¹ has no closed form (the normal), use tables or an approximation; for N(0, 1): x<sub>i</sub> ≈ 4.91 [q<sub>i</sub><sup>0.14</sup> − (1 − q<sub>i</sub>)<sup>0.14</sup>], and for N(μ, σ) use μ + σx<sub>i</sub>.</p>
+<h3>Reading departures from normality</h3>
+<fig k="qq_patterns" cap="Normal Q–Q plot shapes. Dashed line = perfect normal. Ends bending outward = long tails; ends flattening = short tails; one smooth curve = skew."/>
+</sec>
+<sec id="scatter" t="Scatter plots">
+<p>Plot one variable against another to see a relationship (Excel: XY scatter). The slide plots I/O time against CPU time for 20 jobs: the points form <b>three clusters</b>, so there are probably three job types. One correlation over all points would hide that; analyse each class separately. More on <a href="correlation.html">correlation</a>.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Not sorting before a Q–Q plot.</b> Quantiles are sorted values.</p></div><div><p><b>Expecting slope 1.</b> Any straight line means same shape; slope and intercept are just scale and shift.</p></div><div><p><b>Trusting one histogram.</b> Try another cell width before you name a shape.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">quantiles</span><p>Data: 9, 3, 7, 1. Give the quantile levels and values.</p>
+<details><summary>Answer</summary><div class="ans"><p>Sorted 1, 3, 7, 9; n = 4; p = 0.125, 0.375, 0.625, 0.875.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">Sturges</span><p>How many bins for 100 values?</p>
+<details><summary>Answer</summary><div class="ans"><p>1 + log₂ 100 = 1 + 6.64 → 7 bins.</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">Q–Q</span><p>A normal Q–Q plot is straight in the middle but its right end bends up and its left end bends down. What do you conclude?</p>
+<details><summary>Answer</summary><div class="ans"><p>Long tails: more extreme values than a normal predicts. A t-test may be unreliable; consider a rank test.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"In a Q–Q plot of two data sets, a straight line means…","o":["identical values","same shape of distribution","no relationship"],"a":1,"w":"Linearly related quantiles = same shape."},{"q":"With n = 5, the quantile levels are…","o":["0.2, 0.4, 0.6, 0.8, 1.0","0.1, 0.3, 0.5, 0.7, 0.9","0, 0.25, 0.5, 0.75, 1"],"a":1,"w":"(i − 0.5)/n."},{"q":"A Q–Q plot is better than a histogram for…","o":["very large samples only","small samples","categorical data"],"a":1,"w":"No bins, every point used."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 3(c); R. Jain, ch. 12; midterm, Term 261, Q2.</li></ul>
+</sec>

@@ -1,0 +1,61 @@
+<!--meta {"ghost":"2³","lede":"Design of experiments chooses <b>which runs</b> to make so you can isolate each input's effect, see <b>interactions</b>, measure the error, and get the most information for your effort. Learn the words, then the trade-off: full coverage vs a clever subset.","meta":["Module 6(a) · Design of experiments"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>“Design your experiment” is the 20% phase of the term paper, and the course title.</span></li><li><span>A poor design cannot be fixed by statistics afterwards. A good one makes the analysis simple.</span></li></ul>
+</sec>
+<sec id="goals" t="Goals">
+<ol class="steps"><li><b>Isolate</b> the effect of each input variable.</li><li>Determine the effects of <b>interactions</b>.</li><li>Determine the magnitude of the <b>experimental error</b>.</li><li>Obtain <b>maximum information for a given effort</b>.</li></ol>
+<p>The basic idea: expand one-factor ANOVA to m factors.</p>
+</sec>
+<sec id="terms" t="Terminology">
+<div class="tbl-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><g k="response-variable">Response variable</g></td><td>The measured output (dependent variable)</td><td>Total execution time</td></tr>
+<tr><td><g k="factor">Factor</g></td><td>An input you can change (independent variable)</td><td>Cache size, clock rate, bytes sent</td></tr>
+<tr><td><g k="level">Level</g></td><td>A specific value of a factor; continuous or discrete</td><td>32, 64, 128 MB; system type</td></tr>
+<tr><td><g k="replication">Replication</g></td><td>Re-running the whole experiment at the same levels</td><td>3 repetitions per configuration, to measure error</td></tr>
+<tr><td><g k="interaction">Interaction</g></td><td>The effect of one factor depends on the level of another</td><td>More memory helps only at high multiprogramming</td></tr>
+</tbody></table></div>
+<div class="box ctx"><span class="bt">Context the slides assume</span><p>Two more principles from Montgomery: <b>randomization</b> (run configurations in random order so drift and warm-up do not line up with a factor) and <b>blocking</b> (group runs by a nuisance factor, such as the machine, and compare within groups; pairing is the simplest block). Both protect internal validity.</p></div>
+</sec>
+<sec id="ofat" t="Why not one factor at a time?" deep>
+<p>Changing one factor while holding the others fixed (OFAT) is intuitive, but it cannot see interactions: if memory only matters at high load, OFAT at low load says “memory does nothing”. A factorial design varies factors together, so every run informs every effect, and interactions become measurable.</p>
+</sec>
+<sec id="full-vs-pairwise" t="Full coverage vs pairwise coverage">
+<p>Example: test deployment configurations with three two-valued parameters: browser (Chrome A, Safari B), OS (iOS J, Android K), content (HTML5 Y, JavaScript Z).</p>
+<ul><li><b>All combinations</b>: 2³ = 8 test configurations.</li><li><b>All pairwise interaction elements</b>: C(3, 2) × 2 × 2 = 12 pairs (AJ, AK, BJ, BK, AY, AZ, BY, BZ, JY, JZ, KY, KZ).</li><li>One configuration, say A-J-Y, covers 3 of the 12 pairs (AJ, AY, JY).</li></ul>
+<div class="tbl-wrap"><table><thead><tr><th>Tests added</th><th>New pairs covered</th><th>Degree-2 coverage</th></tr></thead><tbody>
+<tr><td>A J Y</td><td>AJ, AY, JY</td><td>3/12 = 25%</td></tr>
+<tr><td>A K Z</td><td>AK, AZ, KZ</td><td>6/12 = 50%</td></tr>
+<tr><td>B J Z</td><td>BJ, BZ, JZ</td><td>9/12 = 75%</td></tr>
+<tr><td>B K Y</td><td>BK, BY, KY</td><td>12/12 = 100%</td></tr>
+</tbody></table></div>
+<p class="ans-final">4 tests cover every pair, instead of 8 for every combination.</p>
+<p>The gain grows fast: a system with 61 parameters (29 with 2 values, 17 with 3, 15 with 4) has 2²⁹ × 3¹⁷ × 4¹⁵ ≈ 7.4 × 10²⁵ combinations; pairwise needs <b>41 tests</b>. The price: three-way and higher interactions are not covered.</p>
+</sec>
+<sec id="orthogonal" t="Building tests from ±1 tables">
+<p>Map each two-valued parameter to −1 and +1. A complete table for k base factors has 2<sup>k</sup> rows; extra columns are products of base columns.</p>
+<div class="tbl-wrap"><table><thead><tr><th>A</th><th>B</th><th>C = A·B</th></tr></thead><tbody>
+<tr><td>−1</td><td>−1</td><td>1</td></tr><tr><td>−1</td><td>1</td><td>−1</td></tr><tr><td>1</td><td>−1</td><td>−1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>4 tests cover all pairs of up to <b>3</b> two-valued parameters (A, B, C = AB). With 8 rows (A, B, C and D = AB, E = AC, F = BC, G = ABC), 8 tests handle up to <b>7</b> two-valued parameters. Every pair of columns shows each of the four combinations (−−, −+, +−, ++) equally often: the columns are <b>orthogonal</b>. This is the same table used for <a href="fractional-factorial.html">fractional factorial designs</a>.</p>
+</sec>
+<sec id="choose" t="Choosing a design">
+<div class="tbl-wrap"><table><thead><tr><th>Situation</th><th>Design</th><th>Page</th></tr></thead><tbody>
+<tr><td>One factor, several levels</td><td>One-factor ANOVA</td><td><a href="one-factor-anova.html">→</a></td></tr>
+<tr><td>Two or a few factors, need interactions</td><td>Full factorial with replication</td><td><a href="factorial-anova.html">→</a></td></tr>
+<tr><td>Many factors, want the important ones</td><td>n2<sup>m</sup> screening (two levels each)</td><td><a href="two-level-designs.html">→</a></td></tr>
+<tr><td>Many factors, few runs, high-order interactions negligible</td><td>2<sup>k−p</sup> fractional factorial</td><td><a href="fractional-factorial.html">→</a></td></tr>
+<tr><td>Configuration testing</td><td>Pairwise (combinatorial) coverage</td><td>this page</td></tr>
+</tbody></table></div>
+<div class="box paper"><span class="bt">In your paper</span><p>Give a design matrix: factors, levels, response metrics, replicates, and total runs. The example paper: 2 split strategies × 2 supervision designs × 30 seeds = 120 runs, a complete 2 × 2 factorial. <a href="example-paper.html#design">See it</a>.</p></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">terms</span><p>You test a web server with thread pool size (8, 16, 32) and cache (on, off), measuring throughput, 5 times each. Name the parts.</p>
+<details><summary>Answer</summary><div class="ans"><p>Response: throughput. Factors: pool size (3 levels), cache (2 levels). Replications: 5. Total runs: 3 × 2 × 5 = 30.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">pairs</span><p>How many pairwise interaction elements for 4 two-valued parameters?</p>
+<details><summary>Answer</summary><div class="ans"><p>C(4, 2) × 2 × 2 = 6 × 4 = 24.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Replication is needed to…","o":["measure experimental error","reduce the number of runs","test more levels"],"a":0,"w":"Without it, error and interaction cannot be separated."},{"q":"An interaction means…","o":["two factors are correlated","one factor’s effect depends on another’s level","the response is noisy"],"a":1,"w":"The definition from the slides."},{"q":"Pairwise coverage of 3 two-valued parameters needs at least…","o":["4 tests","8 tests","12 tests"],"a":0,"w":"Each test covers 3 of the 12 pairs."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 6(a) (slides 1–15); D. C. Montgomery, <i>Design and Analysis of Experiments</i>; D. Lilja, ch. 9.</li></ul>
+</sec>

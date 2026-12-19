@@ -1,0 +1,46 @@
+<div class="hero"><div class="crumb"><span class="mono">Reference</span><span class="mono">Course example of a good term paper</span></div><h1>A paper, step by step</h1><p class="lede">Dr. Ahmed shared this paper as an example of a good term paper: Nguyen Van and Ahmed (2026), <i>Evaluating robustness of hierarchical and multi-label requirements classification</i>, Information and Software Technology 198, 108212. Here is how each section uses a topic of the course, so you can copy the <b>structure</b> into your own work.</p></div>
+
+<sec id="map" t="The paper against the term-paper phases">
+<div class="tbl-wrap"><table><thead><tr><th>Phase (weight)</th><th>In the paper</th><th>Course topic</th></tr></thead><tbody>
+<tr><td>Proposal (5%)</td><td>Context and objective: FR/NFR classification is strong for binary tasks but degrades for deep taxonomies, multi-label data and realistic evaluation</td><td><a href="empirical-study.html">study structure</a></td></tr>
+<tr><td>Literature review (25%)</td><td>Comparison framework (5 fields), 2 comparison tables, 9 of 23 papers, 7 gaps</td><td><a href="literature-review.html">reviews</a></td></tr>
+<tr><td>RQs and hypotheses (5%)</td><td>2 gaps → RQ1, RQ2 → H1, H2, with H₀ in a test table</td><td><a href="research-questions.html">RQs</a></td></tr>
+<tr><td>Solution and design (20%)</td><td>Taxonomy, data pipeline, architecture, 2 × 2 factorial, 30 seeds, fixed hyperparameters</td><td><a href="design-basics.html">design</a></td></tr>
+<tr><td>Results (25%)</td><td>Box plots per level, Wilcoxon, Levene, Holm–Bonferroni; H1 not supported, H2 supported (random split)</td><td><a href="p-values.html">p-values</a>, <a href="drawing-conclusions.html">conclusions</a></td></tr>
+<tr><td>Final report</td><td>Threats to validity (4 types), future work, conclusion</td><td><a href="threats-to-validity.html">validity</a></td></tr>
+</tbody></table></div>
+</sec>
+<sec id="framework" t="The comparison framework">
+<p>The review extracts five fields from each study, grouped into two tables:</p>
+<ol class="steps"><li><b>Task/labels</b>: binary FR/NFR, multiclass, multi-label.</li><li><b>Datasets</b> used for training and evaluation.</li><li><b>Taxonomy / label set</b>, recorded as reported.</li><li><b>Pipeline</b>: model family plus protocol (splits/CV, preprocessing, imbalance handling, tuning).</li><li><b>Results</b>: dataset → metrics, keeping the authors' aggregation (macro, micro, weighted).</li></ol>
+<p>Selection: from an initial pool of 23 papers, 9 kept, using three stated criteria (enough reporting for the five fields; direct relevance to FR/NFR classification; reproducible details). That makes it closer to an <b>SLR-inspired</b> review than a fully conventional one: criteria and counts are written down, but there is no validated protocol or second reviewer.</p>
+<p>Analysis then reads <b>across</b> the table: performance falls with task complexity; taxonomies differ; datasets are mostly PROMISE; random k-fold CV dominates; metric reporting is not uniform; significance testing is rare. Each trend becomes a numbered <b>gap</b> (seven in total).</p>
+</sec>
+<sec id="rq" t="From gaps to hypotheses">
+<div class="kv2"><b>RQ1 · gap 3</b><span>How do different data-splitting strategies affect multi-level performance?</span><b>H1</b><span>Grouped, word-count-informed splitting gives more stable, reliable results than random splitting.</span><b>RQ2 · gap 6</b><span>How does the supervision strategy influence performance at different levels?</span><b>H2</b><span>Staged supervision gives better deep-level performance and less depth degradation than joint optimization.</span></div>
+</sec>
+<sec id="design" t="The experiment design">
+<div class="tbl-wrap"><table><thead><tr><th>Element</th><th>Choice</th></tr></thead><tbody>
+<tr><td>Factor 1 (2 levels)</td><td>Data split: random (70–20–10) vs grouped (word-count buckets)</td></tr>
+<tr><td>Factor 2 (2 levels)</td><td>Supervision: staged (teacher-forced) vs joint (end-to-end + consistency)</td></tr>
+<tr><td>Replicates</td><td>30 fixed seeds per configuration (paired across conditions)</td></tr>
+<tr><td>Responses</td><td>Macro-F1 and Micro-F1 at Levels 1–3; depth degradation Δ = Macro-F1<sub>L1</sub> − Macro-F1<sub>L3</sub></td></tr>
+<tr><td>Runs</td><td>2 × 2 × 30 = 120</td></tr>
+<tr><td>Controls</td><td>Identical preprocessing, fixed hyperparameters (with a rationale table), same hardware and software versions, code and logs public</td></tr>
+</tbody></table></div>
+<p>This is a full 2 × 2 factorial design with replication (<a href="factorial-anova.html">factorial designs</a>). Using the same seeds in every condition makes the observations <b>paired</b>.</p>
+</sec>
+<sec id="tests" t="The statistical tests">
+<div class="tbl-wrap"><table><thead><tr><th>Hypothesis</th><th>H₀</th><th>Test and why</th><th>Decision rule</th></tr></thead><tbody>
+<tr><td>H1</td><td>No median or variance difference between random and grouped</td><td>Wilcoxon signed-rank (paired by seed, one-sided, no normality assumed); Levene's test for variance; Holm–Bonferroni</td><td>Support H1 if grouped has a significantly higher median F1 and equal or lower variance after correction</td></tr>
+<tr><td>H2</td><td>No median difference between staged and joint</td><td>Wilcoxon signed-rank (one-sided) on Δ and F1; Holm–Bonferroni</td><td>Support H2 if staged has significantly lower Δ and equal or higher F1</td></tr>
+</tbody></table></div>
+<p>Why these choices: per-seed scores are paired and not assumed normal → signed-rank (<a href="counting-and-ranks.html#signed-rank">paired rank test</a>). “Stability” is about spread → Levene. Many comparisons → family-wise correction at α = 0.05 (<a href="p-values.html#reading">multiple tests</a>). The direction was fixed by the hypotheses before the data: one-sided.</p>
+</sec>
+<sec id="results" t="Reading the results">
+<ul><li><b>H1 not supported.</b> Random splitting gave higher F1 at every level; no Wilcoxon test favoured grouped. Levene differences only at Level 3, where random was also better. The paper says so plainly: a rejected hypothesis is still a result.</li><li><b>Effect size.</b> Gaps were 1–3 F1 points, so grouped splits are “practically competitive”: a harder but fair test, and evidence of robustness to a length shift.</li><li><b>H2 supported under the random split</b> (significant lower Δ, better Micro-F1 at L2–L3), <b>partly</b> under the grouped split (only Micro-F1 at L3 significant after correction).</li><li><b>Macro vs Micro</b> diverging at Level 3 is interpreted: staged supervision helps frequent labels; rare labels stay noisy.</li></ul>
+</sec>
+<sec id="threats" t="Its threats to validity">
+<p>Internal (shared hyperparameters, length shift may carry other covariates), construct (F1 and Δ approximate usefulness; “robustness” only to length), external (one dataset, one taxonomy), statistical conclusion (corrections reduce power; small but significant gaps; seeds share data). Full table on the <a href="threats-to-validity.html#ml-example">validity page</a>.</p>
+<div class="box paper"><span class="bt">What to copy</span><ul><li>A numbered gap list, and RQs that cite the gap numbers.</li><li>A design matrix table and a hypothesis-testing table with H₀, test, justification and decision rule.</li><li>Honest reporting when a hypothesis fails, with effect sizes.</li><li>Threats per type, each tied to a design choice.</li></ul></div>
+</sec>

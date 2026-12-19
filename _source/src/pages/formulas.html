@@ -1,0 +1,58 @@
+<div class="hero"><div class="crumb"><span class="mono">Reference</span></div><h1>Formula sheet</h1><p class="lede">Formulas are provided in the exam, so this page pairs each one with <b>what it means</b> and <b>what moves it</b>: the part that is actually examined.</p></div>
+<sec id="describe" t="Describing data">
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>x̄ = (1/n) Σ x<sub>i</sub></td><td>Equal weights; one outlier moves it</td></tr>
+<tr><td>x̄<sub>H</sub> = n / Σ (1/x<sub>i</sub>)</td><td>For rates: equals total work / total time</td></tr>
+<tr><td>x̄<sub>G</sub> = (Π x<sub>i</sub>)<sup>1/n</sup></td><td>For multiplicative effects; consistent ranking, no physical meaning</td></tr>
+<tr><td>s² = Σ (x<sub>i</sub> − x̄)² / (n − 1)</td><td>n − 1 because the deviations sum to 0</td></tr>
+<tr><td>COV = s / x̄</td><td>Spread relative to the mean; dimensionless</td></tr>
+<tr><td>SIQR = (Q3 − Q1) / 2</td><td>Robust spread; ignores the extreme 25% at each end</td></tr>
+<tr><td>skew = Σ (x<sub>i</sub> − x̄)³ / (n s³)</td><td>Cube keeps the sign: positive = long right tail</td></tr>
+<tr><td>k = ⌊1 + log₂ n⌋</td><td>Histogram bins grow with log n</td></tr>
+<tr><td>q<sub>i</sub> = (i − 0.5) / n</td><td>Quantile level of the i-th <b>sorted</b> value</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="intervals" t="Intervals and sample size">
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>x̄ ∓ z<sub>1−α/2</sub> s/√n  (n ≥ 30)</td><td>Centre ± (confidence) × (standard error); width ∝ z·s/√n</td></tr>
+<tr><td>x̄ ∓ t<sub>1−α/2; n−1</sub> s/√n  (n &lt; 30)</td><td>t &gt; z pays for not knowing σ</td></tr>
+<tr><td>SE = σ/√n</td><td>CLT: ×4 data → ½ the standard error</td></tr>
+<tr><td>n = (z s / (e x̄))²</td><td>n ∝ s², ∝ 1/e², ∝ z²</td></tr>
+<tr><td>p ∓ z √(p(1 − p)/n)</td><td>Proportions; needs np ≥ 10 and n(1 − p) ≥ 10</td></tr>
+<tr><td>n = z² p(1 − p) / (e p)²</td><td>Relative error e; drop the p in the denominator for absolute error</td></tr>
+</tbody></table></div>
+<p>Common values: z<sub>0.95</sub> = 1.645 (90% two-sided), z<sub>0.975</sub> = 1.960 (95%), z<sub>0.995</sub> = 2.576 (99%). t<sub>0.95;5</sub> = 2.015, t<sub>0.95;7</sub> = 1.895, t<sub>0.95;12</sub> = 1.782, t<sub>0.975;8</sub> = 2.306.</p>
+</sec>
+<sec id="tests" t="Tests">
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>Z = (x̄ − μ₀) / (σ/√n)</td><td>Observed distance in units of chance variation</td></tr>
+<tr><td>α = Pr(reject | H₀ true), β = Pr(not reject | H₀ false)</td><td>Lower α → higher β; bigger n → lower both</td></tr>
+<tr><td>p = Pr(statistic this extreme | H₀)</td><td>Reject if p &lt; α</td></tr>
+<tr><td>d̄ ∓ t<sub>n−1</sub> s<sub>d</sub>/√n</td><td>Paired: one-sample CI of the differences</td></tr>
+<tr><td>s = √(s<sub>A</sub>²/n<sub>A</sub> + s<sub>B</sub>²/n<sub>B</sub>)</td><td>Variances add even when means are subtracted</td></tr>
+<tr><td>S<sub>p</sub>² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2)</td><td>Pooled variance, if variances are within 4×</td></tr>
+<tr><td>U₁ = W₁ − n₁(n₁+1)/2; Z = (U₁ − n₁n₂/2)/√(n₁n₂(n₁+n₂+1)/12)</td><td>Rank-sum, normal approximation for n &gt; 8</td></tr>
+<tr><td>C(n, k) = n!/(k!(n−k)!)</td><td>Number of rank splits; exact p = (extreme splits)/C(n, k)</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="anova" t="ANOVA and designs">
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>SST = SSA + SSE; df: kn − 1 = (k − 1) + k(n − 1)</td><td>Between + within</td></tr>
+<tr><td>F = [SSA/(k − 1)] / [SSE/(k(n − 1))]</td><td>Is between-variation larger than noise?</td></tr>
+<tr><td>s<sub>c</sub>² = s<sub>e</sub>² Σ w<sub>j</sub>² / (kn)</td><td>Contrast variance; weights sum to 0</td></tr>
+<tr><td>SST = SSA + SSB + SSAB + SSE; df(SSE) = ab(n − 1)</td><td>n = 1 → SSE = 0: replicate</td></tr>
+<tr><td>SSx = w<sub>x</sub>² / (n 2<sup>m</sup>)</td><td>Two-level designs: contrast squared</td></tr>
+<tr><td>q<sub>x</sub> = Σ y<sub>i</sub> x<sub>i</sub> / 2<sup>k−p</sup>; variation 2<sup>k−p</sup> q²</td><td>Orthogonal columns give each effect directly</td></tr>
+<tr><td>I = ABCD → A = BCD …</td><td>Multiply by the generator; squares vanish; resolution = generator length</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="regression" t="Regression and fitting">
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>b₁ = (Σxy − n x̄ȳ)/(Σx² − n x̄²), b₀ = ȳ − b₁x̄</td><td>Least squares</td></tr>
+<tr><td>R² = 1 − SSE/SST</td><td>Fraction of variation explained</td></tr>
+<tr><td>s<sub>e</sub>² = SSE/(n − 2)</td><td>Two parameters estimated</td></tr>
+<tr><td>b ∓ t<sub>1−α/2; n−2</sub> s<sub>b</sub></td><td>Parameter CI; contains 0 → not significant</td></tr>
+<tr><td>D = Σ (o<sub>i</sub> − e<sub>i</sub>)²/e<sub>i</sub>, df = k − r − 1</td><td>Chi-square goodness of fit</td></tr>
+<tr><td>β̂ = X̄</td><td>MLE of an exponential mean</td></tr>
+</tbody></table></div>
+</sec>

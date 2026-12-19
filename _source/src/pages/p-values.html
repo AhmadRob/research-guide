@@ -1,0 +1,46 @@
+<!--meta {"ghost":"p","lede":"The <b>p-value</b> is the probability of getting a result at least as extreme as yours <b>if H₀ were true</b>. Small p means your data would be surprising under H₀. Rule: if <b>p &lt; α</b>, reject H₀; if p ≥ α, do not.","meta":["Module 5 · the p-value approach","Core of the course"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Almost every paper you will read reports p-values. Most misreadings of research come from misreading p.</span></li><li><span>Dr. Ahmed stresses p and α together: α is the line you draw <b>before</b> the experiment; p is what the data give <b>after</b>.</span></li></ul>
+</sec>
+<sec id="definition" t="What p is, and is not">
+<div class="rule"><div class="eq"><span>p = Pr( a test statistic at least as extreme as observed | H₀ true )</span></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>p is…</th><th>p is not…</th></tr></thead><tbody>
+<tr><td>How surprising the data are, assuming H₀</td><td>The probability that H₀ is true</td></tr>
+<tr><td>A tail area under the H₀ distribution</td><td>The probability the result happened “by chance”</td></tr>
+<tr><td>Compared with α, which you fixed in advance</td><td>The size or importance of the effect</td></tr>
+</tbody></table></div>
+<div class="box ctx"><span class="bt">About the slide wording</span><p>The slide says p describes “how likely it is that your data would have occurred by random chance (i.e., that the null hypothesis is true)”. That is a common shorthand. Strictly: p is the probability of data this extreme <b>given</b> that H₀ is true, not the probability that H₀ is true.</p></div>
+</sec>
+<sec id="picture" t="p against α, in one picture">
+<fig k="pvalue" cap="File example: z = −2.83. The dark tails beyond ±2.83 are the p-value (0.0047). α = 0.05 is the whole shaded area beyond ±1.96. The dark area is inside it, so reject H₀."/>
+<p>Two equivalent rules: “|Z| is beyond the critical value” and “the tail area beyond |Z| is smaller than α” are the same statement, once as a distance on the axis, once as an area. The p-value adds information: it says <b>how far</b> into the rejection region you are, so a reader with a different α can decide for themselves. Two-sided: p = 2 × Pr(Z &lt; −|z|). Excel: p/2 = NORMDIST(−|z|, 0, 1, TRUE).</p>
+<lab w="pvalue"/>
+</sec>
+<sec id="steps" t="The p-value procedure">
+<ol class="steps"><li>State H₀ and H₁.</li><li>Choose α.</li><li>Choose n (larger n → smaller β for the same α).</li><li>Choose the test statistic (Z or t).</li><li>Collect data; compute the statistic.</li><li>Compute the p-value from the statistic.</li><li>Compare: if p ≥ α, do not reject H₀; otherwise reject H₀.</li></ol>
+</sec>
+<sec id="reading" t="Reading p-values in a paper">
+<div class="tbl-wrap"><table><thead><tr><th>Reported</th><th>Say</th></tr></thead><tbody>
+<tr><td>p = 0.003, α = 0.05</td><td>Reject H₀: the difference is statistically significant at 5% (and at 1%).</td></tr>
+<tr><td>p = 0.08, α = 0.05</td><td>Cannot reject H₀ at 5%. Not “no effect”: maybe too little data.</td></tr>
+<tr><td>p = 0.049 vs 0.051</td><td>Practically the same evidence; the 0.05 line is a convention.</td></tr>
+<tr><td>p &lt; 0.001 with a 0.5% gain</td><td>Significant but maybe not important: check the <a href="drawing-conclusions.html">effect size</a>.</td></tr>
+</tbody></table></div>
+<h3>Many tests at once</h3>
+<p>Each test at α = 0.05 has a 5% false-alarm chance. Twenty tests on true null hypotheses produce about one “significant” result by luck. Papers correct for this: <g k="holm">Holm–Bonferroni</g> sorts the p-values and compares the smallest with α/m, the next with α/(m − 1), and so on, keeping the overall (family-wise) error at α. The example paper does exactly this across levels and factors.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>“p = 0.03, so H₀ has a 3% chance of being true.”</b> No: 3% is the chance of such extreme data if H₀ were true.</p></div><div><p><b>Choosing α after seeing p.</b> α is fixed in the design.</p></div><div><p><b>“p = 0.2 proves no difference.”</b> Failing to reject is not proof.</p></div><div><p><b>Small p = big effect.</b> With huge n, tiny effects give tiny p.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">decide</span><p>z = 1.8, two-sided. Reject at α = 0.05? At α = 0.10?</p>
+<details><summary>Answer</summary><div class="ans"><p>p = 2 × (1 − Φ(1.8)) = 2 × 0.036 = 0.072. Not at 0.05; yes at 0.10.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">one vs two</span><p>The same z = 1.8 with a one-sided H₁ (μ &gt; μ₀). Reject at 0.05?</p>
+<details><summary>Answer</summary><div class="ans"><p>p = 0.036 &lt; 0.05 → reject. One-sided tests are more powerful in their direction, which is why the direction must be chosen before seeing the data.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"If p ≥ α…","o":["reject H₀","do not reject H₀","accept H₁"],"a":1,"w":"The data are not surprising enough under H₀."},{"q":"The p-value is computed assuming…","o":["H₁ is true","H₀ is true","nothing"],"a":1,"w":"It is a tail area of the H₀ distribution."},{"q":"Holm–Bonferroni is used to…","o":["increase power","control false alarms over many tests","compute CIs"],"a":1,"w":"It keeps the family-wise error rate at α."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 5 (slides 15–18); N. Nguyen Van, M. Ahmed (2026), section 4.3 (Holm–Bonferroni).</li></ul>
+</sec>

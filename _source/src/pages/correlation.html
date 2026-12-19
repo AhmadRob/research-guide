@@ -1,0 +1,33 @@
+<!--meta {"ghost":"r","lede":"Correlation measures whether, and how strongly, two variables move together, from −1 to +1. It never proves that one <b>causes</b> the other: a third factor may drive both. Pick the coefficient that fits your data types.","meta":["Module 8 · Correlation"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>“Correlation does not imply causation” is a threat-to-validity argument you will use in every paper.</span></li><li><span>Choosing Pearson for ordinal data, or for data with outliers, is a common review comment.</span></li></ul>
+</sec>
+<sec id="what" t="Correlation and causation">
+<p><g k="correlation">Correlation</g> determines whether, and to what degree, a relationship exists between two or more quantitative variables. Its strength is the <b>coefficient of correlation</b>, from −1 to +1: positive, negative or none (height and weight are usually positively correlated).</p>
+<fig k="correlation" cap="Magnitude and direction: −1 strong negative, 0 no relationship, +1 strong positive."/>
+<p><g k="causation">Causation</g> means a change in the input directly causes a change in the output through some process in the system. A strong linear causal relationship will often produce a high correlation. But a high correlation does not mean one variable causes the other: both may be influenced by a <b>third factor</b>. Be cautious: correlation does not imply causation.</p>
+<div class="box ctx"><span class="bt">Example</span><p>Across servers, memory size and response time are negatively correlated. Is memory the cause? Maybe: but newer servers also have faster CPUs and disks. Age is a third factor. Only an experiment that changes memory alone, holding the rest fixed, shows the causal effect.</p></div>
+</sec>
+<sec id="which" t="Which coefficient?">
+<div class="tbl-wrap"><table><thead><tr><th>Measure</th><th>Data</th><th>Measures</th><th>Notes</th></tr></thead><tbody>
+<tr><td><b>Pearson's r</b></td><td>Two continuous variables</td><td>Linear relationship</td><td>Sensitive to outliers; assumes roughly normal data</td></tr>
+<tr><td><b>Spearman's ρ</b></td><td>Ranks (ordinal or continuous)</td><td>Monotonic relationship</td><td>Robust to non-normality and outliers</td></tr>
+<tr><td><b>Kendall's τ</b></td><td>Ordinal, small samples, many ties</td><td>Monotonic, from concordant/discordant pairs</td><td></td></tr>
+<tr><td>Point-biserial</td><td>Continuous vs binary (0/1)</td><td></td><td>A special case of Pearson's r</td></tr>
+<tr><td>Phi (φ)</td><td>Binary vs binary (2 × 2 table)</td><td></td><td>Pearson's r with both coded 0/1</td></tr>
+<tr><td>Cramér's V</td><td>Categorical vs categorical (r × c)</td><td>Strength of association</td><td>Based on chi-square</td></tr>
+</tbody></table></div>
+<p>Rule of thumb: Pearson → linear continuous; Spearman or Kendall → ordinal or monotonic; point-biserial, phi, Cramér's V → binary or categorical. In simple regression, R² equals r².</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">choose</span><p>You correlate users' Likert ratings (1–5) with their task completion time. Which coefficient?</p>
+<details><summary>Answer</summary><div class="ans"><p>Spearman's ρ (or Kendall's τ, with many ties): the ratings are ordinal.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">cause</span><p>Projects with more code reviews have fewer bugs (r = −0.7). Can you say reviews cause fewer bugs?</p>
+<details><summary>Answer</summary><div class="ans"><p>No. Mature teams may both review more and write fewer bugs. You need a controlled experiment, or at least control for team experience.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"r = −0.95 means…","o":["no relationship","a strong negative relationship","a weak one"],"a":1,"w":"Close to −1."},{"q":"Two binary variables: use…","o":["Phi","Pearson on raw text","Spearman"],"a":0,"w":"Phi for a 2 × 2 table."},{"q":"A high correlation proves causation…","o":["always","never by itself","when r > 0.9"],"a":1,"w":"A third factor may drive both."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 8 (slides 23–25).</li></ul>
+</sec>

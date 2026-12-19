@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula sheet · Research.guide</title>
+<meta name="claude:search" content="A free multi-page study guide to research methods and experiment design in computing: confidence intervals, alpha, p-values, hypothesis tests, experimental design, regression and threats to validity, with charts, interactive tools, a solved midterm, practice and a glossary. Minimal off-white and violet design like a modern field guide or textbook.">
+<meta name="description" content="Every formula of the course on one page, each with what it means and what moves it.">
+<meta property="og:title" content="Formula sheet · Research.guide"><meta property="og:description" content="Every formula of the course on one page, each with what it means and what moves it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('rg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Research<em>.</em>guide</b><span class="mono">research methods, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="midterm.html">Midterm, solved</a><a href="which-method.html">Which method?</a><a href="example-paper.html">A paper, step by step</a><a href="formulas.html" aria-current="page">Formula sheet</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Doing research</h4><ul><li><a href="research-and-science.html">Research and experimental CS</a></li><li><a href="empirical-study.html">Anatomy of an empirical study</a></li><li><a href="literature-review.html">Literature reviews and SLRs <span class="star" title="Exam focus">★</span></a></li><li><a href="research-questions.html">Research questions and hypotheses <span class="star" title="Exam focus">★</span></a></li><li><a href="threats-to-validity.html">Threats to validity <span class="star" title="Exam focus">★</span></a></li><li><a href="authorship-and-plagiarism.html">Authorship and plagiarism</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Describing data</h4><ul><li><a href="means.html">Means: which centre?</a></li><li><a href="variability.html">Variability and box plots</a></li><li><a href="distributions.html">Distributions and Q–Q plots <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Uncertainty and decisions</h4><ul><li><a href="errors.html">Errors, accuracy and precision</a></li><li><a href="confidence-intervals.html">Confidence intervals <span class="star" title="Exam focus">★</span></a></li><li><a href="sample-size.html">How many measurements? <span class="star" title="Exam focus">★</span></a></li><li><a href="hypothesis-testing.html">Hypothesis tests, α and β <span class="star" title="Exam focus">★</span></a></li><li><a href="p-values.html">p-values <span class="star" title="Exam focus">★</span></a></li><li><a href="comparing-two.html">Comparing two systems <span class="star" title="Exam focus">★</span></a></li><li><a href="counting-and-ranks.html">Counting and the rank-sum test <span class="star" title="Exam focus">★</span></a></li><li><a href="one-factor-anova.html">One-factor ANOVA and contrasts</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Designing experiments</h4><ul><li><a href="design-basics.html">Experimental design basics <span class="star" title="Exam focus">★</span></a></li><li><a href="factorial-anova.html">Two-factor and m-factor ANOVA</a></li><li><a href="two-level-designs.html">2^m designs and contrasts</a></li><li><a href="fractional-factorial.html">Fractional factorial designs</a></li><li><a href="drawing-conclusions.html">From results to conclusions <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Presenting and modelling</h4><ul><li><a href="presenting-results.html">Presenting results <span class="star" title="Exam focus">★</span></a></li><li><a href="regression.html">Linear regression</a></li><li><a href="correlation.html">Correlation is not causation</a></li><li><a href="workloads.html">Workloads and fitting distributions</a></li></ul></div><p class="note">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="crumb"><span class="mono">Reference</span></div><h1>Formula sheet</h1><p class="lede">Formulas are provided in the exam, so this page pairs each one with <b>what it means</b> and <b>what moves it</b>: the part that is actually examined.</p></div>
+<section class="blk reveal" id="describe"><div class="sh"><span class="mono">01</span><h2>Describing data</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>x̄ = (1/n) Σ x<sub>i</sub></td><td>Equal weights; one outlier moves it</td></tr>
+<tr><td>x̄<sub>H</sub> = n / Σ (1/x<sub>i</sub>)</td><td>For rates: equals total work / total time</td></tr>
+<tr><td>x̄<sub>G</sub> = (Π x<sub>i</sub>)<sup>1/n</sup></td><td>For multiplicative effects; consistent ranking, no physical meaning</td></tr>
+<tr><td>s² = Σ (x<sub>i</sub> − x̄)² / (n − 1)</td><td>n − 1 because the deviations sum to 0</td></tr>
+<tr><td>COV = s / x̄</td><td>Spread relative to the mean; dimensionless</td></tr>
+<tr><td>SIQR = (Q3 − Q1) / 2</td><td>Robust spread; ignores the extreme 25% at each end</td></tr>
+<tr><td>skew = Σ (x<sub>i</sub> − x̄)³ / (n s³)</td><td>Cube keeps the sign: positive = long right tail</td></tr>
+<tr><td>k = ⌊1 + log₂ n⌋</td><td>Histogram bins grow with log n</td></tr>
+<tr><td>q<sub>i</sub> = (i − 0.5) / n</td><td>Quantile level of the i-th <b>sorted</b> value</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="intervals"><div class="sh"><span class="mono">02</span><h2>Intervals and sample size</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>x̄ ∓ z<sub>1−α/2</sub> s/√n  (n ≥ 30)</td><td>Centre ± (confidence) × (standard error); width ∝ z·s/√n</td></tr>
+<tr><td>x̄ ∓ t<sub>1−α/2; n−1</sub> s/√n  (n &lt; 30)</td><td>t &gt; z pays for not knowing σ</td></tr>
+<tr><td>SE = σ/√n</td><td>CLT: ×4 data → ½ the standard error</td></tr>
+<tr><td>n = (z s / (e x̄))²</td><td>n ∝ s², ∝ 1/e², ∝ z²</td></tr>
+<tr><td>p ∓ z √(p(1 − p)/n)</td><td>Proportions; needs np ≥ 10 and n(1 − p) ≥ 10</td></tr>
+<tr><td>n = z² p(1 − p) / (e p)²</td><td>Relative error e; drop the p in the denominator for absolute error</td></tr>
+</tbody></table></div>
+<p>Common values: z<sub>0.95</sub> = 1.645 (90% two-sided), z<sub>0.975</sub> = 1.960 (95%), z<sub>0.995</sub> = 2.576 (99%). t<sub>0.95;5</sub> = 2.015, t<sub>0.95;7</sub> = 1.895, t<sub>0.95;12</sub> = 1.782, t<sub>0.975;8</sub> = 2.306.</p>
+</section>
+<section class="blk reveal" id="tests"><div class="sh"><span class="mono">03</span><h2>Tests</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>Z = (x̄ − μ₀) / (σ/√n)</td><td>Observed distance in units of chance variation</td></tr>
+<tr><td>α = Pr(reject | H₀ true), β = Pr(not reject | H₀ false)</td><td>Lower α → higher β; bigger n → lower both</td></tr>
+<tr><td>p = Pr(statistic this extreme | H₀)</td><td>Reject if p &lt; α</td></tr>
+<tr><td>d̄ ∓ t<sub>n−1</sub> s<sub>d</sub>/√n</td><td>Paired: one-sample CI of the differences</td></tr>
+<tr><td>s = √(s<sub>A</sub>²/n<sub>A</sub> + s<sub>B</sub>²/n<sub>B</sub>)</td><td>Variances add even when means are subtracted</td></tr>
+<tr><td>S<sub>p</sub>² = [(n₁−1)s₁² + (n₂−1)s₂²]/(n₁+n₂−2)</td><td>Pooled variance, if variances are within 4×</td></tr>
+<tr><td>U₁ = W₁ − n₁(n₁+1)/2; Z = (U₁ − n₁n₂/2)/√(n₁n₂(n₁+n₂+1)/12)</td><td>Rank-sum, normal approximation for n &gt; 8</td></tr>
+<tr><td>C(n, k) = n!/(k!(n−k)!)</td><td>Number of rank splits; exact p = (extreme splits)/C(n, k)</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="anova"><div class="sh"><span class="mono">04</span><h2>ANOVA and designs</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>SST = SSA + SSE; df: kn − 1 = (k − 1) + k(n − 1)</td><td>Between + within</td></tr>
+<tr><td>F = [SSA/(k − 1)] / [SSE/(k(n − 1))]</td><td>Is between-variation larger than noise?</td></tr>
+<tr><td>s<sub>c</sub>² = s<sub>e</sub>² Σ w<sub>j</sub>² / (kn)</td><td>Contrast variance; weights sum to 0</td></tr>
+<tr><td>SST = SSA + SSB + SSAB + SSE; df(SSE) = ab(n − 1)</td><td>n = 1 → SSE = 0: replicate</td></tr>
+<tr><td>SSx = w<sub>x</sub>² / (n 2<sup>m</sup>)</td><td>Two-level designs: contrast squared</td></tr>
+<tr><td>q<sub>x</sub> = Σ y<sub>i</sub> x<sub>i</sub> / 2<sup>k−p</sup>; variation 2<sup>k−p</sup> q²</td><td>Orthogonal columns give each effect directly</td></tr>
+<tr><td>I = ABCD → A = BCD …</td><td>Multiply by the generator; squares vanish; resolution = generator length</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="regression"><div class="sh"><span class="mono">05</span><h2>Regression and fitting</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>b₁ = (Σxy − n x̄ȳ)/(Σx² − n x̄²), b₀ = ȳ − b₁x̄</td><td>Least squares</td></tr>
+<tr><td>R² = 1 − SSE/SST</td><td>Fraction of variation explained</td></tr>
+<tr><td>s<sub>e</sub>² = SSE/(n − 2)</td><td>Two parameters estimated</td></tr>
+<tr><td>b ∓ t<sub>1−α/2; n−2</sub> s<sub>b</sub></td><td>Parameter CI; contains 0 → not significant</td></tr>
+<tr><td>D = Σ (o<sub>i</sub> − e<sub>i</sub>)²/e<sub>i</sub>, df = k − r − 1</td><td>Chi-square goodness of fit</td></tr>
+<tr><td>β̂ = X̄</td><td>MLE of an exponential mean</td></tr>
+</tbody></table></div>
+</section>
+<footer class="foot"><p class="credit">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob. Dr. Ahmed's contact (from the syllabus): moataz@kfupm.edu.sa, office 22/302. Not official course material: if this guide and the slides disagree, the slides and the instructor win.</p><div class="links"><a href="index.html">Research.guide</a><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">Old notes</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#describe">Describing data</a><a href="#intervals">Intervals and sample size</a><a href="#tests">Tests</a><a href="#anova">ANOVA and designs</a><a href="#regression">Regression and fitting</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

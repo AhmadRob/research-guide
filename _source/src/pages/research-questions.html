@@ -1,0 +1,48 @@
+<!--meta {"ghost":"H₀","lede":"Pick one gap, ask a clear <b>research question</b>, and turn it into a <b>testable hypothesis pair</b>: a null hypothesis H₀ that your experiment tries to reject, and an alternative H₁ that is the claim you want to support.","meta":["Module 5 · hypotheses","Term paper phase 3"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>The hypothesis decides the experiment: what you vary, what you measure, and which test you run.</span></li><li><span>A vague hypothesis cannot be rejected, so it cannot be tested. That is the most common weakness reviewers point out.</span></li></ul>
+</sec>
+<sec id="gap-to-hypothesis" t="From gap to hypothesis">
+<ol class="steps"><li><b>Select a gap</b> from your literature review, for example “no study controls for requirement length when splitting data”.</li><li><b>Ask a research question</b> about it: “How do different data-splitting strategies affect classification performance?”</li><li><b>State a testable hypothesis</b>: a claim about a measurable quantity, in a direction you can check.</li><li><b>Write the H₀ / H₁ pair</b> and name the metric and the test.</li></ol>
+<p>RQs are questions (“how”, “does”, “to what extent”). Hypotheses are statements that data can refute. One RQ may give several hypotheses, one per metric.</p>
+</sec>
+<sec id="null-and-alternative" t="Null and alternative hypotheses">
+<p>A <g k="hypothesis">hypothesis</g> is an assertion: a tentative assumption about a parameter or a distribution. The <g k="null-hypothesis">null hypothesis H₀</g> is the assumption we set up in order to see if it can be <b>rejected</b>. The <g k="alternative-hypothesis">alternative H₁</g> (also Hₐ) is its opposite. A hypothesis test uses sample data to decide whether H₀ can be rejected; if it is, we conclude H₁.</p>
+<div class="rule"><div class="eq"><span>To <b>establish</b> a claim, put its <b>negation</b> in H₀.</span></div></div>
+<p>Why this way round? The test controls the chance of rejecting a true H₀; that chance is α, kept small (see <a href="hypothesis-testing.html">α and β</a>). So “reject H₀” is a strong statement, while “do not reject H₀” is weak: it may only mean too little data. Put the claim you want to support in H₁, and a rejection gives it strong support.</p>
+<h3>Slide example: bubble sort</h3>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>H₀</th><th>H₁</th></tr></thead><tbody>
+<tr><td>Two-sided</td><td>BS complexity is O(n²)</td><td>BS complexity is not O(n²)</td></tr>
+<tr><td>One-sided</td><td>BS complexity is O(n²)</td><td>BS complexity is more (or less) than O(n²)</td></tr>
+</tbody></table></div>
+<p>Hypotheses can be about one solution (is its mean equal to a value?), two alternatives (is A = B?), or more than two (are all alternatives equal? → <a href="one-factor-anova.html">ANOVA</a>).</p>
+</sec>
+<sec id="writing" t="Writing a good pair">
+<div class="tbl-wrap"><table><thead><tr><th>Weak</th><th>Testable</th></tr></thead><tbody>
+<tr><td>“Our tool is better.”</td><td>H₀: median task time with tool X = median time with tool Y. H₁: median time with X &lt; with Y.</td></tr>
+<tr><td>“Adaptive UIs improve experience.”</td><td>H₀: mean SUS score (adaptive) = mean SUS score (static). H₁: mean SUS (adaptive) &gt; mean SUS (static).</td></tr>
+<tr><td>“Grouped splitting is more reliable.”</td><td>H₀: no difference in median Macro-F1 or variance between random and grouped splits. H₁: grouped gives higher median F1 and equal or lower variance.</td></tr>
+</tbody></table></div>
+<p>A good pair names: the <b>population or system</b>, the <b>metric</b> (the dependent variable), the <b>conditions</b> compared (the independent variable and its levels), the <b>direction</b> (one- or two-sided), and, in your methods section, the <b>test</b> and <b>α</b>.</p>
+<div class="box focus"><span class="bt">Exam focus</span><p>Always write the pair, H₀ and H₁. Decide one-sided vs two-sided <b>before</b> you see the data; choosing after you see which way the data lean doubles your real α.</p></div>
+</sec>
+<sec id="example" t="A real example">
+<p>The example paper (Nguyen Van and Ahmed, 2026) chose two gaps from seven and wrote:</p>
+<div class="kv2"><b>RQ1 (gap 3)</b><span>How do different data-splitting strategies affect multi-level classification performance?</span><b>H1</b><span>Grouped, word-count-informed partitioning gives more stable and reliable results than random splitting (higher, more consistent Macro- and Micro-F1, less degradation across levels).</span><b>RQ2 (gap 6)</b><span>How does the supervision strategy influence performance at different levels?</span><b>H2</b><span>Staged supervision gives better deeper-level performance and less depth degradation than joint optimization.</span></div>
+<p>Its test table then writes each H₀ explicitly (“no median or variance differences between random and grouped”), names the test (Wilcoxon signed-rank, Levene) and the decision rule. The result: H1 was <b>not supported</b>; H2 was supported under the random split. A rejected hypothesis is still a finding.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Putting the claim in H₀.</b> Then “not rejected” is the best you can get, which proves nothing.</p></div><div><p><b>No metric.</b> “Better” must be a measured quantity.</p></div><div><p><b>Saying “we accept H₀”.</b> Say “we could not reject H₀”: absence of evidence is not evidence of absence.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">writing</span><p>Write H₀ and H₁ for “emotion-adaptive replies reduce user frustration compared with static replies”.</p>
+<details><summary>Answer</summary><div class="ans"><p>H₀: mean frustration score (adaptive) = mean frustration score (static). H₁: mean frustration score (adaptive) &lt; mean frustration score (static). One-sided, because the claim has a direction. Name the scale (for example a 1–7 questionnaire) and the test.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">direction</span><p>When is a two-sided H₁ the right choice?</p>
+<details><summary>Answer</summary><div class="ans"><p>When a difference in either direction matters, or when you have no prior reason to expect one direction: “A ≠ B”.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"To establish the claim “A is faster than B”, H₀ should be…","o":["A is faster than B","A and B are equally fast","A is slower than B, always"],"a":1,"w":"Put the negation of the claim in H₀ so that rejection supports the claim strongly."},{"q":"If H₀ is not rejected, you conclude…","o":["H₀ is true","the evidence was not enough to reject H₀","H₁ is true"],"a":1,"w":"Not rejecting never proves H₀."},{"q":"“BS complexity is more than O(n²)” is a…","o":["two-sided alternative","one-sided alternative","null hypothesis"],"a":1,"w":"It names a direction."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 5 (slides 2–4); syllabus, term paper phase 3.</li><li>N. Nguyen Van, M. Ahmed (2026), “Evaluating robustness of hierarchical and multi-label requirements classification”, <i>Information and Software Technology</i> 198, 108212.</li></ul>
+</sec>

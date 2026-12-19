@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Means: which centre? · Research.guide</title>
+<meta name="claude:search" content="A free multi-page study guide to research methods and experiment design in computing: confidence intervals, alpha, p-values, hypothesis tests, experimental design, regression and threats to validity, with charts, interactive tools, a solved midterm, practice and a glossary. Minimal off-white and violet design like a modern field guide or textbook.">
+<meta name="description" content="People want one number for “typical” performance. Choose it with care: the arithmetic mean for times, the harmonic mean for rates, the geometric mean only for multiplicative effects, the median when outliers distort, the mode for categories.">
+<meta property="og:title" content="Means: which centre? · Research.guide"><meta property="og:description" content="People want one number for “typical” performance. Choose it with care: the arithmetic mean for times, the harmonic mean for rates, the geometric mean only for multiplicative effects, the median when outliers distort, the mode for categories.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('rg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Research<em>.</em>guide</b><span class="mono">research methods, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="midterm.html">Midterm, solved</a><a href="which-method.html">Which method?</a><a href="example-paper.html">A paper, step by step</a><a href="formulas.html">Formula sheet</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Doing research</h4><ul><li><a href="research-and-science.html">Research and experimental CS</a></li><li><a href="empirical-study.html">Anatomy of an empirical study</a></li><li><a href="literature-review.html">Literature reviews and SLRs <span class="star" title="Exam focus">★</span></a></li><li><a href="research-questions.html">Research questions and hypotheses <span class="star" title="Exam focus">★</span></a></li><li><a href="threats-to-validity.html">Threats to validity <span class="star" title="Exam focus">★</span></a></li><li><a href="authorship-and-plagiarism.html">Authorship and plagiarism</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Describing data</h4><ul><li><a href="means.html" aria-current="page">Means: which centre?</a></li><li><a href="variability.html">Variability and box plots</a></li><li><a href="distributions.html">Distributions and Q–Q plots <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Uncertainty and decisions</h4><ul><li><a href="errors.html">Errors, accuracy and precision</a></li><li><a href="confidence-intervals.html">Confidence intervals <span class="star" title="Exam focus">★</span></a></li><li><a href="sample-size.html">How many measurements? <span class="star" title="Exam focus">★</span></a></li><li><a href="hypothesis-testing.html">Hypothesis tests, α and β <span class="star" title="Exam focus">★</span></a></li><li><a href="p-values.html">p-values <span class="star" title="Exam focus">★</span></a></li><li><a href="comparing-two.html">Comparing two systems <span class="star" title="Exam focus">★</span></a></li><li><a href="counting-and-ranks.html">Counting and the rank-sum test <span class="star" title="Exam focus">★</span></a></li><li><a href="one-factor-anova.html">One-factor ANOVA and contrasts</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Designing experiments</h4><ul><li><a href="design-basics.html">Experimental design basics <span class="star" title="Exam focus">★</span></a></li><li><a href="factorial-anova.html">Two-factor and m-factor ANOVA</a></li><li><a href="two-level-designs.html">2^m designs and contrasts</a></li><li><a href="fractional-factorial.html">Fractional factorial designs</a></li><li><a href="drawing-conclusions.html">From results to conclusions <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Presenting and modelling</h4><ul><li><a href="presenting-results.html">Presenting results <span class="star" title="Exam focus">★</span></a></li><li><a href="regression.html">Linear regression</a></li><li><a href="correlation.html">Correlation is not causation</a></li><li><a href="workloads.html">Workloads and fitting distributions</a></li></ul></div><p class="note">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">x̄</div><div class="crumb"><span class="mono">Part 2</span><span class="mono">Describing data</span></div><h1>Means: which centre?</h1><p class="lede">People want one number for “typical” performance. Choose it with care: the <b>arithmetic</b> mean for times, the <b>harmonic</b> mean for rates, the <b>geometric</b> mean only for multiplicative effects, the <b>median</b> when outliers distort, the <b>mode</b> for categories.</p><div class="meta"><span class="mono">≈ 6 min read</span><span class="mono">Module 3(a) · Means</span><span class="mono">Lilja ch. 3</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Performance is multidimensional (CPU, I/O, network) and systems are specialized, yet you will be pressured to give one number. Choose the right one and detect wrong ones in others' papers.</span></li><li><span>A wrong mean can reverse a ranking. The geometric-mean example below does exactly that.</span></li></ul>
+</section>
+<section class="blk reveal" id="three-properties"><div class="sh"><span class="mono">02</span><h2>Three properties of data</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Property</th><th>Measures</th></tr></thead><tbody>
+<tr><td><dfn data-g="central-tendency">Central tendency</dfn></td><td>Arithmetic, geometric and harmonic mean; median; mode</td></tr>
+<tr><td>Variability</td><td>Range, IQR, variance, standard deviation, COV, mean absolute deviation (<a href="variability.html">next page</a>)</td></tr>
+<tr><td>Distribution</td><td>The type of distribution (<a href="distributions.html">histograms, Q–Q plots</a>)</td></tr>
+</tbody></table></div>
+<p>“Sample” means the values come from a random process. The value you compute only <b>approximates</b> the true mean, which would need infinitely many measurements.</p>
+</section>
+<section class="blk reveal" id="mean-median-mode"><div class="sh"><span class="mono">03</span><h2>Mean, median, mode</h2></div>
+<div class="rule"><div class="eq"><span>x̄ = E[X] = Σ x<sub>i</sub> p<sub>i</sub> = (1/n) Σ x<sub>i</sub></span></div><div class="terms"><div><var>p<sub>i</sub></var>chance of measuring x<sub>i</sub>; with no other information, 1/n</div><div><var>E[X]</var>expected value, the “first moment”</div></div></div>
+<p>The mean gives equal weight to every value, so <b>one outlier moves it a lot</b>. The <dfn data-g="median">median</dfn> sorts the values and takes the middle one (the mean of the two middle ones if n is even); it resists outliers. The <dfn data-g="mode">mode</dfn> is the most common value; it may not exist or may not be unique (bimodal).</p>
+<div class="tbl-wrap"><table><thead><tr><th>Values</th><th>Mean</th><th>Median</th></tr></thead><tbody>
+<tr><td>10, 20, 15, 18, 16</td><td>15.8</td><td>16</td></tr>
+<tr><td>… plus one more: 200</td><td><b>46.5</b></td><td><b>17</b> = (16 + 18)/2</td></tr>
+</tbody></table></div>
+<p>One value moved the mean from 15.8 to 46.5; the median barely moved. The median gives a more intuitive sense of “typical”.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Use</th><th>When</th></tr></thead><tbody>
+<tr><td>Mean</td><td>The <b>sum</b> of all values is meaningful (total time, total hits). Uses all the information.</td></tr>
+<tr><td>Median</td><td>Outliers or skew; you want what is typical.</td></tr>
+<tr><td>Mode</td><td>Categorical data (file types, error kinds).</td></tr>
+</tbody></table></div>
+<p>The slides' list, with answers: message sizes → mean (or median if skewed); number of cache hits → mean (counts add); execution time → arithmetic mean; MFLOPS, MIPS, bandwidth → harmonic mean (rates); speedup → geometric mean (ratios multiply); cost → mean (median if skewed).</p>
+</section>
+<section class="blk reveal" id="good-mean"><div class="sh"><span class="mono">04</span><h2>What makes a good mean</h2></div>
+<p>The best measure of performance is still <b>execution time</b>. A mean must behave like time: a <b>time</b>-based mean must be directly proportional to total time (time doubles → mean doubles); a <b>rate</b>-based mean must be inversely proportional (time doubles → mean halves). It should also keep the properties of a good metric: linear, reliable, repeatable, easy to use, consistent, independent.</p>
+<p>Setup: n benchmarks with times T<sub>i</sub>, each doing the same work F; the rate is M<sub>i</sub> = F/T<sub>i</sub>.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Mean</th><th>Formula</th><th>For times</th><th>For rates</th></tr></thead><tbody>
+<tr><td>Arithmetic</td><td>(1/n) Σ x<sub>i</sub></td><td>✔ = total time / n</td><td>✘ follows Σ 1/T<sub>i</sub>, not 1/ΣT<sub>i</sub></td></tr>
+<tr><td>Harmonic</td><td>n / Σ (1/x<sub>i</sub>)</td><td>✘</td><td>✔ = total work / total time</td></tr>
+<tr><td>Geometric</td><td>(Π x<sub>i</sub>)<sup>1/n</sup></td><td>✘</td><td>✘</td></tr>
+</tbody></table></div>
+<h3>Harmonic mean for rates: the slide table</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Seconds</th><th>10⁹ FLOPs</th><th>MFLOPS</th></tr></thead><tbody>
+<tr><td>321</td><td>130</td><td>405</td></tr><tr><td>436</td><td>160</td><td>367</td></tr><tr><td>284</td><td>115</td><td>405</td></tr><tr><td>601</td><td>252</td><td>419</td></tr><tr><td>482</td><td>187</td><td>388</td></tr>
+<tr><td><b>2,124</b></td><td><b>844</b></td><td>HM = <b>396</b></td></tr></tbody></table></div>
+<p>Harmonic mean = 5 / (1/405 + 1/367 + 1/405 + 1/419 + 1/388) = 396. Check: total work / total time = 844 × 10⁹ / 2,124 s ≈ 397 MFLOPS. Same answer (up to rounding): the harmonic mean of rates <b>is</b> the overall rate.</p>
+</section>
+<section class="blk reveal" id="geometric"><div class="sh"><span class="mono">05</span><h2>The geometric-mean trap</h2></div>
+<p>Claims for the geometric mean: correct for normalized values (used for SPECmark), good for wide ranges, and it keeps the same ranking whatever system you normalize to. The slides test it:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Benchmark (s)</th><th>Sys 1</th><th>Sys 2</th><th>Sys 3</th></tr></thead><tbody>
+<tr><td>1</td><td>417</td><td>244</td><td>134</td></tr><tr><td>2</td><td>83</td><td>70</td><td>70</td></tr><tr><td>3</td><td>66</td><td>153</td><td>135</td></tr><tr><td>4</td><td>39,449</td><td>33,527</td><td>66,000</td></tr><tr><td>5</td><td>772</td><td>368</td><td>369</td></tr>
+<tr><td>Geometric mean · rank</td><td>587 · 3rd</td><td>503 · 2nd</td><td><b>499 · 1st</b></td></tr>
+<tr><td>Normalized to Sys 1 · rank</td><td>1.00 · 3rd</td><td>0.86 · 2nd</td><td>0.84 · 1st</td></tr>
+<tr><td>Total time · rank</td><td>40,787 · 2nd</td><td><b>34,362 · 1st</b></td><td>66,708 · 3rd</td></tr>
+</tbody></table></div>
+<p>The geometric mean ranks Sys 3 first, whatever the normalization: consistent. But total time, the real cost, ranks Sys 3 <b>last</b>, because benchmark 4 dominates and Sys 3 is twice as slow on it. The geometric mean only sees ratios: a 2× slowdown on a 66,000 s job counts the same as a 2× speedup on a 134 s job. <b>Consistent, but consistently wrong.</b> Its value can be computed but has no physical meaning.</p>
+<div class="box ctx"><span class="bt">Slide typo</span><p>The slide prints Sys 3's total as 66,798. The correct sum is 66,708; the printed mean 13,342 = 66,708/5 confirms it.</p></div>
+<p><b>When the geometric mean is right:</b> when the product is meaningful, that is, multiplicative effects: cache hit ratios over several levels, percentage gains between successive versions, gains across protocol layers. Version 2 is 10% faster, version 3 a further 20%: the total gain is 1.10 × 1.20 = 1.32, and the average per step is √1.32 = 1.149, not 15%.</p>
+</section>
+<section class="blk reveal" id="normalization"><div class="sh"><span class="mono">06</span><h2>Normalize last</h2></div>
+<p>Averaging normalized values gives a number with no physical meaning. <b>First compute the mean</b> of the raw data (the right kind), <b>then normalize</b> by the reference system's mean. Example: A takes 1 s and 100 s; the reference takes 2 s and 50 s. The mean of ratios is (0.5 + 2.0)/2 = 1.25, “A is 25% slower”. Totals: 101 s vs 52 s, A is almost twice as slow.</p>
+</section>
+<section class="blk reveal deep" id="weighted"><div class="sh"><span class="mono">07</span><h2>Weighted means</h2></div>
+<div class="rule"><div class="eq"><span>x̄<sub>A,w</sub> = Σ w<sub>i</sub> x<sub>i</sub>,  x̄<sub>H,w</sub> = 1 / Σ (w<sub>i</sub> / x<sub>i</sub>),  x̄<sub>G,w</sub> = Π x<sub>i</sub><sup>w<sub>i</sub></sup>,  Σ w<sub>i</sub> = 1</span></div></div>
+<p>The plain means assume every measurement is equally important (w<sub>i</sub> = 1/n). Weights express relative importance, for example how often each benchmark runs in the real workload. When work differs a lot between benchmarks, use the weighted harmonic mean with weights proportional to work.</p>
+<p>Measurements can be <b>discrete</b> (counts) or <b>continuous</b> (times); the mean is defined for both, through a sum or an integral.</p>
+</section>
+<section class="blk reveal" id="summary"><div class="sh"><span class="mono">08</span><h2>Which mean? In one table</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Mean</th><th>Use for</th><th>Avoid for</th></tr></thead><tbody>
+<tr><td>Arithmetic</td><td>Times; anything whose sum means something</td><td>Rates</td></tr><tr><td>Harmonic</td><td>Rates (MFLOPS, MIPS, bandwidth)</td><td>Times</td></tr><tr><td>Geometric</td><td>Multiplicative effects</td><td>When time is the measure</td></tr><tr><td>Median</td><td>Skew, outliers</td><td>When totals matter</td></tr><tr><td>Mode</td><td>Categories</td><td>Numbers</td></tr>
+</tbody></table></div>
+<p>Best of all: <b>avoid means if you can</b>; they lose information. Report the distribution too.</p>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">09</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">which mean</span><p>Three links carry 100, 200 and 400 Mb/s. The same file goes over each. What is the right average bandwidth?</p>
+<details><summary>Answer</summary><div class="ans"><p>Rates with equal work → harmonic mean: 3 / (1/100 + 1/200 + 1/400) = 171 Mb/s. (The arithmetic mean, 233, overstates it.)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">outliers</span><p>Response times: 5, 6, 6, 7, 95 ms. Which centre do you report?</p>
+<details><summary>Answer</summary><div class="ans"><p>Median = 6 ms; the mean (23.8) is pulled up by one value. Report the outlier separately.</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">10</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"To summarize execution times, use the…","o":["arithmetic mean","harmonic mean","geometric mean"],"a":0,"w":"It is proportional to total time."},{"q":"The geometric mean ranking is “consistent” because…","o":["it equals total time","normalizing multiplies every system by the same constant","it ignores outliers"],"a":1,"w":"Inside a product, the normalizing values become one common factor."},{"q":"Correct order?","o":["Normalize, then average","Average, then normalize","Either order is fine"],"a":1,"w":"The mean of ratios is not the ratio of means."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">11</span><h2>Sources</h2></div>
+<ul><li>M. Ahmed, ICS 500 slides, Module 3(a); D. Lilja, <i>Measuring Computer Performance</i>, ch. 3.</li><li>A. Abu Alrob, <a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">ICS 500 Study Notes</a> (all slide numbers rechecked).</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="authorship-and-plagiarism.html"><span class="mono">← Previous</span><b>Authorship and plagiarism</b></a><a class="nx" href="variability.html"><span class="mono">Next →</span><b>Variability and box plots</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob. Dr. Ahmed's contact (from the syllabus): moataz@kfupm.edu.sa, office 22/302. Not official course material: if this guide and the slides disagree, the slides and the instructor win.</p><div class="links"><a href="index.html">Research.guide</a><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">Old notes</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#three-properties">Three properties of data</a><a href="#mean-median-mode">Mean, median, mode</a><a href="#good-mean">What makes a good mean</a><a href="#geometric">The geometric-mean trap</a><a href="#normalization">Normalize last</a><a href="#weighted" class=deep>Weighted means</a><a href="#summary">Which mean? In one table</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

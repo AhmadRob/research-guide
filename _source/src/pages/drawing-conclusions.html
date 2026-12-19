@@ -1,0 +1,40 @@
+<!--meta {"ghost":"∴","lede":"A test result is input to a decision, not the decision. Rejecting H₀ says there <b>is</b> a difference, not that it is <b>large</b>, <b>general</b> or <b>causal</b>. Not rejecting says nothing about H₀ being true. Interpret with <b>effect size</b> and <b>validity</b> in view.","meta":["Module 6(b) · drawing conclusions","Wohlin et al."]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>This is “how to interpret your data”, which Dr. Ahmed lists next to design and presentation.</span></li><li><span>Your results section (25% of the term paper) is judged on whether its claims match its evidence.</span></li></ul>
+</sec>
+<sec id="if-rejected" t="If H₀ is rejected">
+<p>You may draw conclusions about the influence of the independent variables on the dependent ones, <b>given that the experiment is valid</b>. Before generalizing, consider <a href="threats-to-validity.html">external validity</a>: you can only generalize to environments similar to the experimental setting.</p>
+</sec>
+<sec id="if-not" t="If H₀ is not rejected">
+<p>You cannot draw conclusions about the independent variables' influence. All you have shown is that there is no <b>statistically significant</b> difference between the treatments. Not rejecting H₀ does <b>not</b> mean H₀ is true: there may be design problems, real threats to validity, or too few samples (low power).</p>
+</sec>
+<sec id="practical" t="Statistical vs practical significance">
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Practically important</th><th>Not practically important</th></tr></thead><tbody>
+<tr><td><b>Statistically significant</b></td><td>The best case: report it</td><td>Method X is 2% more cost-effective than Y with high significance, but switching costs more than it saves</td></tr>
+<tr><td><b>Not significant</b></td><td>Lessons may still matter; a lower significance may be acceptable if the stakes are high</td><td>Nothing to report beyond the null result</td></tr>
+</tbody></table></div>
+<p>So always report the <g k="effect-size">effect size</g> (how big the difference is: a mean difference with its CI, a percentage, or a standardized measure) next to the p-value, and base recommendations on it.</p>
+<div class="box paper"><span class="bt">In your paper</span><p>The example paper does this: grouped splitting lost by only 1–3 F1 points, so it concludes grouped splits are “practically competitive rather than unusable”, and notes that some significant differences are too small to matter in practice.</p></div>
+</sec>
+<sec id="causation" t="Correlation is not causation">
+<p>A significant correlation between A and B does not, in general, show that A causes B. A third factor C may cause both. To claim causation, the study must establish the principles from Module 1: correlation, <b>temporal order</b> (cause before effect), and a testable theory, ideally with the cause manipulated in a controlled experiment. More on the <a href="correlation.html">correlation page</a>.</p>
+</sec>
+<sec id="decision" t="From conclusion to decision">
+<p>Conclusions are input to a decision: adopt a new method in future projects, or run more experiments. Take care when acting on results; the experiment should be <b>one factor</b> in the decision process, alongside cost, risk and other evidence.</p>
+<h3>A checklist for a results paragraph</h3>
+<ol class="steps"><li>Restate the hypothesis and the test, with α.</li><li>Give the estimate with its interval, and the p-value.</li><li>Decide: reject or not reject H₀, in words.</li><li>Give the effect size and say whether it matters in practice.</li><li>Name the main threat that limits the claim.</li></ol>
+<p class="ans-final">“Staged supervision reduced depth degradation (median Δ 0.33 vs 0.37; Wilcoxon one-sided p = 0.002, Holm-corrected; α = 0.05). We reject H₀. The gain is about 4 F1 points at Level 3, meaningful for rare labels. The result holds for one dataset and a length-based shift only.”</p>
+<p class="mono">(Illustrative numbers.)</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">interpret</span><p>n = 10,000 users; the new UI cuts task time from 41.2 s to 41.0 s, p &lt; 0.001. Recommend it?</p>
+<details><summary>Answer</summary><div class="ans"><p>Statistically significant, practically tiny (0.5%). Recommend only if switching is nearly free; the huge n made a trivial effect significant.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">interpret</span><p>Six participants, no significant difference. Can you say the tools are equally good?</p>
+<details><summary>Answer</summary><div class="ans"><p>No. With six participants power is low; a real difference could easily be missed (Type II). Say “no significant difference was found” and report the CI.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Before generalizing a significant result, check…","o":["construct validity only","external validity","the p-value again"],"a":1,"w":"You can only generalize to similar settings."},{"q":"A statistically significant result is always…","o":["practically important","not necessarily practically important","causal"],"a":1,"w":"Look at the effect size."},{"q":"Not rejecting H₀ means…","o":["H₀ is true","no significant difference was shown","H₁ is false"],"a":1,"w":"It may be a power problem."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 6(b) (slides 28–31); C. Wohlin et al., <i>Experimentation in Software Engineering</i>, ch. on interpretation.</li></ul>
+</sec>

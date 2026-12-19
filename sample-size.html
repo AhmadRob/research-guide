@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many measurements? · Research.guide</title>
+<meta name="claude:search" content="A free multi-page study guide to research methods and experiment design in computing: confidence intervals, alpha, p-values, hypothesis tests, experimental design, regression and threats to validity, with charts, interactive tools, a solved midterm, practice and a glossary. Minimal off-white and violet design like a modern field guide or textbook.">
+<meta name="description" content="How many runs do you need? Fix the confidence and the precision you want, estimate the spread with a small pilot, then solve the interval formula for n. Precision is expensive: n grows with the square of what you ask for.">
+<meta property="og:title" content="How many measurements? · Research.guide"><meta property="og:description" content="How many runs do you need? Fix the confidence and the precision you want, estimate the spread with a small pilot, then solve the interval formula for n. Precision is expensive: n grows with the square of what you ask for.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('rg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Research<em>.</em>guide</b><span class="mono">research methods, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="midterm.html">Midterm, solved</a><a href="which-method.html">Which method?</a><a href="example-paper.html">A paper, step by step</a><a href="formulas.html">Formula sheet</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Doing research</h4><ul><li><a href="research-and-science.html">Research and experimental CS</a></li><li><a href="empirical-study.html">Anatomy of an empirical study</a></li><li><a href="literature-review.html">Literature reviews and SLRs <span class="star" title="Exam focus">★</span></a></li><li><a href="research-questions.html">Research questions and hypotheses <span class="star" title="Exam focus">★</span></a></li><li><a href="threats-to-validity.html">Threats to validity <span class="star" title="Exam focus">★</span></a></li><li><a href="authorship-and-plagiarism.html">Authorship and plagiarism</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Describing data</h4><ul><li><a href="means.html">Means: which centre?</a></li><li><a href="variability.html">Variability and box plots</a></li><li><a href="distributions.html">Distributions and Q–Q plots <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Uncertainty and decisions</h4><ul><li><a href="errors.html">Errors, accuracy and precision</a></li><li><a href="confidence-intervals.html">Confidence intervals <span class="star" title="Exam focus">★</span></a></li><li><a href="sample-size.html" aria-current="page">How many measurements? <span class="star" title="Exam focus">★</span></a></li><li><a href="hypothesis-testing.html">Hypothesis tests, α and β <span class="star" title="Exam focus">★</span></a></li><li><a href="p-values.html">p-values <span class="star" title="Exam focus">★</span></a></li><li><a href="comparing-two.html">Comparing two systems <span class="star" title="Exam focus">★</span></a></li><li><a href="counting-and-ranks.html">Counting and the rank-sum test <span class="star" title="Exam focus">★</span></a></li><li><a href="one-factor-anova.html">One-factor ANOVA and contrasts</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Designing experiments</h4><ul><li><a href="design-basics.html">Experimental design basics <span class="star" title="Exam focus">★</span></a></li><li><a href="factorial-anova.html">Two-factor and m-factor ANOVA</a></li><li><a href="two-level-designs.html">2^m designs and contrasts</a></li><li><a href="fractional-factorial.html">Fractional factorial designs</a></li><li><a href="drawing-conclusions.html">From results to conclusions <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Presenting and modelling</h4><ul><li><a href="presenting-results.html">Presenting results <span class="star" title="Exam focus">★</span></a></li><li><a href="regression.html">Linear regression</a></li><li><a href="correlation.html">Correlation is not causation</a></li><li><a href="workloads.html">Workloads and fitting distributions</a></li></ul></div><p class="note">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">n</div><div class="crumb"><span class="mono">Part 3</span><span class="mono">Uncertainty and decisions</span></div><h1>How many measurements?</h1><p class="lede">How many runs do you need? Fix the confidence and the precision you want, estimate the spread with a small <b>pilot</b>, then solve the interval formula for <b>n</b>. Precision is expensive: n grows with the <b>square</b> of what you ask for.</p><div class="meta"><span class="mono">≈ 4 min read</span><span class="prio">★ exam focus</span><span class="mono">Module 4 · number of measurements</span><span class="mono">Midterm Q4</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>Midterm Q4 was entirely about this relationship: which variables you choose, which one follows, and how n reacts.</span></li><li><span>In your paper, “we ran 30 seeds” needs a reason. This is the reason.</span></li></ul>
+</section>
+<section class="blk reveal" id="relationship"><div class="sh"><span class="mono">02</span><h2>The relationship</h2></div>
+<p>Ask for an interval whose half-width is a fraction e of the mean: (c₁, c₂) = ((1 − e) x̄, (1 + e) x̄). Set the CI half-width equal to that:</p>
+<div class="rule"><div class="eq"><span>z<sub>1−α/2</sub> · s / √n = e · x̄  ⟹  n = ( z<sub>1−α/2</sub> · s / (e · x̄) )²</span></div><div class="terms"><div><var>z</var>set by the confidence you want</div><div><var>s, x̄</var>spread and mean, estimated from a pilot</div><div><var>e</var>allowed relative error, e.g. 0.035 for ±3.5%</div><div><var>n</var>the answer</div></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>Variable</th><th>Role when you design the experiment</th></tr></thead><tbody>
+<tr><td>Confidence (z), precision (e)</td><td><b>Independent</b>: you choose them (requirements of the study)</td></tr>
+<tr><td>s, x̄</td><td>Properties of the system; you do not choose them, you <b>estimate</b> them from a pilot</td></tr>
+<tr><td>n</td><td><b>Dependent</b>: it follows from all the others</td></tr>
+</tbody></table></div>
+<p>s/x̄ is the COV, so n = (z × COV / e)². Halve e → 4× n. Double the COV → 4× n. Higher confidence → bigger z → more runs.</p>
+</section>
+<section class="blk reveal" id="chicken-egg"><div class="sh"><span class="mono">03</span><h2>The chicken-and-egg problem</h2></div>
+<p>n depends on x̄ and s, but you need measurements to know them. Solution: run a small <dfn data-g="pilot-study">pilot</dfn>, estimate s and x̄, compute n, then run the real experiment.</p>
+<h3>Slide example</h3>
+<p>Pilot: x̄ = 7.94 s, s = 2.14 s (the disk example). Goal: 90% confidence that the mean is within 7% of the actual mean.</p>
+<ol class="steps"><li>“Within 7%” means the whole interval is 7% wide: ±3.5%, so <b>e = 0.035</b>.</li><li>90% → α = 0.10 → 1 − α/2 = 0.95. (The slide writes “α = 0.90”; it means 1 − α.)</li><li>n = (1.895 × 2.14 / (0.035 × 7.94))² = 212.9 → <b>213 measurements</b>.</li></ol>
+<p class="ans-final">With 213 runs, there is a 90% chance the true mean is within ±3.5% of the measured mean.</p>
+<div class="box ctx"><span class="bt">Context the slides skip</span><p>The formula is written with z, but 1.895 is t<sub>0.95;7</sub> from the 8-run pilot. With z = 1.645 you would get about 161. Using t is the cautious choice. Always round <b>up</b>.</p></div>
+<div class="lab no-print" data-widget="samplesize"></div>
+</section>
+<section class="blk reveal" id="reactions"><div class="sh"><span class="mono">04</span><h2>How n reacts: the midterm reasoning</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Situation</th><th>Consequence</th></tr></thead><tbody>
+<tr><td>Pilot shows a larger spread than expected</td><td>n must <b>increase</b>; n ∝ s², so if s doubles, n × <b>4</b></td></tr>
+<tr><td>You want half the error e</td><td>n × 4</td></tr>
+<tr><td>n is fixed (budget), you want a narrower interval</td><td>Give up <b>confidence</b> (smaller z). A narrower interval you are less sure of.</td></tr>
+<tr><td>You double n</td><td>Width × 1/√2 ≈ 0.71, only 29% narrower</td></tr>
+</tbody></table></div>
+<div class="box focus"><span class="bt">The cost of precision</span><p>Cost grows linearly with n, but precision grows only with √n. Each extra digit of precision (width ÷ 10) costs 100 times the measurements. That is why you aim for the precision you <b>need</b>, not the most you can get.</p></div>
+</section>
+<section class="blk reveal" id="proportions"><div class="sh"><span class="mono">05</span><h2>Number of samples for a proportion</h2></div>
+<div class="rule"><div class="eq"><span>n = z²<sub>1−α/2</sub> · p(1 − p) / (e · p)²</span></div></div>
+<p>OS example: 95% confidence, e = 0.005 (relative), p = 0.1097 → n ≈ 1.25 million interrupts; at one per 10 ms that is <b>3.46 hours</b>.</p>
+<div class="box ctx"><span class="bt">Relative or absolute error?</span><p>Here e is relative: ±0.5% <i>of p</i>, which is ±0.00055 absolute; hence the huge n. If the question means ±0.5 percentage points (absolute 0.005), drop p from the denominator: n = 1.96² × 0.1097 × 0.8903 / 0.005² ≈ 15,000 samples, about 2.5 minutes. Read which one is meant.</p></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">06</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">compute</span><p>Pilot: COV = 0.2. You want 95% confidence within ±2%. How many runs (use z)?</p>
+<details><summary>Answer</summary><div class="ans"><p>n = (1.96 × 0.2 / 0.02)² = 19.6² = 384.2 → 385.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">reason</span><p>You computed n = 100. Your supervisor wants 99% instead of 95%. Roughly how many?</p>
+<details><summary>Answer</summary><div class="ans"><p>n ∝ z²: (2.576/1.96)² = 1.73 → about 173.</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">07</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"If the pilot’s standard deviation doubles, n…","o":["doubles","quadruples","halves"],"a":1,"w":"n ∝ s²."},{"q":"Which variable is the dependent one when planning?","o":["the confidence level","the allowed error","the number of measurements"],"a":2,"w":"You choose confidence and error; n follows."},{"q":"“Within 7%” in the slide example means e = …","o":["0.07","0.035","0.7"],"a":1,"w":"A 7%-wide interval is ±3.5%."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">08</span><h2>Sources</h2></div>
+<ul><li>M. Ahmed, ICS 500 slides, Module 4 (slides 20–24, 33–34); D. Lilja, ch. 4; midterm Q4.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="confidence-intervals.html"><span class="mono">← Previous</span><b>Confidence intervals</b></a><a class="nx" href="hypothesis-testing.html"><span class="mono">Next →</span><b>Hypothesis tests, α and β</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob. Dr. Ahmed's contact (from the syllabus): moataz@kfupm.edu.sa, office 22/302. Not official course material: if this guide and the slides disagree, the slides and the instructor win.</p><div class="links"><a href="index.html">Research.guide</a><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">Old notes</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#relationship">The relationship</a><a href="#chicken-egg">The chicken-and-egg problem</a><a href="#reactions">How n reacts: the midterm reasoning</a><a href="#proportions">Number of samples for a proportion</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

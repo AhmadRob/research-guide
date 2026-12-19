@@ -1,0 +1,74 @@
+<!--meta {"ghost":"CI","lede":"A <b>confidence interval</b> is a range that, with a stated confidence, contains the true mean. It is the course's most important tool: it shows <b>precision</b>, it decides how many runs you need, and it answers “are these two systems different?”.","meta":["Module 4 · Confidence intervals","Midterm Q4, Q5"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Dr. Ahmed: if you leave the course with only a few things, they are <b>confidence intervals, α and p-values</b>.</span></li><li><span>Formulas are given in the exam. What is examined is how the interval <b>reacts</b> to n, s and confidence, and what it <b>means</b>.</span></li><li><span>In your paper, every mean you report should carry an interval (or error bars) so readers can judge it.</span></li></ul>
+</sec>
+<sec id="idea" t="The idea">
+<p>The sample mean x̄ will not equal the true mean μ. A <g k="confidence-interval">confidence interval</g> [c₁, c₂] is chosen so that</p>
+<div class="rule"><div class="eq"><span>Pr(c₁ ≤ μ ≤ c₂) = 1 − α</span></div><div class="terms"><div><var>α</var><g k="significance-level">significance level</g>, e.g. 0.10</div><div><var>(1 − α) × 100%</var><g k="confidence-level">confidence level</g>, e.g. 90%</div></div></div>
+<fig k="ci_tails" cap="The middle area is 1 − α; each tail holds α/2. For 90% confidence, each tail is 5% and the cut-off is 1.645 standard errors."/>
+<h3>What “90% confidence” means</h3>
+<p>μ is fixed; the interval is what changes from experiment to experiment. If you repeated the whole experiment many times, about 90% of the intervals would contain μ. It does <b>not</b> mean “μ is in this interval with probability 0.9”: μ either is or is not. Try it:</p>
+<lab w="coverage"/>
+</sec>
+<sec id="clt" t="Why the normal curve: the CLT">
+<p>The <g k="clt">Central Limit Theorem</g>: if observations are independent and come from the same population with mean μ and standard deviation σ, then for large n the sample mean x̄ is normally distributed with mean μ and standard deviation σ/√n, <b>whatever the shape of the original data</b>.</p>
+<fig k="clt" cap="Raw values are skewed; means of 16 values form a bell centred on μ with spread σ/4."/>
+<p>σ/√n is the <g k="standard-error">standard error</g>: how much x̄ wanders by chance. It shrinks with √n: four times the data halves it.</p>
+</sec>
+<sec id="formulas" t="The two formulas">
+<div class="rule"><div class="eq"><span>x̄ ∓ z<sub>1−α/2</sub> · s/√n</span></div><div class="terms"><div><var>n ≥ 30</var>use z (normal); s is a good estimate of σ</div><div><var>z</var>90% → 1.645 · 95% → 1.960 · 99% → 2.576</div></div></div>
+<div class="rule"><div class="eq"><span>x̄ ∓ t<sub>1−α/2; n−1</sub> · s/√n</span></div><div class="terms"><div><var>n &lt; 30</var>use t with n − 1 degrees of freedom</div><div><var>condition</var>the original variable must be normally distributed</div></div></div>
+<p>Read every interval as: <b>centre</b> (x̄) ± <b>how many standard errors</b> (z or t, set by the confidence) × <b>one standard error</b> (s/√n).</p>
+<fig k="t_vs_z" cap="t has fatter tails than the normal, so t &gt; z and small-sample intervals are wider. For more than 30 degrees of freedom the two are almost the same."/>
+<p>Why wider? With a small sample, s itself is uncertain. t pays for that uncertainty (t<sub>0.95;7</sub> = 1.895 vs z<sub>0.95</sub> = 1.645).</p>
+</sec>
+<sec id="example" t="Worked example: disk write time">
+<p>Eight measurements (s): 8.0, 7.0, 5.0, 9.0, 9.5, 11.3, 5.2, 8.5. Find the 90% CI.</p>
+<ol class="steps"><li>x̄ = 63.5 / 8 = <b>7.94 s</b>; s = <b>2.14 s</b>.</li><li>n = 8 &lt; 30 → t with 7 df. 90% → α = 0.10 → t<sub>0.95;7</sub> = 1.895.</li><li>Half-width = 1.895 × 2.14 / √8 = 1.895 × 0.757 = <b>1.43</b>.</li><li>CI = 7.94 ± 1.43 = <b>(6.5, 9.4) s</b>.</li></ol>
+<p class="ans-final">“With 90% confidence, the true mean write time is between 6.5 and 9.4 s.”</p>
+<p>The interval is ±18% of the mean: wide, because s is large and n is small.</p>
+</sec>
+<sec id="what-moves-it" t="What moves the width">
+<p>Width = 2 × z (or t) × s / √n. Everything about intervals follows from this one line:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Change</th><th>Effect on width</th><th>Why</th></tr></thead><tbody>
+<tr><td>Higher confidence (90% → 99%)</td><td>Wider</td><td>Bigger z: more standard errors needed to be surer</td></tr>
+<tr><td>Larger spread s (×2)</td><td>Wider (×2)</td><td>Width is proportional to s</td></tr>
+<tr><td>More measurements n (×4)</td><td>Narrower (×½)</td><td>Width ∝ 1/√n</td></tr>
+<tr><td>More measurements n (×2)</td><td>Narrower (×0.71), <b>not</b> half</td><td>1/√2 = 0.71</td></tr>
+<tr><td>Small n</td><td>Wider than z suggests</td><td>t &gt; z</td></tr>
+</tbody></table></div>
+<fig k="width_vs_n" cap="Width falls with √n. Precision gets expensive: each halving of the width costs four times the measurements."/>
+<lab w="ci"/>
+<div class="box mid"><span class="bt">Mid-exam pattern (Q4)</span><p>“Fixed n, want a narrower interval: what do you give up?” → <b>confidence</b>: a lower z gives a narrower interval at lower confidence. “Spread doubles: how must n change?” → <b>×4</b>, since n ∝ s². “Why doesn't doubling n halve the width?” → width ∝ 1/√n, so the factor is 1/√2 ≈ 0.71; precision costs grow quadratically. Full answers on the <a href="midterm.html#q4">solved midterm</a>.</p></div>
+</sec>
+<sec id="compare" t="Using CIs to compare systems">
+<p>Build a CI for each system at the same confidence level and compare (the <g k="visual-test">approximate visual test</g>):</p>
+<fig k="ci_visual" cap="Three cases. 1: no overlap → different. 2: overlap, and each mean lies inside the other's interval → not different. 3: overlap but neither mean inside → inconclusive; run a t-test."/>
+<p>For a difference of two means, build a CI of the <b>difference</b>: if it contains 0, the difference is not significant at that level. That is the bridge to <a href="hypothesis-testing.html">hypothesis tests</a>: the (1 − α) CI and a two-sided test at level α always agree. Details on <a href="comparing-two.html">comparing two systems</a>.</p>
+</sec>
+<sec id="proportions" t="CIs for proportions">
+<p>For categorical data, if n₁ of n observations are of one type, the sample proportion is p = n₁/n; the population proportion is π.</p>
+<div class="rule"><div class="eq"><span>p ∓ z<sub>1−α/2</sub> √(p(1 − p) / n)</span></div><div class="terms"><div><var>valid if</var>np ≥ 10 and n(1 − p) ≥ 10 (normal approximation to the binomial)</div></div></div>
+<p>Example: how much time does a processor spend in the OS? Interrupt every 10 ms for one minute: n = 6,000; the program counter was in the OS m = 658 times. p = 0.1097; standard error √(0.1097 × 0.8903 / 6000) = 0.00404; 95% half-width = 1.96 × 0.00404 = 0.0079.</p>
+<p class="ans-final">95% CI = (0.102, 0.118): the processor spends 10.2–11.8% of its time in the OS.</p>
+</sec>
+<sec id="normalizing" t="Non-normal data" deep>
+<p>The mean equals the true value only if the measuring process is unbiased. If the data are not normal, normalize them first: take the arithmetic mean of four or more randomly chosen measurements, repeat to get many such averages, and build the CI from these averages (the CLT makes averages close to normal). Feature scaling is a different idea: z-score (x − μ)/σ, min–max (x − min)/(max − min), robust (x − median)/IQR.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>“95% chance μ is in my interval.”</b> The 95% is about the method over many repetitions.</p></div><div><p><b>Using z with n = 8.</b> Small n and normal data → t with n − 1 df.</p></div><div><p><b>Thinking a narrow CI means correct.</b> It means precise; a systematic error can still bias it.</p></div><div><p><b>Halving the width by doubling n.</b> You need four times n.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">compute</span><p>n = 36 runs, x̄ = 120 ms, s = 18 ms. Give the 95% CI.</p>
+<details><summary>Answer</summary><div class="ans"><p>n ≥ 30 → z = 1.96. Half-width = 1.96 × 18/6 = 5.88. CI = (114.1, 125.9) ms.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">reason</span><p>Your 95% CI is (10, 14). Without new data, what is the 90% CI like? The 99%?</p>
+<details><summary>Answer</summary><div class="ans"><p>Same centre (12). 90% is narrower (z 1.645 vs 1.96: half-width 2 × 1.645/1.96 = 1.68 → (10.3, 13.7)). 99% is wider (half-width 2 × 2.576/1.96 = 2.63 → (9.4, 14.6)).</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">reason</span><p>A reviewer wants your CI one third as wide. How many more runs?</p>
+<details><summary>Answer</summary><div class="ans"><p>Width ∝ 1/√n, so n must grow 3² = 9 times (all else equal).</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Going from 90% to 99% confidence makes the interval…","o":["narrower","wider","unchanged"],"a":1,"w":"Higher confidence needs more standard errors."},{"q":"For n = 12 normal measurements, use…","o":["z","t with 11 df","t with 12 df"],"a":1,"w":"n − 1 degrees of freedom."},{"q":"Four times as many measurements makes the width…","o":["one quarter","one half","the same"],"a":1,"w":"1/√4 = 1/2."},{"q":"A 95% CI for A − B is (0.2, 1.4). At α = 0.05 the difference is…","o":["significant","not significant","impossible to tell"],"a":0,"w":"0 is outside the interval."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 4 (slides 14–36); D. Lilja, ch. 4; R. Jain, ch. 13.</li></ul>
+</sec>

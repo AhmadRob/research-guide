@@ -1,0 +1,62 @@
+<!--meta {"ghost":"▮▮","lede":"A chart should make the reader's job easy and tell the truth. Follow a few <b>guidelines</b>, avoid the <b>common mistakes</b>, and recognize the <b>pictorial games</b> that make small differences look big. Always show the <b>uncertainty</b>.","meta":["Module 7 · Results presentation","Jain ch. 10"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>“How to present your data” is one of the three skills Dr. Ahmed names. The final report asks for clear tables and charts to support comparisons.</span></li><li><span>Reviewers spot misleading charts quickly, and it costs credibility.</span></li></ul>
+</sec>
+<sec id="variables" t="Types of variables">
+<p>The chart type depends on the variables (Jain):</p>
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Kind</th><th>Example</th></tr></thead><tbody>
+<tr><td>Qualitative (categorical)</td><td>Unordered</td><td>Type of workload: scientific, engineering, educational</td></tr>
+<tr><td>Qualitative (categorical)</td><td>Ordered</td><td>Type of computer: supercomputer, minicomputer, microcomputer</td></tr>
+<tr><td>Quantitative</td><td>Discrete</td><td>Number of processors</td></tr>
+<tr><td>Quantitative</td><td>Continuous</td><td>Response time of a system</td></tr>
+</tbody></table></div>
+<p>Categories on the x-axis → bars (columns). Continuous x → a line is allowed, because a line implies continuity.</p>
+</sec>
+<sec id="guidelines" t="Guidelines for good charts">
+<ol class="steps"><li><b>Minimum effort from the reader</b>: label curves directly instead of using a legend box.</li><li><b>Maximize information</b>: words instead of symbols; clearly labelled axes with units.</li><li><b>Minimize ink</b>: drop grid lines and decoration that carry no information.</li><li><b>Use accepted practice</b>: origin at (0, 0); the independent variable (cause) on the x-axis; linear, increasing scales with equal divisions.</li><li><b>Avoid ambiguity</b>: show axes, scale divisions and the origin; identify every curve and bar. Checklists are available.</li></ol>
+</sec>
+<sec id="mistakes" t="Common mistakes">
+<div class="tbl-wrap"><table><thead><tr><th>Mistake</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Too many alternatives on one chart</td><td>At most 5–7 messages: ≤ 6 curves in a line chart, ≤ 10 bars, ≤ 8 pie slices</td></tr>
+<tr><td>Many y variables on one chart</td><td>One y variable per chart, or separate panels</td></tr>
+<tr><td>Symbols in place of text (μ = 1, μ = 2…)</td><td>Keywords: “1 job/s, 2 jobs/s”</td></tr>
+<tr><td>Extraneous information: heavy grid lines</td><td>Remove them</td></tr>
+<tr><td>Improper scale ranges chosen automatically by software</td><td>Set ranges yourself</td></tr>
+<tr><td>A line chart for categories (MIPS by CPU type)</td><td>A column chart: a line suggests values between the categories</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="games" t="Pictorial games (how charts mislead)">
+<h3>1 · Non-zero origins</h3>
+<fig k="nonzero_origin" cap="The same two curves. With the axis starting at 2,600 the gap looks dramatic; from 0 it is about 0.1%."/>
+<p>The <b>three-quarter-high rule</b>: the height of the highest point should be at least three quarters of the horizontal offset of the rightmost point (height/width ≥ ¾), with the origin shown.</p>
+<h3>2 · Double-whammy graphs</h3>
+<p>Plotting two related metrics (throughput and response time against users) where knowing one gives the other: it doubles the apparent goodness or badness of the result.</p>
+<h3>3 · Random quantities without confidence intervals</h3>
+<fig k="chart_ci" cap="Without intervals, MINE looks better everywhere. With them, the bands overlap: the difference may be noise."/>
+<h3>4 · Pictograms scaled by height</h3>
+<fig k="pictogram" cap="Doubling both height and width draws four times the area for a value only twice as large."/>
+<h3>5 · Inappropriate histogram cells</h3>
+<p>The same response times with cells of width 2 show a shape; with width 6 they show two bars. Choose the cell size honestly (see <a href="distributions.html#histograms">histograms</a>).</p>
+<h3>6 · Broken scales in column charts</h3>
+<p>Cutting the y-axis (0 then 9–12) makes systems with response times between 9 and 12 look wildly different: the same effect as a non-zero origin.</p>
+</sec>
+<sec id="special" t="Special charts">
+<h3>Gantt charts</h3>
+<p>A Gantt chart shows the relative duration of several Boolean conditions, such as which resources are busy.</p>
+<fig k="gantt" cap="CPU busy 60% of the time; IO channel 40% (20 + 20); network 60% (30 + 10 + 5 + 15). Overlaps show when resources work together."/>
+<h3>Deviation bars and box plots</h3>
+<p>For experiments over many instances or parameters, show the mean with a confidence interval (or standard deviation bars), or a <a href="variability.html#box-plot">box plot</a> with median, quartiles and the largest and smallest non-outlier values.</p>
+</sec>
+<sec id="games-decision" t="Decision maker's games" deep>
+<p>Analyses get rejected through “rat holes”: endless arguments about the workload, the metrics or the configuration details. Typical reasons given for not accepting an analysis: “This needs more analysis.” “You need a better understanding of the workload.” “It improves performance only for long jobs, and most jobs are short.” “It improves only short jobs, but the long ones impact the system.” “It needs too much memory/CPU/bandwidth, and they are not free.” “It only saves memory/CPU/bandwidth, and they are cheap.” Defend against them by agreeing on workload, metrics and configuration <b>before</b> the analysis.</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">critique</span><p>A paper shows accuracy of 5 models as a line chart, y-axis from 0.90 to 0.92, no error bars. Three problems?</p>
+<details><summary>Answer</summary><div class="ans"><p>Line chart for categories (use bars); non-zero origin exaggerates differences; random quantities shown without CIs.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"A line chart implies…","o":["continuity between points","categories","a legend"],"a":0,"w":"Use columns for categories."},{"q":"Maximum curves on one line chart:","o":["about 6","about 12","no limit"],"a":0,"w":"5 to 7 messages at most."},{"q":"Plotting means without CIs is…","o":["minimizing ink","a pictorial game","required"],"a":1,"w":"It hides whether differences are noise."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 7; R. Jain, <i>The Art of Computer Systems Performance Analysis</i>, ch. 10–11.</li></ul>
+</sec>

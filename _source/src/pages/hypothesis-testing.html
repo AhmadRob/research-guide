@@ -1,0 +1,53 @@
+<!--meta {"ghost":"α","lede":"A hypothesis test decides whether data give enough evidence to <b>reject H₀</b>. It can go wrong two ways: reject a true H₀ (<b>Type I</b>, probability <b>α</b>) or miss a false one (<b>Type II</b>, probability <b>β</b>). Lowering one raises the other; only more data lowers both.","meta":["Module 5 · Comparing alternatives","Midterm Q3"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>α is one of the three things Dr. Ahmed wants you to keep forever. Midterm Q3 asked exactly how changing α moves the two errors.</span></li><li><span>Choosing α, n and the test is part of designing your experiment, before any data exist.</span></li></ul>
+</sec>
+<sec id="two-errors" t="Two ways to be wrong">
+<div class="tbl-wrap"><table><thead><tr><th>Decision ↓ · Truth →</th><th>H₀ true</th><th>H₀ false</th></tr></thead><tbody>
+<tr><td>Do not reject H₀</td><td>Correct · probability 1 − α (confidence)</td><td><b><g k="type-2">Type II error</g></b> · probability β</td></tr>
+<tr><td>Reject H₀</td><td><b><g k="type-1">Type I error</g></b> · probability α</td><td>Correct · probability 1 − β (<g k="power">power</g>)</td></tr>
+</tbody></table></div>
+<div class="kv2"><b>α</b><span>Pr[reject H₀ | H₀ true]: a false alarm. You choose it (0.05, 0.01…).</span><b>β</b><span>Pr[do not reject H₀ | H₀ false]: a missed effect.</span><b>1 − α</b><span>Confidence coefficient.</span><b>1 − β</b><span>Power: the chance of detecting a real effect.</span></div>
+</sec>
+<sec id="tradeoff" t="Why α and β pull against each other">
+<fig k="errors" cap="Solid curve: the test statistic if H₀ is true. Dashed: if H₀ is false. Moving the critical line right shrinks α (violet) and grows β (amber). Narrower curves, from a bigger n, shrink both."/>
+<p><b>Lower α</b> (0.05 → 0.01): the critical value moves outward, so you reject less often. Fewer false alarms, so the Type I probability <b>decreases</b>. But real effects now also fail to cross the line more often, so the Type II probability β <b>increases</b> and power falls (for the same n).</p>
+<p><b>Bigger n</b>: the curves are narrower (standard error σ/√n), they overlap less, and for a fixed α, β falls. Larger samples detect smaller differences.</p>
+<lab w="errors"/>
+<div class="box mid"><span class="bt">Mid-exam pattern (Q3)</span><p>“Lowering α from 0.05 to 0.01 changes which error, in which direction? Which error moves the opposite way?” → Type I probability decreases (it <i>is</i> α); Type II probability β increases, because the rejection region shrinks, so true differences are rejected less often. Only a larger n (or a larger real effect) reduces both.</p></div>
+</sec>
+<sec id="critical-regions" t="The test statistic and critical regions">
+<div class="rule"><div class="eq"><span>Z = (x̄ − μ₀) / (σ / √n)</span></div><div class="terms"><div><var>top</var>how far the sample mean is from the claimed value</div><div><var>bottom</var>the standard error: how far x̄ wanders by chance</div></div></div>
+<p>Z is “the observed distance, measured in units of chance variation”. |Z| ≈ 1 is ordinary noise; |Z| ≈ 3 is very unusual if H₀ holds. Use Z when σ is known or n ≥ 30; otherwise t with n − 1 df.</p>
+<div class="tbl-wrap"><table><thead><tr><th>H₁</th><th>Reject H₀ if</th><th>Rejection area</th></tr></thead><tbody>
+<tr><td>μ ≠ μ₀ (two-tailed)</td><td>Z &lt; −z<sub>α/2</sub> or Z &gt; z<sub>α/2</sub></td><td>α/2 on each side</td></tr>
+<tr><td>μ &gt; μ₀ (upper tail)</td><td>Z &gt; z<sub>α</sub></td><td>α on the right</td></tr>
+<tr><td>μ &lt; μ₀ (lower tail)</td><td>Z &lt; −z<sub>α</sub></td><td>α on the left</td></tr>
+</tbody></table></div>
+<p>The non-rejection region of the two-tailed test is the (1 − α) CI: x̄ − z<sub>α/2</sub> σ/√n ≤ μ ≤ x̄ + z<sub>α/2</sub> σ/√n. So <b>“μ₀ is outside the CI” is the same as “reject H₀ at level α”</b>.</p>
+</sec>
+<sec id="example" t="Worked example: file sizes">
+<p>50 files; x̄ = 12.3 KB; σ = 0.5 KB known. H₀: μ = 12.5 KB; H₁: μ ≠ 12.5 KB; confidence 0.95.</p>
+<ol class="steps"><li>Standard error = 0.5 / √50 = 0.0707.</li><li>Z = (12.3 − 12.5) / 0.0707 = <b>−2.83</b>.</li><li>Critical values: ±1.96 (two-tailed, α = 0.05).</li><li>−2.83 &lt; −1.96 → <b>reject H₀</b>. (p = 0.0047, see <a href="p-values.html">p-values</a>.)</li></ol>
+<p class="ans-final">At the 5% level, the mean file size is significantly different from 12.5 KB (smaller).</p>
+<p>A difference of only 0.2 KB is significant because n = 50 and σ is small. One-tailed version (slide 13): H₀: μ = 12.3 with a lower-tail H₁ and x̄ = 12.35: Z = +0.71, the critical value is −1.645, so do not reject; the sample mean even lies on the wrong side.</p>
+</sec>
+<sec id="steps" t="The procedure">
+<ol class="steps"><li>State H₀ and H₁.</li><li>Choose α.</li><li>Choose n. For a given α, larger n means smaller β.</li><li>Choose the test statistic (Z or t).</li><li>Find the critical values.</li><li>Collect data; compute x̄ and the statistic.</li><li>If the statistic is in the non-rejection region, H₀ cannot be rejected; otherwise reject H₀.</li></ol>
+<p>Steps 1–5 happen <b>before</b> you collect data. The <a href="p-values.html">p-value version</a> skips step 5 and compares p with α at the end.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>“Lowering α makes the test better.”</b> It trades false alarms for missed effects.</p></div><div><p><b>Confusing β with α.</b> α is about a true H₀; β about a false one.</p></div><div><p><b>“Not rejected, so H₀ is true.”</b> Maybe the test had low power.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">errors</span><p>A new scheduler is truly faster, but your test says “no significant difference”. Which error? What would reduce its chance?</p>
+<details><summary>Answer</summary><div class="ans"><p>Type II (missed a real effect). Increase n (or reduce noise, or use a paired design); raising α would also help but increases false alarms.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">compute</span><p>n = 64, σ = 8 ms, x̄ = 52 ms. Test H₀: μ = 50 against H₁: μ &gt; 50 at α = 0.05.</p>
+<details><summary>Answer</summary><div class="ans"><p>SE = 8/8 = 1; Z = 2.0 &gt; z<sub>0.05</sub> = 1.645 → reject H₀. The mean is significantly above 50 ms.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Lowering α from 0.05 to 0.01 (same n)…","o":["decreases Type I and increases Type II","decreases both","increases Type I"],"a":0,"w":"The rejection region shrinks."},{"q":"Power is…","o":["1 − α","1 − β","α + β"],"a":1,"w":"The chance of rejecting a false H₀."},{"q":"What reduces both α and β together?","o":["A one-sided test","A larger sample size","A smaller confidence level"],"a":1,"w":"Narrower sampling distributions overlap less."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 5 (slides 2–14); R. Jain; D. C. Montgomery.</li></ul>
+</sec>

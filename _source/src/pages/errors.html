@@ -1,0 +1,45 @@
+<!--meta {"ghost":"±","lede":"Repeat a measurement and you get a different number. <b>Systematic</b> errors push every value the same way and hurt <b>accuracy</b>; <b>random</b> errors scatter values both ways and hurt <b>precision</b>. Statistics can only handle the random kind.","meta":["Module 4 · Errors"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Random errors are why we need confidence intervals and tests at all.</span></li><li><span>Systematic errors are why a narrow interval can still be wrong: they are a threat to internal validity.</span></li></ul>
+</sec>
+<sec id="statistics" t="Parameters and statistics">
+<p>Statistics is the branch of mathematics that collects, analyses, interprets and presents numerical data. A <g k="statistic">statistic</g> is a quantity computed from a sample; it estimates a population <g k="parameter">parameter</g>.</p>
+<div class="kv2"><b>Parameter</b><span>A property of the whole population, such as the true mean μ. Fixed, but unknown.</span><b>Statistic</b><span>Computed from a sample, such as x̄. A random variable: a new sample gives a new value.</span></div>
+<p>Your measurements are a sample of the process. Statistics lets you <b>infer</b> the true value and <b>quantify the imprecision</b> caused by random errors.</p>
+</sec>
+<sec id="two-errors" t="Systematic vs random errors">
+<div class="tbl-wrap"><table><thead><tr><th></th><th><g k="systematic-error">Systematic error</g></th><th><g k="random-error">Random error</g></th></tr></thead><tbody>
+<tr><td>Cause</td><td>An experimental mistake</td><td>Limits of the tool; the observer; random processes in the system</td></tr>
+<tr><td>Behaviour</td><td>Constant or slowly varying bias, one direction</td><td>Unpredictable, unbiased: equally likely up or down</td></tr>
+<tr><td>Examples</td><td>Temperature change causes clock drift; forgetting to clear the cache before a timing run</td><td>Timer granularity; interrupts; background jobs</td></tr>
+<tr><td>Remedy</td><td>Fix the experiment: calibrate, control</td><td>Cannot be controlled → characterize with statistics</td></tr>
+<tr><td>Affects</td><td>Accuracy</td><td>Precision</td></tr>
+</tbody></table></div>
+<p>Averaging cancels random errors, because ups and downs balance. It cannot cancel a systematic error: a thousand warm-cache runs are a thousand precise measurements of the wrong thing.</p>
+<div class="box ctx"><span class="bt">Systematic tests</span><p>The slides also use “systematic” in a good sense: <b>systematic tests</b> deliberately remove, modify or isolate parts of a model or setup to see how much each contributes, for example <g k="ablation">ablation studies</g> in machine learning.</p></div>
+</sec>
+<sec id="bell" t="Why random errors are bell-shaped">
+<p>Model: n independent error sources, each adds +E or −E with probability ½. With one source the result is x ± E. With two: x − 2E (¼), x (½, two paths), x + 2E (¼). In general, the chance of a value = (number of paths to it) × (½)ⁿ: a <b>binomial</b> distribution. As n grows, the binomial becomes the <b>Gaussian</b> (normal) curve.</p>
+<fig k="binom" cap="More independent error sources → the bell curve. To land far from the true value, almost every source must push the same way; few paths do that."/>
+<p>That is why experimental errors are usually assumed to be Gaussian.</p>
+</sec>
+<sec id="accuracy" t="Accuracy, precision, resolution">
+<fig k="acc_prec" cap="Precise is not accurate: tight groups can sit around the wrong value."/>
+<div class="tbl-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Caused by</th><th>Quantified by</th></tr></thead><tbody>
+<tr><td><g k="accuracy">Accuracy</g></td><td>How close the mean of measurements is to the true value</td><td>Systematic errors</td><td>Hard; only against a standard (calibration, e.g. the definition of a second)</td></tr>
+<tr><td><g k="precision">Precision</g></td><td>How repeatable the measurements are</td><td>Random errors</td><td><a href="confidence-intervals.html">Confidence intervals</a></td></tr>
+<tr><td><g k="resolution">Resolution</g></td><td>Smallest step between measured values</td><td>The tool</td><td>A property of the tool</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">classify</span><p>A benchmark always runs right after a reboot, with empty caches, while the competitor runs warm. Which error?</p>
+<details><summary>Answer</summary><div class="ans"><p>Systematic: a bias in one direction for one system. More runs will not remove it; equalize the conditions.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">resolution</span><p>Your timer ticks every 10 ms and the operation takes about 3 ms. What is the problem and the fix?</p>
+<details><summary>Answer</summary><div class="ans"><p>Resolution is too coarse. Time a loop of many operations and divide, or use a finer clock.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Random errors mainly affect…","o":["accuracy","precision","resolution"],"a":1,"w":"They scatter repeated measurements."},{"q":"Averaging more runs removes…","o":["systematic errors","random errors","both"],"a":1,"w":"A constant bias survives any average."},{"q":"A statistic is…","o":["fixed and unknown","computed from a sample and random","the true mean"],"a":1,"w":"It changes from sample to sample."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 4 (slides 1–13); D. Lilja, ch. 4.</li></ul>
+</sec>

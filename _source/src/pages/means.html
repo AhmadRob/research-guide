@@ -1,0 +1,79 @@
+<!--meta {"ghost":"x̄","lede":"People want one number for “typical” performance. Choose it with care: the <b>arithmetic</b> mean for times, the <b>harmonic</b> mean for rates, the <b>geometric</b> mean only for multiplicative effects, the <b>median</b> when outliers distort, the <b>mode</b> for categories.","meta":["Module 3(a) · Means","Lilja ch. 3"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Performance is multidimensional (CPU, I/O, network) and systems are specialized, yet you will be pressured to give one number. Choose the right one and detect wrong ones in others' papers.</span></li><li><span>A wrong mean can reverse a ranking. The geometric-mean example below does exactly that.</span></li></ul>
+</sec>
+<sec id="three-properties" t="Three properties of data">
+<div class="tbl-wrap"><table><thead><tr><th>Property</th><th>Measures</th></tr></thead><tbody>
+<tr><td><g k="central-tendency">Central tendency</g></td><td>Arithmetic, geometric and harmonic mean; median; mode</td></tr>
+<tr><td>Variability</td><td>Range, IQR, variance, standard deviation, COV, mean absolute deviation (<a href="variability.html">next page</a>)</td></tr>
+<tr><td>Distribution</td><td>The type of distribution (<a href="distributions.html">histograms, Q–Q plots</a>)</td></tr>
+</tbody></table></div>
+<p>“Sample” means the values come from a random process. The value you compute only <b>approximates</b> the true mean, which would need infinitely many measurements.</p>
+</sec>
+<sec id="mean-median-mode" t="Mean, median, mode">
+<div class="rule"><div class="eq"><span>x̄ = E[X] = Σ x<sub>i</sub> p<sub>i</sub> = (1/n) Σ x<sub>i</sub></span></div><div class="terms"><div><var>p<sub>i</sub></var>chance of measuring x<sub>i</sub>; with no other information, 1/n</div><div><var>E[X]</var>expected value, the “first moment”</div></div></div>
+<p>The mean gives equal weight to every value, so <b>one outlier moves it a lot</b>. The <g k="median">median</g> sorts the values and takes the middle one (the mean of the two middle ones if n is even); it resists outliers. The <g k="mode">mode</g> is the most common value; it may not exist or may not be unique (bimodal).</p>
+<div class="tbl-wrap"><table><thead><tr><th>Values</th><th>Mean</th><th>Median</th></tr></thead><tbody>
+<tr><td>10, 20, 15, 18, 16</td><td>15.8</td><td>16</td></tr>
+<tr><td>… plus one more: 200</td><td><b>46.5</b></td><td><b>17</b> = (16 + 18)/2</td></tr>
+</tbody></table></div>
+<p>One value moved the mean from 15.8 to 46.5; the median barely moved. The median gives a more intuitive sense of “typical”.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Use</th><th>When</th></tr></thead><tbody>
+<tr><td>Mean</td><td>The <b>sum</b> of all values is meaningful (total time, total hits). Uses all the information.</td></tr>
+<tr><td>Median</td><td>Outliers or skew; you want what is typical.</td></tr>
+<tr><td>Mode</td><td>Categorical data (file types, error kinds).</td></tr>
+</tbody></table></div>
+<p>The slides' list, with answers: message sizes → mean (or median if skewed); number of cache hits → mean (counts add); execution time → arithmetic mean; MFLOPS, MIPS, bandwidth → harmonic mean (rates); speedup → geometric mean (ratios multiply); cost → mean (median if skewed).</p>
+</sec>
+<sec id="good-mean" t="What makes a good mean">
+<p>The best measure of performance is still <b>execution time</b>. A mean must behave like time: a <b>time</b>-based mean must be directly proportional to total time (time doubles → mean doubles); a <b>rate</b>-based mean must be inversely proportional (time doubles → mean halves). It should also keep the properties of a good metric: linear, reliable, repeatable, easy to use, consistent, independent.</p>
+<p>Setup: n benchmarks with times T<sub>i</sub>, each doing the same work F; the rate is M<sub>i</sub> = F/T<sub>i</sub>.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Mean</th><th>Formula</th><th>For times</th><th>For rates</th></tr></thead><tbody>
+<tr><td>Arithmetic</td><td>(1/n) Σ x<sub>i</sub></td><td>✔ = total time / n</td><td>✘ follows Σ 1/T<sub>i</sub>, not 1/ΣT<sub>i</sub></td></tr>
+<tr><td>Harmonic</td><td>n / Σ (1/x<sub>i</sub>)</td><td>✘</td><td>✔ = total work / total time</td></tr>
+<tr><td>Geometric</td><td>(Π x<sub>i</sub>)<sup>1/n</sup></td><td>✘</td><td>✘</td></tr>
+</tbody></table></div>
+<h3>Harmonic mean for rates: the slide table</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Seconds</th><th>10⁹ FLOPs</th><th>MFLOPS</th></tr></thead><tbody>
+<tr><td>321</td><td>130</td><td>405</td></tr><tr><td>436</td><td>160</td><td>367</td></tr><tr><td>284</td><td>115</td><td>405</td></tr><tr><td>601</td><td>252</td><td>419</td></tr><tr><td>482</td><td>187</td><td>388</td></tr>
+<tr><td><b>2,124</b></td><td><b>844</b></td><td>HM = <b>396</b></td></tr></tbody></table></div>
+<p>Harmonic mean = 5 / (1/405 + 1/367 + 1/405 + 1/419 + 1/388) = 396. Check: total work / total time = 844 × 10⁹ / 2,124 s ≈ 397 MFLOPS. Same answer (up to rounding): the harmonic mean of rates <b>is</b> the overall rate.</p>
+</sec>
+<sec id="geometric" t="The geometric-mean trap">
+<p>Claims for the geometric mean: correct for normalized values (used for SPECmark), good for wide ranges, and it keeps the same ranking whatever system you normalize to. The slides test it:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Benchmark (s)</th><th>Sys 1</th><th>Sys 2</th><th>Sys 3</th></tr></thead><tbody>
+<tr><td>1</td><td>417</td><td>244</td><td>134</td></tr><tr><td>2</td><td>83</td><td>70</td><td>70</td></tr><tr><td>3</td><td>66</td><td>153</td><td>135</td></tr><tr><td>4</td><td>39,449</td><td>33,527</td><td>66,000</td></tr><tr><td>5</td><td>772</td><td>368</td><td>369</td></tr>
+<tr><td>Geometric mean · rank</td><td>587 · 3rd</td><td>503 · 2nd</td><td><b>499 · 1st</b></td></tr>
+<tr><td>Normalized to Sys 1 · rank</td><td>1.00 · 3rd</td><td>0.86 · 2nd</td><td>0.84 · 1st</td></tr>
+<tr><td>Total time · rank</td><td>40,787 · 2nd</td><td><b>34,362 · 1st</b></td><td>66,708 · 3rd</td></tr>
+</tbody></table></div>
+<p>The geometric mean ranks Sys 3 first, whatever the normalization: consistent. But total time, the real cost, ranks Sys 3 <b>last</b>, because benchmark 4 dominates and Sys 3 is twice as slow on it. The geometric mean only sees ratios: a 2× slowdown on a 66,000 s job counts the same as a 2× speedup on a 134 s job. <b>Consistent, but consistently wrong.</b> Its value can be computed but has no physical meaning.</p>
+<div class="box ctx"><span class="bt">Slide typo</span><p>The slide prints Sys 3's total as 66,798. The correct sum is 66,708; the printed mean 13,342 = 66,708/5 confirms it.</p></div>
+<p><b>When the geometric mean is right:</b> when the product is meaningful, that is, multiplicative effects: cache hit ratios over several levels, percentage gains between successive versions, gains across protocol layers. Version 2 is 10% faster, version 3 a further 20%: the total gain is 1.10 × 1.20 = 1.32, and the average per step is √1.32 = 1.149, not 15%.</p>
+</sec>
+<sec id="normalization" t="Normalize last">
+<p>Averaging normalized values gives a number with no physical meaning. <b>First compute the mean</b> of the raw data (the right kind), <b>then normalize</b> by the reference system's mean. Example: A takes 1 s and 100 s; the reference takes 2 s and 50 s. The mean of ratios is (0.5 + 2.0)/2 = 1.25, “A is 25% slower”. Totals: 101 s vs 52 s, A is almost twice as slow.</p>
+</sec>
+<sec id="weighted" t="Weighted means" deep>
+<div class="rule"><div class="eq"><span>x̄<sub>A,w</sub> = Σ w<sub>i</sub> x<sub>i</sub>,  x̄<sub>H,w</sub> = 1 / Σ (w<sub>i</sub> / x<sub>i</sub>),  x̄<sub>G,w</sub> = Π x<sub>i</sub><sup>w<sub>i</sub></sup>,  Σ w<sub>i</sub> = 1</span></div></div>
+<p>The plain means assume every measurement is equally important (w<sub>i</sub> = 1/n). Weights express relative importance, for example how often each benchmark runs in the real workload. When work differs a lot between benchmarks, use the weighted harmonic mean with weights proportional to work.</p>
+<p>Measurements can be <b>discrete</b> (counts) or <b>continuous</b> (times); the mean is defined for both, through a sum or an integral.</p>
+</sec>
+<sec id="summary" t="Which mean? In one table">
+<div class="tbl-wrap"><table><thead><tr><th>Mean</th><th>Use for</th><th>Avoid for</th></tr></thead><tbody>
+<tr><td>Arithmetic</td><td>Times; anything whose sum means something</td><td>Rates</td></tr><tr><td>Harmonic</td><td>Rates (MFLOPS, MIPS, bandwidth)</td><td>Times</td></tr><tr><td>Geometric</td><td>Multiplicative effects</td><td>When time is the measure</td></tr><tr><td>Median</td><td>Skew, outliers</td><td>When totals matter</td></tr><tr><td>Mode</td><td>Categories</td><td>Numbers</td></tr>
+</tbody></table></div>
+<p>Best of all: <b>avoid means if you can</b>; they lose information. Report the distribution too.</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">which mean</span><p>Three links carry 100, 200 and 400 Mb/s. The same file goes over each. What is the right average bandwidth?</p>
+<details><summary>Answer</summary><div class="ans"><p>Rates with equal work → harmonic mean: 3 / (1/100 + 1/200 + 1/400) = 171 Mb/s. (The arithmetic mean, 233, overstates it.)</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">outliers</span><p>Response times: 5, 6, 6, 7, 95 ms. Which centre do you report?</p>
+<details><summary>Answer</summary><div class="ans"><p>Median = 6 ms; the mean (23.8) is pulled up by one value. Report the outlier separately.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"To summarize execution times, use the…","o":["arithmetic mean","harmonic mean","geometric mean"],"a":0,"w":"It is proportional to total time."},{"q":"The geometric mean ranking is “consistent” because…","o":["it equals total time","normalizing multiplies every system by the same constant","it ignores outliers"],"a":1,"w":"Inside a product, the normalizing values become one common factor."},{"q":"Correct order?","o":["Normalize, then average","Average, then normalize","Either order is fine"],"a":1,"w":"The mean of ratios is not the ratio of means."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 3(a); D. Lilja, <i>Measuring Computer Performance</i>, ch. 3.</li><li>A. Abu Alrob, <a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">ICS 500 Study Notes</a> (all slide numbers rechecked).</li></ul>
+</sec>

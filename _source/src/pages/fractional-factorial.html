@@ -1,0 +1,55 @@
+<!--meta {"ghost":"2ᵏ⁻ᵖ","lede":"A <b>2<sup>k−p</sup></b> design studies k two-level factors in only 2<sup>k−p</sup> runs, by giving new factors the columns of interactions you assume are negligible. The price is <b>confounding</b>: some effects can only be seen added together. <b>Resolution</b> says how bad that is.","meta":["Module 6(b) · fractional factorial designs"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>7 factors in a full 2⁷ design need 128 runs; a 2⁷⁻⁴ design needs 8.</span></li><li><span>You must be able to say what you gave up: which effects are confounded with which.</span></li></ul>
+</sec>
+<sec id="example" t="A 2⁷⁻⁴ design">
+<p>Start from the full 2³ sign table (columns I, A, B, C, AB, AC, BC, ABC). Assign the four extra factors to the interaction columns: <b>D = AB, E = AC, F = BC, G = ABC</b>. Now 8 runs carry 7 factors.</p>
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th class="c">A</th><th class="c">B</th><th class="c">C</th><th class="c">D</th><th class="c">E</th><th class="c">F</th><th class="c">G</th><th class="c">y</th></tr></thead><tbody>
+<tr><td>1</td><td class="c">−1</td><td class="c">−1</td><td class="c">−1</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">−1</td><td class="c">20</td></tr>
+<tr><td>2</td><td class="c">1</td><td class="c">−1</td><td class="c">−1</td><td class="c">−1</td><td class="c">−1</td><td class="c">1</td><td class="c">1</td><td class="c">35</td></tr>
+<tr><td>3</td><td class="c">−1</td><td class="c">1</td><td class="c">−1</td><td class="c">−1</td><td class="c">1</td><td class="c">−1</td><td class="c">1</td><td class="c">7</td></tr>
+<tr><td>4</td><td class="c">1</td><td class="c">1</td><td class="c">−1</td><td class="c">1</td><td class="c">−1</td><td class="c">−1</td><td class="c">−1</td><td class="c">42</td></tr>
+<tr><td>5</td><td class="c">−1</td><td class="c">−1</td><td class="c">1</td><td class="c">1</td><td class="c">−1</td><td class="c">−1</td><td class="c">1</td><td class="c">36</td></tr>
+<tr><td>6</td><td class="c">1</td><td class="c">−1</td><td class="c">1</td><td class="c">−1</td><td class="c">1</td><td class="c">−1</td><td class="c">−1</td><td class="c">50</td></tr>
+<tr><td>7</td><td class="c">−1</td><td class="c">1</td><td class="c">1</td><td class="c">−1</td><td class="c">−1</td><td class="c">1</td><td class="c">−1</td><td class="c">45</td></tr>
+<tr><td>8</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">1</td><td class="c">82</td></tr>
+</tbody></table></div>
+<p>The columns are <b>mutually orthogonal</b>: each column sums to 0; the products of any two columns sum to 0; each column's squares sum to 2<sup>7−4</sup> = 8. That allows the model</p>
+<div class="rule"><div class="eq"><span>y = q₀ + q<sub>A</sub>x<sub>A</sub> + q<sub>B</sub>x<sub>B</sub> + … + q<sub>G</sub>x<sub>G</sub>,  q<sub>A</sub> = Σ y<sub>i</sub> x<sub>Ai</sub> / 8</span></div></div>
+<p>q<sub>A</sub> = (−20 + 35 − 7 + 42 − 36 + 50 − 45 + 82)/8 = 12.625. The variation explained by a factor is 8q², shown as a percentage of the total:</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>q₀</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead><tbody>
+<tr><td>q</td><td>39.62</td><td>12.62</td><td>4.37</td><td>13.62</td><td>5.37</td><td>0.12</td><td>5.87</td><td>0.37</td></tr>
+<tr><td>% variation</td><td></td><td><b>37.3</b></td><td>4.5</td><td><b>43.4</b></td><td>6.7</td><td>0</td><td>8.1</td><td>0.03</td></tr>
+</tbody></table></div>
+<p class="ans-final">If the interactions are negligible, C (43%) and A (37%) are the factors to study further; E and G hardly matter.</p>
+<div class="box ctx"><span class="bt">Slide typo</span><p>The slide prints B's percentage as 4.74; 8 × 4.375² / 3,421 = 4.47%.</p></div>
+</sec>
+<sec id="sign-table" t="Preparing the sign table">
+<ol class="steps"><li>Choose k − p factors and write a complete sign table for them: 2<sup>k−p</sup> rows; the first column I is all 1's; the next k − p columns are the chosen factors; the rest are their products.</li><li>Of the 2<sup>k−p</sup> − (k − p) − 1 remaining columns, pick p for the p factors not chosen in step 1. Pick columns of interactions you believe are <b>negligible</b>.</li></ol>
+<p>2⁴⁻¹ example: Design 1 replaces ABC with D (if ABC is negligible); Design 2 replaces AB with D (if AB is negligible).</p>
+</sec>
+<sec id="confounding" t="Confounding">
+<p>A 2<sup>k−p</sup> design only yields the <b>combined</b> effect of two or more terms: <g k="confounding-doe">confounding</g>. In Design 1 the effects of ABC and D are confounded, written ABC = D. In a 2<sup>k−1</sup> design every column is a sum of two effects; in a 2<sup>k−p</sup> design, 2<sup>p</sup> effects are confounded together.</p>
+<h3>The algebra</h3>
+<p>The <g k="generator">generator polynomial</g> of Design 1 is I = ABCD. Rules: I acts as 1 (I·A = A), and any squared letter disappears (AB²C = AC). Multiply both sides by each effect:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Multiply I = ABCD by</th><th>Gives</th></tr></thead><tbody>
+<tr><td>A</td><td>A = A²BCD = BCD</td></tr><tr><td>B</td><td>B = ACD</td></tr><tr><td>C</td><td>C = ABD</td></tr><tr><td>D</td><td>D = ABC</td></tr><tr><td>AB</td><td>AB = CD</td></tr><tr><td>AC, BC</td><td>AC = BD, BC = AD</td></tr>
+</tbody></table></div>
+<p>So the “A” column really estimates A + BCD. Design 2 (D = AB) has generator I = ABD, giving A = BD, B = AD, D = AB, C = ABCD, AC = BCD, BC = ACD, ABC = CD.</p>
+</sec>
+<sec id="resolution" t="Design resolution">
+<p>An effect's order is its number of letters (ABCD is 4, I is 0). Confounding an i-th order effect with a j-th order one is of order i + j. The <g k="resolution-doe">resolution</g> is the minimum order over all confoundings, which you can read off the generator: <b>I = ABCD → resolution IV</b>; I = ABD → resolution III.</p>
+<p>Higher resolution is better, assuming higher-order interactions are smaller than lower-order effects. Design 1 confounds the mean with a 4th-order interaction and main effects with 3rd-order ones; Design 2 confounds main effects with 2-factor interactions (D = AB), which is riskier.</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">confounding</span><p>A 2⁴⁻¹ design uses D = ABC. What is BD confounded with?</p>
+<details><summary>Answer</summary><div class="ans"><p>I = ABCD; multiply by BD: BD = AB²CD² = AC.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">count</span><p>A 2⁶⁻² design: how many runs, and how many effects are confounded together?</p>
+<details><summary>Answer</summary><div class="ans"><p>2⁴ = 16 runs; 2² = 4 effects in each group.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"I = ABCD has resolution…","o":["III","IV","V"],"a":1,"w":"The generator word has 4 letters."},{"q":"In a 2^(k−p) design the effects are found using…","o":["orthogonality of the columns","pairwise coverage","regression residuals"],"a":0,"w":"q = Σ y x / 2^(k−p)."},{"q":"Columns for new factors should replace…","o":["main effects","negligible interactions","the I column"],"a":1,"w":"Otherwise you confound important effects."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 6(b) (slides 17–27); R. Jain, ch. 19.</li></ul>
+</sec>

@@ -1,0 +1,56 @@
+<!--meta {"ghost":"ŷ","lede":"You cannot measure every input, so fit a <b>regression model</b> to the inputs you did measure and predict the rest. Least squares picks the line; <b>R²</b> says how much variation it explains; <b>confidence intervals</b> say how sure you are of its parameters and predictions; residual plots check its <b>assumptions</b>.","meta":["Module 8 · Simple regression"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Regression turns measurements into a model you can use for prediction and capacity planning.</span></li><li><span>Its parameters are estimates from a sample, so they get CIs, just like means.</span></li></ul>
+</sec>
+<sec id="basics" t="Regression vs correlation">
+<p>Measuring performance for all inputs is ideal but impossible, so you measure a limited set. <b>Regression analysis</b> predicts a dependent (response) variable from at least one explanatory (independent) variable, also called predictors or factors. <b>Correlation analysis</b> measures the strength of the relationship between two variables. Relationships can be linear, absent, or curvilinear (for example negative curvilinear).</p>
+</sec>
+<sec id="least-squares" t="The least-squares line">
+<div class="rule"><div class="eq"><span>ŷ<sub>i</sub> = b₀ + b₁x<sub>i</sub></span></div><div class="terms"><div><var>ŷ<sub>i</sub></var>predicted value for observation i</div><div><var>e<sub>i</sub> = y<sub>i</sub> − ŷ<sub>i</sub></var>residual (error)</div></div></div>
+<p>Choose b₀ and b₁ to minimize SSE = Σ e<sub>i</sub>² = Σ (y<sub>i</sub> − b₀ − b₁x<sub>i</sub>)², subject to Σ e<sub>i</sub> = 0: the <g k="least-squares">least-squares criterion</g>.</p>
+<div class="rule"><div class="eq"><span>b₁ = (Σ x<sub>i</sub>y<sub>i</sub> − n x̄ ȳ) / (Σ x<sub>i</sub>² − n x̄²),  b₀ = ȳ − b₁ x̄</span></div></div>
+<h3>Example: CPU time vs number of I/Os</h3>
+<fig k="regression" cap="Ten programs. The line is the least-squares fit; the short vertical segments are the residuals it minimizes."/>
+<p>x̄ = 5.5, ȳ = 0.275, Σ x² = 385, Σ xy = 18.4946 → b₁ = 0.0408, b₀ = 0.0508.</p>
+<p class="ans-final">CPU time ≈ 0.0508 + 0.0408 × (number of I/Os) seconds.</p>
+</sec>
+<sec id="r2" t="Allocation of variation: R²">
+<p>With no model, you would predict ȳ for everyone; the error is then SST = Σ (y<sub>i</sub> − ȳ)². The regression leaves SSE. The difference, SSR = SST − SSE, is the variation <b>explained</b> by the regression.</p>
+<div class="rule"><div class="eq"><span>R² = SSR / SST = 1 − SSE / SST</span></div><div class="terms"><div><var>R²</var><g k="r-squared">coefficient of determination</g>: fraction of variation explained</div></div></div>
+<p>Example: SST = 0.1389, SSE = 0.00171, SSR = 0.1372 → <b>R² = 0.988</b>. The closer R² is to 1, the better the model. Variance of errors: s<sub>e</sub>² = SSE/(n − 2) (the mean squared error), with n − 2 df because two parameters were estimated first.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Sum of squares</th><th>df</th><th>Why</th></tr></thead><tbody>
+<tr><td>SST</td><td>n − 1</td><td>Needs ȳ</td></tr><tr><td>SSY = Σ y²</td><td>n</td><td>Depends on no parameter</td></tr><tr><td>SS0 = nȳ²</td><td>1</td><td>Computes ȳ</td></tr><tr><td>SSE</td><td>n − 2</td><td>Needs two parameters</td></tr><tr><td>SSR</td><td>1</td><td>= SST − SSE</td></tr>
+</tbody></table></div>
+<p>Degrees of freedom add as the sums of squares do.</p>
+</sec>
+<sec id="ci" t="Confidence intervals for the model">
+<p>b₀ and b₁ are estimates from a sample of the true β₀ and β₁, so they get intervals:</p>
+<div class="rule"><div class="eq"><span>s<sub>b₀</sub> = s<sub>e</sub> √(1/n + x̄² / (Σx² − n x̄²)),  s<sub>b₁</sub> = s<sub>e</sub> / √(Σx² − n x̄²),  b ∓ t<sub>1−α/2; n−2</sub> · s<sub>b</sub></span></div></div>
+<p>Example (95%, t<sub>0.975;8</sub> = 2.306): s<sub>e</sub> = 0.0146; b₀ ∈ (0.0278, 0.0739); b₁ ∈ (0.0370, 0.0445). Neither interval contains 0, so both parameters are significant: the line really has a slope.</p>
+<p><b>Prediction</b> of the mean of m future observations at x<sub>p</sub>:</p>
+<div class="rule"><div class="eq"><span>ŷ<sub>p</sub> ∓ t<sub>1−α/2; n−2</sub> · s<sub>e</sub> √(1/m + 1/n + (x<sub>p</sub> − x̄)² / (Σx² − n x̄²))</span></div></div>
+<p>The interval is narrowest at x̄ and widens as x<sub>p</sub> moves away: predicting far outside the measured range is risky. A larger future sample m narrows it.</p>
+</sec>
+<sec id="assumptions" t="Assumptions, and how to check them">
+<ol class="steps"><li>A <b>linear</b> relationship between y and x. Check the scatter plot (beware piecewise-linear patterns and outliers).</li><li>The predictor x is non-stochastic and measured without error.</li><li>Errors are statistically <b>independent</b>: residuals against predicted response show no trend.</li><li>Errors are <b>normal</b> with zero mean and <b>constant</b> standard deviation: a normal Q–Q plot of residuals is linear, and residual spread does not grow.</li></ol>
+<fig k="residuals" cap="Residuals against predicted response. Left: what you want. Middle: a curve means the relationship is not linear. Right: a fan means the spread is not constant."/>
+</sec>
+<sec id="beyond" t="Multiple and curvilinear regression">
+<p><b>Multiple linear regression</b> predicts y from k predictors: ŷ = b₀ + b₁x₁ + … + b<sub>k</sub>x<sub>k</sub>. Excel can fit it. Slide example: CPU time from I/O time and memory requirement (7 programs) gives b₀ = −0.161, b₁ = 0.118, b₂ = 0.0265, R² = 0.974. Excel's output lists each coefficient with its standard error, t statistic and CI; a coefficient whose CI contains 0 (as all three do here at 95%) is not significant on its own, even though the model as a whole fits well.</p>
+<p><b>Curvilinear regression</b>: if the scatter plot is not linear, transform to a linear form and fit that:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Non-linear</th><th>Linear form</th></tr></thead><tbody>
+<tr><td>y = a + b/x</td><td>y = a + b(1/x)</td></tr><tr><td>y = 1/(a + bx)</td><td>1/y = a + bx</td></tr><tr><td>y = x/(a + bx)</td><td>x/y = a + bx</td></tr><tr><td>y = a·bˣ</td><td>ln y = ln a + x ln b</td></tr><tr><td>y = a + bxⁿ</td><td>y = a + b(xⁿ)</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">read</span><p>R² = 0.62. What does it say?</p>
+<details><summary>Answer</summary><div class="ans"><p>The model explains 62% of the variation in y; 38% is left unexplained. It says nothing on its own about whether the relationship is causal or the assumptions hold.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">assumption</span><p>Residuals grow with the predicted value. Which assumption fails, and what can you try?</p>
+<details><summary>Answer</summary><div class="ans"><p>Constant standard deviation of errors. Try a transformation (for example ln y) or weighted regression.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Least squares minimizes…","o":["Σ e","Σ e²","max |e|"],"a":1,"w":"The sum of squared residuals."},{"q":"df of SSE in simple regression:","o":["n − 1","n − 2","n"],"a":1,"w":"Two parameters are estimated."},{"q":"A CI for b₁ that contains 0 means…","o":["the slope is not significant","R² = 0","the model is perfect"],"a":0,"w":"The data cannot rule out a flat line."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 8 (adapted from S. Setia, GMU; based on D. Lilja); R. Jain, ch. 14–15.</li></ul>
+</sec>

@@ -1,0 +1,49 @@
+<!--meta {"ghost":"n","lede":"How many runs do you need? Fix the confidence and the precision you want, estimate the spread with a small <b>pilot</b>, then solve the interval formula for <b>n</b>. Precision is expensive: n grows with the <b>square</b> of what you ask for.","meta":["Module 4 · number of measurements","Midterm Q4"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Midterm Q4 was entirely about this relationship: which variables you choose, which one follows, and how n reacts.</span></li><li><span>In your paper, “we ran 30 seeds” needs a reason. This is the reason.</span></li></ul>
+</sec>
+<sec id="relationship" t="The relationship">
+<p>Ask for an interval whose half-width is a fraction e of the mean: (c₁, c₂) = ((1 − e) x̄, (1 + e) x̄). Set the CI half-width equal to that:</p>
+<div class="rule"><div class="eq"><span>z<sub>1−α/2</sub> · s / √n = e · x̄  ⟹  n = ( z<sub>1−α/2</sub> · s / (e · x̄) )²</span></div><div class="terms"><div><var>z</var>set by the confidence you want</div><div><var>s, x̄</var>spread and mean, estimated from a pilot</div><div><var>e</var>allowed relative error, e.g. 0.035 for ±3.5%</div><div><var>n</var>the answer</div></div></div>
+<div class="tbl-wrap"><table><thead><tr><th>Variable</th><th>Role when you design the experiment</th></tr></thead><tbody>
+<tr><td>Confidence (z), precision (e)</td><td><b>Independent</b>: you choose them (requirements of the study)</td></tr>
+<tr><td>s, x̄</td><td>Properties of the system; you do not choose them, you <b>estimate</b> them from a pilot</td></tr>
+<tr><td>n</td><td><b>Dependent</b>: it follows from all the others</td></tr>
+</tbody></table></div>
+<p>s/x̄ is the COV, so n = (z × COV / e)². Halve e → 4× n. Double the COV → 4× n. Higher confidence → bigger z → more runs.</p>
+</sec>
+<sec id="chicken-egg" t="The chicken-and-egg problem">
+<p>n depends on x̄ and s, but you need measurements to know them. Solution: run a small <g k="pilot-study">pilot</g>, estimate s and x̄, compute n, then run the real experiment.</p>
+<h3>Slide example</h3>
+<p>Pilot: x̄ = 7.94 s, s = 2.14 s (the disk example). Goal: 90% confidence that the mean is within 7% of the actual mean.</p>
+<ol class="steps"><li>“Within 7%” means the whole interval is 7% wide: ±3.5%, so <b>e = 0.035</b>.</li><li>90% → α = 0.10 → 1 − α/2 = 0.95. (The slide writes “α = 0.90”; it means 1 − α.)</li><li>n = (1.895 × 2.14 / (0.035 × 7.94))² = 212.9 → <b>213 measurements</b>.</li></ol>
+<p class="ans-final">With 213 runs, there is a 90% chance the true mean is within ±3.5% of the measured mean.</p>
+<div class="box ctx"><span class="bt">Context the slides skip</span><p>The formula is written with z, but 1.895 is t<sub>0.95;7</sub> from the 8-run pilot. With z = 1.645 you would get about 161. Using t is the cautious choice. Always round <b>up</b>.</p></div>
+<lab w="samplesize"/>
+</sec>
+<sec id="reactions" t="How n reacts: the midterm reasoning">
+<div class="tbl-wrap"><table><thead><tr><th>Situation</th><th>Consequence</th></tr></thead><tbody>
+<tr><td>Pilot shows a larger spread than expected</td><td>n must <b>increase</b>; n ∝ s², so if s doubles, n × <b>4</b></td></tr>
+<tr><td>You want half the error e</td><td>n × 4</td></tr>
+<tr><td>n is fixed (budget), you want a narrower interval</td><td>Give up <b>confidence</b> (smaller z). A narrower interval you are less sure of.</td></tr>
+<tr><td>You double n</td><td>Width × 1/√2 ≈ 0.71, only 29% narrower</td></tr>
+</tbody></table></div>
+<div class="box focus"><span class="bt">The cost of precision</span><p>Cost grows linearly with n, but precision grows only with √n. Each extra digit of precision (width ÷ 10) costs 100 times the measurements. That is why you aim for the precision you <b>need</b>, not the most you can get.</p></div>
+</sec>
+<sec id="proportions" t="Number of samples for a proportion">
+<div class="rule"><div class="eq"><span>n = z²<sub>1−α/2</sub> · p(1 − p) / (e · p)²</span></div></div>
+<p>OS example: 95% confidence, e = 0.005 (relative), p = 0.1097 → n ≈ 1.25 million interrupts; at one per 10 ms that is <b>3.46 hours</b>.</p>
+<div class="box ctx"><span class="bt">Relative or absolute error?</span><p>Here e is relative: ±0.5% <i>of p</i>, which is ±0.00055 absolute; hence the huge n. If the question means ±0.5 percentage points (absolute 0.005), drop p from the denominator: n = 1.96² × 0.1097 × 0.8903 / 0.005² ≈ 15,000 samples, about 2.5 minutes. Read which one is meant.</p></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">compute</span><p>Pilot: COV = 0.2. You want 95% confidence within ±2%. How many runs (use z)?</p>
+<details><summary>Answer</summary><div class="ans"><p>n = (1.96 × 0.2 / 0.02)² = 19.6² = 384.2 → 385.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">reason</span><p>You computed n = 100. Your supervisor wants 99% instead of 95%. Roughly how many?</p>
+<details><summary>Answer</summary><div class="ans"><p>n ∝ z²: (2.576/1.96)² = 1.73 → about 173.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"If the pilot’s standard deviation doubles, n…","o":["doubles","quadruples","halves"],"a":1,"w":"n ∝ s²."},{"q":"Which variable is the dependent one when planning?","o":["the confidence level","the allowed error","the number of measurements"],"a":2,"w":"You choose confidence and error; n follows."},{"q":"“Within 7%” in the slide example means e = …","o":["0.07","0.035","0.7"],"a":1,"w":"A 7%-wide interval is ±3.5%."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 4 (slides 20–24, 33–34); D. Lilja, ch. 4; midterm Q4.</li></ul>
+</sec>

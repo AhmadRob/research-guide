@@ -1,0 +1,51 @@
+<!--meta {"ghost":"F","lede":"For more than two alternatives, <b>ANOVA</b> splits the total variation into variation <b>between</b> alternatives (real differences plus noise) and <b>within</b> them (noise). If the between part is statistically larger, the alternatives differ. <b>Contrasts</b> then say which.","meta":["Module 5 · One-factor ANOVA"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Comparing three or more systems with many pairwise t-tests inflates false alarms. ANOVA asks one question at one α.</span></li><li><span>It is the base of all experimental designs in Part 4.</span></li></ul>
+</sec>
+<sec id="idea" t="The idea">
+<p>Make n measurements of each of k alternatives; y<sub>ij</sub> = i-th measurement of alternative j. Assume the errors are independent and Gaussian.</p>
+<div class="rule"><div class="eq"><span>y<sub>ij</sub> = ȳ<sub>..</sub> + α<sub>j</sub> + e<sub>ij</sub></span></div><div class="terms"><div><var>ȳ<sub>..</sub></var>overall mean</div><div><var>α<sub>j</sub> = ȳ<sub>.j</sub> − ȳ<sub>..</sub></var><g k="effect">effect</g> of alternative j (deviation of its column mean from the overall mean)</div><div><var>e<sub>ij</sub> = y<sub>ij</sub> − ȳ<sub>.j</sub></var>error (deviation from its own column mean)</div></div></div>
+<p>A dot in a subscript means “averaged over that index”. The effect is measured <b>across</b> alternatives, the error <b>within</b> one. Effects sum to zero.</p>
+<fig k="anova_dots" cap="The slide data. Each dot is a measurement; bars are column means; the dashed line is the overall mean. Alternative 3 sits far above the others."/>
+</sec>
+<sec id="sums" t="Sums of squares, df and F">
+<div class="rule"><div class="eq"><span>SST = SSA + SSE</span></div><div class="terms"><div><var>SST</var>Σ (y<sub>ij</sub> − ȳ<sub>..</sub>)², total variation</div><div><var>SSA</var>n Σ α<sub>j</sub>², variation due to alternatives</div><div><var>SSE</var>Σ e<sub>ij</sub>², variation due to errors</div></div></div>
+<p>SSA/SST is the fraction of variation explained by the alternatives; SSE/SST the fraction due to error. But is SSA <b>statistically</b> larger? Divide each by its degrees of freedom to get comparable variances (mean squares), and compare with an F-test.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Variation</th><th>Alternatives</th><th>Error</th><th>Total</th></tr></thead><tbody>
+<tr><td>Sum of squares</td><td>SSA</td><td>SSE</td><td>SST</td></tr>
+<tr><td>Degrees of freedom</td><td>k − 1</td><td>k(n − 1)</td><td>kn − 1</td></tr>
+<tr><td>Mean square</td><td>s<sub>a</sub>² = SSA/(k − 1)</td><td>s<sub>e</sub>² = SSE/[k(n − 1)]</td><td></td></tr>
+<tr><td>Computed F</td><td>s<sub>a</sub>² / s<sub>e</sub>²</td><td></td><td></td></tr>
+<tr><td>Tabulated F</td><td>F<sub>[1−α; k−1, k(n−1)]</sub></td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Why these df: k effects that sum to 0 leave k − 1 free; each column's n errors sum to 0, leaving n − 1 free per column. If F<sub>computed</sub> &gt; F<sub>table</sub>, you are (1 − α) confident that the variation due to real differences is larger than the variation due to errors.</p>
+</sec>
+<sec id="example" t="Worked example">
+<div class="tbl-wrap"><table><thead><tr><th>Measurement</th><th>Alt 1</th><th>Alt 2</th><th>Alt 3</th></tr></thead><tbody>
+<tr><td>1</td><td>0.0972</td><td>0.1382</td><td>0.7966</td></tr><tr><td>2</td><td>0.0971</td><td>0.1432</td><td>0.5300</td></tr><tr><td>3</td><td>0.0969</td><td>0.1382</td><td>0.5152</td></tr><tr><td>4</td><td>0.1954</td><td>0.1730</td><td>0.6675</td></tr><tr><td>5</td><td>0.0974</td><td>0.1383</td><td>0.5298</td></tr>
+<tr><td>Column mean</td><td>0.1168</td><td>0.1462</td><td>0.6078</td></tr><tr><td>Effect α<sub>j</sub></td><td>−0.1735</td><td>−0.1441</td><td>0.3175</td></tr>
+</tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Alternatives</th><th>Error</th><th>Total</th></tr></thead><tbody>
+<tr><td>SS</td><td>0.7585</td><td>0.0685</td><td>0.8270</td></tr><tr><td>df</td><td>2</td><td>12</td><td>14</td></tr><tr><td>Mean square</td><td>0.3793</td><td>0.0057</td><td></td></tr><tr><td>F</td><td><b>66.4</b></td><td>F<sub>[0.95; 2, 12]</sub> = 3.89</td><td></td></tr>
+</tbody></table></div>
+<p>SSA/SST = 0.917: 91.7% of the variation is due to differences among alternatives; 8.3% is noise. F = 66.4 ≫ 3.89.</p>
+<p class="ans-final">With 95% confidence, the alternatives differ. ANOVA does not say which ones.</p>
+</sec>
+<sec id="contrasts" t="Contrasts: where is the difference?">
+<p>A <g k="contrast">contrast</g> is a weighted combination of effects whose weights sum to zero: c = Σ w<sub>j</sub> α<sub>j</sub>. 1 vs 2: w = (1, −1, 0), so c = α₁ − α₂. {1, 2} vs {3}: w = (½, ½, −1).</p>
+<div class="rule"><div class="eq"><span>s<sub>c</sub>² = s<sub>e</sub>² Σ w<sub>j</sub>² / (kn),  CI: c ∓ t<sub>1−α/2; k(n−1)</sub> · s<sub>c</sub></span></div></div>
+<p>Weights enter squared (variances add even when you subtract). Example, 90% CI for alternative 1 − alternative 2: c = −0.0294; s<sub>c</sub> = √0.0057 × √(2/15) = 0.0275; t<sub>0.95;12</sub> = 1.782 → CI = (−0.078, 0.020).</p>
+<p class="ans-final">The CI includes 0: alternatives 1 and 2 do not differ significantly. The ANOVA result comes from alternative 3.</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">df</span><p>4 alternatives, 6 measurements each. Give df(SSA), df(SSE), df(SST).</p>
+<details><summary>Answer</summary><div class="ans"><p>3, 4 × 5 = 20, 23.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">read</span><p>SSA/SST = 0.30 and F = 1.9 with F<sub>table</sub> = 3.1. Conclusion?</p>
+<details><summary>Answer</summary><div class="ans"><p>Not significant: the alternatives explain 30% of the variation, but that is not statistically larger than the error variation at this α.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"In ANOVA, an error is the distance from…","o":["the overall mean","the column mean","zero"],"a":1,"w":"Effects are across alternatives; errors within one."},{"q":"A significant F tells you…","o":["which alternatives differ","that at least some alternatives differ","nothing"],"a":1,"w":"Use contrasts to find where."},{"q":"Weights of a contrast must…","o":["sum to 1","sum to 0","be positive"],"a":1,"w":"That makes it a comparison."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 5 (slides 40–64); D. Lilja, ch. 5.</li></ul>
+</sec>

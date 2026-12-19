@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experimental design basics · Research.guide</title>
+<meta name="claude:search" content="A free multi-page study guide to research methods and experiment design in computing: confidence intervals, alpha, p-values, hypothesis tests, experimental design, regression and threats to validity, with charts, interactive tools, a solved midterm, practice and a glossary. Minimal off-white and violet design like a modern field guide or textbook.">
+<meta name="description" content="Design of experiments chooses which runs to make so you can isolate each input&#x27;s effect, see interactions, measure the error, and get the most information for your effort. Learn the words, then the trade-off: full coverage vs a clever subset.">
+<meta property="og:title" content="Experimental design basics · Research.guide"><meta property="og:description" content="Design of experiments chooses which runs to make so you can isolate each input&#x27;s effect, see interactions, measure the error, and get the most information for your effort. Learn the words, then the trade-off: full coverage vs a clever subset.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('rg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Research<em>.</em>guide</b><span class="mono">research methods, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="midterm.html">Midterm, solved</a><a href="which-method.html">Which method?</a><a href="example-paper.html">A paper, step by step</a><a href="formulas.html">Formula sheet</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Doing research</h4><ul><li><a href="research-and-science.html">Research and experimental CS</a></li><li><a href="empirical-study.html">Anatomy of an empirical study</a></li><li><a href="literature-review.html">Literature reviews and SLRs <span class="star" title="Exam focus">★</span></a></li><li><a href="research-questions.html">Research questions and hypotheses <span class="star" title="Exam focus">★</span></a></li><li><a href="threats-to-validity.html">Threats to validity <span class="star" title="Exam focus">★</span></a></li><li><a href="authorship-and-plagiarism.html">Authorship and plagiarism</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Describing data</h4><ul><li><a href="means.html">Means: which centre?</a></li><li><a href="variability.html">Variability and box plots</a></li><li><a href="distributions.html">Distributions and Q–Q plots <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Uncertainty and decisions</h4><ul><li><a href="errors.html">Errors, accuracy and precision</a></li><li><a href="confidence-intervals.html">Confidence intervals <span class="star" title="Exam focus">★</span></a></li><li><a href="sample-size.html">How many measurements? <span class="star" title="Exam focus">★</span></a></li><li><a href="hypothesis-testing.html">Hypothesis tests, α and β <span class="star" title="Exam focus">★</span></a></li><li><a href="p-values.html">p-values <span class="star" title="Exam focus">★</span></a></li><li><a href="comparing-two.html">Comparing two systems <span class="star" title="Exam focus">★</span></a></li><li><a href="counting-and-ranks.html">Counting and the rank-sum test <span class="star" title="Exam focus">★</span></a></li><li><a href="one-factor-anova.html">One-factor ANOVA and contrasts</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Designing experiments</h4><ul><li><a href="design-basics.html" aria-current="page">Experimental design basics <span class="star" title="Exam focus">★</span></a></li><li><a href="factorial-anova.html">Two-factor and m-factor ANOVA</a></li><li><a href="two-level-designs.html">2^m designs and contrasts</a></li><li><a href="fractional-factorial.html">Fractional factorial designs</a></li><li><a href="drawing-conclusions.html">From results to conclusions <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Presenting and modelling</h4><ul><li><a href="presenting-results.html">Presenting results <span class="star" title="Exam focus">★</span></a></li><li><a href="regression.html">Linear regression</a></li><li><a href="correlation.html">Correlation is not causation</a></li><li><a href="workloads.html">Workloads and fitting distributions</a></li></ul></div><p class="note">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="ghost" aria-hidden="true">2³</div><div class="crumb"><span class="mono">Part 4</span><span class="mono">Designing experiments</span></div><h1>Experimental design basics</h1><p class="lede">Design of experiments chooses <b>which runs</b> to make so you can isolate each input's effect, see <b>interactions</b>, measure the error, and get the most information for your effort. Learn the words, then the trade-off: full coverage vs a clever subset.</p><div class="meta"><span class="mono">≈ 4 min read</span><span class="prio">★ exam focus</span><span class="mono">Module 6(a) · Design of experiments</span></div><div class="layers" role="group" aria-label="Reading depth"><button type="button" id="lvQuick" aria-pressed="false">Quick revision</button><button type="button" id="lvFull" aria-pressed="true">Full guide</button></div></div>
+<section class="blk reveal" id="why-it-matters"><div class="sh"><span class="mono">01</span><h2>Why it matters</h2></div>
+<ul class="why"><li><span>“Design your experiment” is the 20% phase of the term paper, and the course title.</span></li><li><span>A poor design cannot be fixed by statistics afterwards. A good one makes the analysis simple.</span></li></ul>
+</section>
+<section class="blk reveal" id="goals"><div class="sh"><span class="mono">02</span><h2>Goals</h2></div>
+<ol class="steps"><li><b>Isolate</b> the effect of each input variable.</li><li>Determine the effects of <b>interactions</b>.</li><li>Determine the magnitude of the <b>experimental error</b>.</li><li>Obtain <b>maximum information for a given effort</b>.</li></ol>
+<p>The basic idea: expand one-factor ANOVA to m factors.</p>
+</section>
+<section class="blk reveal" id="terms"><div class="sh"><span class="mono">03</span><h2>Terminology</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><dfn data-g="response-variable">Response variable</dfn></td><td>The measured output (dependent variable)</td><td>Total execution time</td></tr>
+<tr><td><dfn data-g="factor">Factor</dfn></td><td>An input you can change (independent variable)</td><td>Cache size, clock rate, bytes sent</td></tr>
+<tr><td><dfn data-g="level">Level</dfn></td><td>A specific value of a factor; continuous or discrete</td><td>32, 64, 128 MB; system type</td></tr>
+<tr><td><dfn data-g="replication">Replication</dfn></td><td>Re-running the whole experiment at the same levels</td><td>3 repetitions per configuration, to measure error</td></tr>
+<tr><td><dfn data-g="interaction">Interaction</dfn></td><td>The effect of one factor depends on the level of another</td><td>More memory helps only at high multiprogramming</td></tr>
+</tbody></table></div>
+<div class="box ctx"><span class="bt">Context the slides assume</span><p>Two more principles from Montgomery: <b>randomization</b> (run configurations in random order so drift and warm-up do not line up with a factor) and <b>blocking</b> (group runs by a nuisance factor, such as the machine, and compare within groups; pairing is the simplest block). Both protect internal validity.</p></div>
+</section>
+<section class="blk reveal deep" id="ofat"><div class="sh"><span class="mono">04</span><h2>Why not one factor at a time?</h2></div>
+<p>Changing one factor while holding the others fixed (OFAT) is intuitive, but it cannot see interactions: if memory only matters at high load, OFAT at low load says “memory does nothing”. A factorial design varies factors together, so every run informs every effect, and interactions become measurable.</p>
+</section>
+<section class="blk reveal" id="full-vs-pairwise"><div class="sh"><span class="mono">05</span><h2>Full coverage vs pairwise coverage</h2></div>
+<p>Example: test deployment configurations with three two-valued parameters: browser (Chrome A, Safari B), OS (iOS J, Android K), content (HTML5 Y, JavaScript Z).</p>
+<ul><li><b>All combinations</b>: 2³ = 8 test configurations.</li><li><b>All pairwise interaction elements</b>: C(3, 2) × 2 × 2 = 12 pairs (AJ, AK, BJ, BK, AY, AZ, BY, BZ, JY, JZ, KY, KZ).</li><li>One configuration, say A-J-Y, covers 3 of the 12 pairs (AJ, AY, JY).</li></ul>
+<div class="tbl-wrap"><table><thead><tr><th>Tests added</th><th>New pairs covered</th><th>Degree-2 coverage</th></tr></thead><tbody>
+<tr><td>A J Y</td><td>AJ, AY, JY</td><td>3/12 = 25%</td></tr>
+<tr><td>A K Z</td><td>AK, AZ, KZ</td><td>6/12 = 50%</td></tr>
+<tr><td>B J Z</td><td>BJ, BZ, JZ</td><td>9/12 = 75%</td></tr>
+<tr><td>B K Y</td><td>BK, BY, KY</td><td>12/12 = 100%</td></tr>
+</tbody></table></div>
+<p class="ans-final">4 tests cover every pair, instead of 8 for every combination.</p>
+<p>The gain grows fast: a system with 61 parameters (29 with 2 values, 17 with 3, 15 with 4) has 2²⁹ × 3¹⁷ × 4¹⁵ ≈ 7.4 × 10²⁵ combinations; pairwise needs <b>41 tests</b>. The price: three-way and higher interactions are not covered.</p>
+</section>
+<section class="blk reveal" id="orthogonal"><div class="sh"><span class="mono">06</span><h2>Building tests from ±1 tables</h2></div>
+<p>Map each two-valued parameter to −1 and +1. A complete table for k base factors has 2<sup>k</sup> rows; extra columns are products of base columns.</p>
+<div class="tbl-wrap"><table><thead><tr><th>A</th><th>B</th><th>C = A·B</th></tr></thead><tbody>
+<tr><td>−1</td><td>−1</td><td>1</td></tr><tr><td>−1</td><td>1</td><td>−1</td></tr><tr><td>1</td><td>−1</td><td>−1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<p>4 tests cover all pairs of up to <b>3</b> two-valued parameters (A, B, C = AB). With 8 rows (A, B, C and D = AB, E = AC, F = BC, G = ABC), 8 tests handle up to <b>7</b> two-valued parameters. Every pair of columns shows each of the four combinations (−−, −+, +−, ++) equally often: the columns are <b>orthogonal</b>. This is the same table used for <a href="fractional-factorial.html">fractional factorial designs</a>.</p>
+</section>
+<section class="blk reveal" id="choose"><div class="sh"><span class="mono">07</span><h2>Choosing a design</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Situation</th><th>Design</th><th>Page</th></tr></thead><tbody>
+<tr><td>One factor, several levels</td><td>One-factor ANOVA</td><td><a href="one-factor-anova.html">→</a></td></tr>
+<tr><td>Two or a few factors, need interactions</td><td>Full factorial with replication</td><td><a href="factorial-anova.html">→</a></td></tr>
+<tr><td>Many factors, want the important ones</td><td>n2<sup>m</sup> screening (two levels each)</td><td><a href="two-level-designs.html">→</a></td></tr>
+<tr><td>Many factors, few runs, high-order interactions negligible</td><td>2<sup>k−p</sup> fractional factorial</td><td><a href="fractional-factorial.html">→</a></td></tr>
+<tr><td>Configuration testing</td><td>Pairwise (combinatorial) coverage</td><td>this page</td></tr>
+</tbody></table></div>
+<div class="box paper"><span class="bt">In your paper</span><p>Give a design matrix: factors, levels, response metrics, replicates, and total runs. The example paper: 2 split strategies × 2 supervision designs × 30 seeds = 120 runs, a complete 2 × 2 factorial. <a href="example-paper.html#design">See it</a>.</p></div>
+</section>
+<section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<div class="q"><span class="qn">Q1</span><span class="tag">terms</span><p>You test a web server with thread pool size (8, 16, 32) and cache (on, off), measuring throughput, 5 times each. Name the parts.</p>
+<details><summary>Answer</summary><div class="ans"><p>Response: throughput. Factors: pool size (3 levels), cache (2 levels). Replications: 5. Total runs: 3 × 2 × 5 = 30.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">pairs</span><p>How many pairwise interaction elements for 4 two-valued parameters?</p>
+<details><summary>Answer</summary><div class="ans"><p>C(4, 2) × 2 × 2 = 6 × 4 = 24.</p></div></details></div>
+</section>
+<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<div class="quiz" data-quiz='[{"q":"Replication is needed to…","o":["measure experimental error","reduce the number of runs","test more levels"],"a":0,"w":"Without it, error and interaction cannot be separated."},{"q":"An interaction means…","o":["two factors are correlated","one factor’s effect depends on another’s level","the response is noisy"],"a":1,"w":"The definition from the slides."},{"q":"Pairwise coverage of 3 two-valued parameters needs at least…","o":["4 tests","8 tests","12 tests"],"a":0,"w":"Each test covers 3 of the 12 pairs."}]'></div>
+</section>
+<section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>
+<ul><li>M. Ahmed, ICS 500 slides, Module 6(a) (slides 1–15); D. C. Montgomery, <i>Design and Analysis of Experiments</i>; D. Lilja, ch. 9.</li></ul>
+</section>
+<nav class="pager" aria-label="Previous and next topic"><a href="one-factor-anova.html"><span class="mono">← Previous</span><b>One-factor ANOVA and contrasts</b></a><a class="nx" href="factorial-anova.html"><span class="mono">Next →</span><b>Two-factor and m-factor ANOVA</b></a></nav><footer class="foot"><p class="credit">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob. Dr. Ahmed's contact (from the syllabus): moataz@kfupm.edu.sa, office 22/302. Not official course material: if this guide and the slides disagree, the slides and the instructor win.</p><div class="links"><a href="index.html">Research.guide</a><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">Old notes</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#why-it-matters">Why it matters</a><a href="#goals">Goals</a><a href="#terms">Terminology</a><a href="#ofat" class=deep>Why not one factor at a time?</a><a href="#full-vs-pairwise">Full coverage vs pairwise coverage</a><a href="#orthogonal">Building tests from ±1 tables</a><a href="#choose">Choosing a design</a><a href="#practice">Practice</a><a href="#check-yourself">Check yourself</a><a href="#sources" class=deep>Sources</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

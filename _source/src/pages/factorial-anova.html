@@ -1,0 +1,56 @@
+<!--meta {"ghost":"AB","lede":"With two factors, the total variation splits into four parts: factor A, factor B, their <b>interaction</b> AB, and error. Each gets an F-test. You must <b>replicate</b>: with one run per cell, interaction and error cannot be told apart.","meta":["Module 6(a) · two-factor ANOVA","Module 6(b) · m factors"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Real systems have several inputs; this is how you say which one matters, and by how much (as a percentage of variation).</span></li><li><span>The “need for replications” argument is a classic exam reasoning question.</span></li></ul>
+</sec>
+<sec id="model" t="The model">
+<p>Factor A has a levels, factor B has b levels, with n measurements for each combination: abn measurements in total.</p>
+<div class="rule"><div class="eq"><span>y<sub>ijk</sub> = ȳ<sub>...</sub> + α<sub>i</sub> + β<sub>j</sub> + γ<sub>ij</sub> + e<sub>ijk</sub></span></div><div class="terms"><div><var>α<sub>i</sub>, β<sub>j</sub></var>effects of A and B</div><div><var>γ<sub>ij</sub></var>interaction of A and B</div><div><var>e<sub>ijk</sub></var>measurement error (k = replication)</div></div></div>
+<div class="rule"><div class="eq"><span>SST = SSA + SSB + SSAB + SSE</span></div></div>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>A</th><th>B</th><th>AB</th><th>Error</th><th>Total</th></tr></thead><tbody>
+<tr><td>df</td><td>a − 1</td><td>b − 1</td><td>(a − 1)(b − 1)</td><td>ab(n − 1)</td><td>abn − 1</td></tr>
+<tr><td>Mean square</td><td>SSA/(a − 1)</td><td>SSB/(b − 1)</td><td>SSAB/[(a − 1)(b − 1)]</td><td>SSE/[ab(n − 1)]</td><td></td></tr>
+<tr><td>F</td><td>s<sub>a</sub>²/s<sub>e</sub>²</td><td>s<sub>b</sub>²/s<sub>e</sub>²</td><td>s<sub>ab</sub>²/s<sub>e</sub>²</td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Each F is compared with F<sub>[1−α; df(effect), ab(n−1)]</sub>.</p>
+</sec>
+<sec id="replication" t="Why you must replicate">
+<p>If n = 1 (one measurement per configuration), one can show SSAB = SST − SSA − SSB. Since SSE = SST − SSA − SSB − SSAB, that gives <b>SSE = 0</b>: no information about measurement errors. You cannot separate the effect of interactions from measurement noise. <b>Replicate each configuration at least twice.</b> (Also: df(SSE) = ab(n − 1) = 0 when n = 1.)</p>
+</sec>
+<sec id="example" t="Worked example: user response time">
+<p>A = degree of multiprogramming (1–4), B = memory size (32, 64, 128 MB), response = user response time (s), n = 2 replications.</p>
+<div class="tbl-wrap"><table><thead><tr><th>A \ B</th><th>32 MB</th><th>64 MB</th><th>128 MB</th></tr></thead><tbody>
+<tr><td>1</td><td>0.25, 0.28</td><td>0.21, 0.19</td><td>0.15, 0.11</td></tr>
+<tr><td>2</td><td>0.52, 0.48</td><td>0.45, 0.49</td><td>0.36, 0.30</td></tr>
+<tr><td>3</td><td>0.81, 0.76</td><td>0.66, 0.59</td><td>0.50, 0.61</td></tr>
+<tr><td>4</td><td>1.50, 1.61</td><td>1.45, 1.32</td><td>0.70, 0.68</td></tr>
+</tbody></table></div>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>A</th><th>B</th><th>AB</th><th>Error</th></tr></thead><tbody>
+<tr><td>Sum of squares</td><td>3.3714</td><td>0.5152</td><td>0.4317</td><td>0.0293</td></tr>
+<tr><td>df</td><td>3</td><td>2</td><td>6</td><td>12</td></tr>
+<tr><td>Mean square</td><td>1.1238</td><td>0.2576</td><td>0.0720</td><td>0.0024</td></tr>
+<tr><td>Computed F</td><td>460.2</td><td>105.5</td><td>29.5</td><td></td></tr>
+<tr><td>Tabulated F (95%)</td><td>3.49</td><td>3.89</td><td>3.00</td><td></td></tr>
+</tbody></table></div>
+<fig k="interaction" cap="Cell means. The lines are not parallel: at A = 4, going from 64 to 128 MB cuts the time in half, at A = 1 it barely matters. That non-parallelism is the AB interaction."/>
+<p class="ans-final">77.6% of the variation is due to multiprogramming, 11.8% to memory, 9.9% to their interaction, 0.7% to error. With 95% confidence, all effects and the interaction are significant.</p>
+<p>(Recomputing gives 77.5%, 11.9%, 9.9%, 0.7%: rounding.)</p>
+<div class="box why2"><span class="bt">How to read an interaction plot</span><p>Parallel lines → no interaction: B shifts the response by the same amount at every level of A. Lines that diverge, converge or cross → interaction: the best memory size depends on the load.</p></div>
+</sec>
+<sec id="m-factor" t="m factors">
+<p>For three factors A, B, C the effects are A, B, C, AB, AC, BC and ABC: 2<sup>m</sup> − 1 terms. df: (a − 1), …, (a − 1)(b − 1), …, (a − 1)(b − 1)(c − 1); error abc(n − 1); total abcn − 1.</p>
+<ol class="steps"><li>Calculate the 2<sup>m</sup> − 1 sum-of-squares terms and SSE.</li><li>Find each term's degrees of freedom.</li><li>Calculate the mean squares (variances).</li><li>Calculate the F statistics.</li><li>Find the critical F values in the table.</li><li>If F<sub>computed</sub> &gt; F<sub>table</sub>: (1 − α) confidence the effect is significant.</li></ol>
+<h3>The problem: size</h3>
+<p>m factors, v levels, n replications → n·v<sup>m</sup> experiments. With m = 5, v = 4, n = 3: 3 × 4⁵ = <b>3,072</b> experiments. That motivates <a href="two-level-designs.html">two-level</a> and <a href="fractional-factorial.html">fractional</a> designs.</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">df</span><p>a = 3, b = 2, n = 4. Give all df.</p>
+<details><summary>Answer</summary><div class="ans"><p>A 2, B 1, AB 2, error 3 × 2 × 3 = 18, total 23. Check: 2 + 1 + 2 + 18 = 23.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">reason</span><p>A colleague ran each of 12 configurations once and reports a significant interaction. What is wrong?</p>
+<details><summary>Answer</summary><div class="ans"><p>With n = 1, SSE = 0 and df(error) = 0: there is no error estimate, so no F-test for the interaction is possible. What they call interaction is mixed with noise.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"With n = 1 replication, SSE equals…","o":["SST","0","SSAB"],"a":1,"w":"All leftover variation is absorbed by SSAB."},{"q":"df(SSAB) for a = 4, b = 3:","o":["12","6","7"],"a":1,"w":"(a − 1)(b − 1) = 3 × 2."},{"q":"Non-parallel lines in an interaction plot mean…","o":["no interaction","an interaction","measurement error"],"a":1,"w":"The effect of one factor depends on the other."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 6(a) (slides 16–30), Module 6(b) (slides 3–6); D. Lilja, ch. 9.</li></ul>
+</sec>

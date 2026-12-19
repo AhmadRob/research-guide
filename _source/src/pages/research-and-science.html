@@ -1,0 +1,64 @@
+<!--meta {"ghost":"H","lede":"Research makes new knowledge. In computing, <b>experimental</b> research tests claims about systems with careful measurement and statistics. This page sets the words straight: science, engineering, research, model, theory and hypothesis.","meta":["Module 1 · Introduction"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>The course goal: plan, conduct and report empirical studies, and judge other people's studies.</span></li><li><span>Exam questions ask about <b>your term paper</b>. You need the vocabulary to describe it: hypothesis, model, theory, contribution, validity.</span></li><li><span>Module 1 is short. Learn its ideas, not its lists. The details that get examined are threats to validity (next pages).</span></li></ul>
+</sec>
+<sec id="experiment" t="What is an experiment?">
+<p>An <g k="experiment">experiment</g> is a test, or a series of tests, in which you make <b>purposeful changes</b> to the input variables of a process or system, so that you can observe and explain the changes in the output response.</p>
+<p>The classic <g k="scientific-method">scientific method</g> has four moves:</p>
+<ol class="steps"><li><b>Identify a problem and form a hypothesis.</b> The hypothesis must be testable and refutable.</li><li><b>Design an experiment</b> that could show the hypothesis is wrong.</li><li><b>Conduct the experiment</b> and collect measurements.</li><li><b>Test the hypothesis</b> with statistical techniques.</li></ol>
+<p>There is no single official scientific method. Every version rests on empirical evidence and logical reasoning: systematic observation, precise measurement and controlled experiments, used to test and refine hypotheses. In practice it is a cycle: results suggest new questions, and new questions need new studies.</p>
+</sec>
+<sec id="experimental-cs" t="Experimental computer science">
+<p>Feitelson (2006) lists three meanings of “experimental computer science”:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Meaning</th><th>What it is</th></tr></thead><tbody>
+<tr><td>Building systems</td><td>Building hardware or software; the counterpart of theoretical CS.</td></tr>
+<tr><td>Modelling systems (Denning)</td><td>Mathematical models of how computer systems behave. Experiments are the feedback step in an engineering loop.</td></tr>
+<tr><td><b>Evaluating systems</b></td><td>Evaluating computer systems with the rigorous methods of the natural sciences. <b>This is the focus of ICS 500.</b></td></tr>
+</tbody></table></div>
+<p>Feitelson also argues for <b>observation</b> of the real world, as in the natural sciences: for example, analysing measured network traffic, even when you change nothing.</p>
+<div class="box ctx"><span class="bt">Context</span><p>“Evaluation” is what your term paper does: you take a system, algorithm or method, design experiments, and decide with statistics whether a claim about it holds.</p></div>
+</sec>
+<sec id="continuum" t="Science, engineering, development, research">
+<div class="tbl-wrap"><table><thead><tr><th>Activity</th><th>Goal</th><th>Output</th></tr></thead><tbody>
+<tr><td>Science</td><td>Discover and explain truths about the world</td><td>Principles, models, laws</td></tr>
+<tr><td>Engineering</td><td>Design solutions under constraints, using science and maths</td><td>Blueprints, architectures, prototypes</td></tr>
+<tr><td>Development</td><td>Turn a design into a working system</td><td>Implementations, deployed systems</td></tr>
+<tr><td>Research</td><td>Generate new knowledge or methods</td><td>Discoveries, methods, innovations</td></tr>
+</tbody></table></div>
+<p>Research is not a fourth box after the other three. It <b>advances and pushes the boundaries of all three</b>: there is research in science, in engineering and in development.</p>
+</sec>
+<sec id="model-theory-hypothesis" t="Model, theory, hypothesis">
+<div class="kv2"><b><g k="model">Model</g></b><span>An abstract representation of a phenomenon. Some details are kept, others left out on purpose.</span><b><g k="theory">Theory</g></b><span>A set of statements that explains a phenomenon and predicts outcomes in a precise, testable way, with precisely defined terms. Simply: the best explanation of all the available evidence.</span><b><g k="hypothesis">Hypothesis</g></b><span>A testable statement derived from a theory. <b>A hypothesis is not a theory.</b></span></div>
+<p>Why theories matter:</p>
+<ul><li>They produce <b>generalizable</b> knowledge.</li><li>They guide data collection: you cannot observe without a perspective that says what to measure.</li><li>They let you compare similar work, because terms are defined the same way.</li><li>They support <b>analytical generalization</b>: understanding <i>why</i> a result holds tells you where else it applies. This is much stronger than statistical generalization from one sample.</li></ul>
+<p>Science also has a character. Explanations must survive empirical checks; a “scientific truth” can be thrown out when new findings arrive. Theory and observation shape each other. Creativity matters: in theories, hypotheses and experiment designs, with a preference for elegance and simplicity.</p>
+</sec>
+<sec id="all-methods-flawed" t="All methods are flawed">
+<div class="tbl-wrap"><table><thead><tr><th>Method</th><th>Built-in weakness</th></tr></thead><tbody>
+<tr><td>Laboratory experiment</td><td>Cannot study large systems in the lab; too many variables to control.</td></tr>
+<tr><td>Case study</td><td>Does one project generalize to others? The researcher chose the questions, which biases the study.</td></tr>
+<tr><td>Survey</td><td>Respondents select themselves. They report what they think they should do, not what they do.</td></tr>
+</tbody></table></div>
+<p>Three strategies make up for this:</p>
+<ul><li><b>Theory building.</b> One hypothesis test is close to pointless on its own (one flawed study), unless it adds evidence for a clearly stated theory.</li><li><b>Empirical induction.</b> A series of studies over time, each probing more of the theory.</li><li><b><g k="mixed-methods">Mixed methods</g>.</b> Several methods on the same research question, so each covers the flaws of the others.</li></ul>
+</sec>
+<sec id="good-practice" t="The researcher's habits" deep>
+<p>The evaluator's job is to look for failures in experimental designs, failures of observation, gaps in reasoning and <b>alternative explanations</b>; to compare new evidence with old; to raise counter-hypotheses; and to build up the weight of evidence.</p>
+<p>Good research practice, from the slides: enthusiasm; open-mindedness; common sense (“avoid looking under the lamppost”: do not search only where it is easy); inventiveness, also in managing resources; confidence in your own judgment, and knowing when you are wrong; consistency and care about detail (keep complete records); the ability to communicate (writing is a research technique); and honesty.</p>
+<p>The basics of doing research: finding good research questions, theory building, research design, ethics, evidence and measurement, and the peer review process. The caveat slide sums up the teaching style: “Tell me and I forget, teach me and I may remember, involve me and I learn.”</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Calling a hypothesis a theory.</b> A hypothesis is one testable claim derived from a theory.</p></div><div><p><b>Thinking one significant test proves something.</b> One study is one flawed piece of evidence; theories need many.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">terms</span><p>Your paper claims “caching tool X reduces latency”. Is this a model, a theory or a hypothesis?</p>
+<details><summary>Answer</summary><div class="ans"><p>A hypothesis: a single testable claim. The theory would explain <i>why</i> X reduces latency (for example, a model of access locality) and predict when it will and will not.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">methods</span><p>Why combine a lab experiment with a survey of practitioners?</p>
+<details><summary>Answer</summary><div class="ans"><p>Mixed methods: the experiment controls variables but uses a small, artificial setting; the survey reaches real practice but suffers from self-selection and self-report. Each covers the other's weakness.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Which meaning of experimental CS is the focus of ICS 500?","o":["Building systems","Mathematical modelling of systems","Evaluating systems with rigorous methods"],"a":2,"w":"Evaluation with the methods of the natural sciences."},{"q":"A hypothesis must be…","o":["proven before publishing","testable and refutable","derived from a survey"],"a":1,"w":"If no result could refute it, it is not a scientific hypothesis."},{"q":"Theories support which kind of generalization?","o":["Analytical","Only statistical","None"],"a":0,"w":"Knowing why a result holds tells you where it applies."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 1 (adapted from S. Easterbrook and D. E. Perry).</li><li>D. Feitelson (2006), “Experimental Computer Science: The Need for a Cultural Change”.</li><li>D. C. Montgomery, <i>Design and Analysis of Experiments</i> (definition of an experiment).</li></ul>
+</sec>

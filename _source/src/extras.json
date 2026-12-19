@@ -1,0 +1,11 @@
+[
+ {"slug":"index","title":"Home","ptitle":"Research.guide · research methods, simply","desc":"A free study guide to research methods and experiment design in computing (KFUPM ICS 500): one page per topic, charts, tools, the solved midterm and practice.","wide":true},
+ {"slug":"midterm","title":"Midterm, solved","ptitle":"ICS 500 midterm, solved · Research.guide","desc":"The Term 261 midterm: every question with a full answer, charts and the idea behind it.","toc":true},
+ {"slug":"which-method","title":"Which method?","ptitle":"Which method? · Research.guide","desc":"Pick the right summary, interval, test or design for your situation, and a checklist for writing up results.","toc":true},
+ {"slug":"example-paper","title":"A paper, step by step","ptitle":"A paper, step by step · Research.guide","desc":"How a real KFUPM paper uses every phase of the course: framework, gaps, RQs, hypotheses, factorial design, tests and threats to validity.","toc":true},
+ {"slug":"formulas","title":"Formula sheet","ptitle":"Formula sheet · Research.guide","desc":"Every formula of the course on one page, each with what it means and what moves it.","toc":true},
+ {"slug":"glossary","title":"Glossary","ptitle":"Glossary · Research.guide","desc":"Every term in the course, A to Z, with a link to the page that explains it."},
+ {"slug":"practice","title":"Practice","ptitle":"Practice · Research.guide","desc":"Worked problems from every topic with answers, and a random mixed quiz."},
+ {"slug":"flashcards","title":"Flashcards","ptitle":"Flashcards · Research.guide","desc":"One flashcard per glossary term."},
+ {"slug":"about","title":"About","ptitle":"About · Research.guide","desc":"What this guide is, what it is based on, and how to use it."}
+]

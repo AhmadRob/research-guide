@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which method? · Research.guide</title>
+<meta name="claude:search" content="A free multi-page study guide to research methods and experiment design in computing: confidence intervals, alpha, p-values, hypothesis tests, experimental design, regression and threats to validity, with charts, interactive tools, a solved midterm, practice and a glossary. Minimal off-white and violet design like a modern field guide or textbook.">
+<meta name="description" content="Pick the right summary, interval, test or design for your situation, and a checklist for writing up results.">
+<meta property="og:title" content="Which method? · Research.guide"><meta property="og:description" content="Pick the right summary, interval, test or design for your situation, and a checklist for writing up results.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f6f3">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('rg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9 Z" fill="var(--d-edge-strong)"/></marker>
+</defs></svg>
+<div class="ruler" aria-hidden="true"><i id="prog"></i></div>
+<header class="top">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="Open topics" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="brand" href="index.html"><b>Research<em>.</em>guide</b><span class="mono">research methods, simply</span></a>
+  <nav class="topnav" aria-label="Guide pages"><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="formulas.html">Formulas</a><a href="practice.html">Practice</a></nav>
+  <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="midterm.html">Midterm, solved</a><a href="which-method.html" aria-current="page">Which method?</a><a href="example-paper.html">A paper, step by step</a><a href="formulas.html">Formula sheet</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Doing research</h4><ul><li><a href="research-and-science.html">Research and experimental CS</a></li><li><a href="empirical-study.html">Anatomy of an empirical study</a></li><li><a href="literature-review.html">Literature reviews and SLRs <span class="star" title="Exam focus">★</span></a></li><li><a href="research-questions.html">Research questions and hypotheses <span class="star" title="Exam focus">★</span></a></li><li><a href="threats-to-validity.html">Threats to validity <span class="star" title="Exam focus">★</span></a></li><li><a href="authorship-and-plagiarism.html">Authorship and plagiarism</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Describing data</h4><ul><li><a href="means.html">Means: which centre?</a></li><li><a href="variability.html">Variability and box plots</a></li><li><a href="distributions.html">Distributions and Q–Q plots <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Uncertainty and decisions</h4><ul><li><a href="errors.html">Errors, accuracy and precision</a></li><li><a href="confidence-intervals.html">Confidence intervals <span class="star" title="Exam focus">★</span></a></li><li><a href="sample-size.html">How many measurements? <span class="star" title="Exam focus">★</span></a></li><li><a href="hypothesis-testing.html">Hypothesis tests, α and β <span class="star" title="Exam focus">★</span></a></li><li><a href="p-values.html">p-values <span class="star" title="Exam focus">★</span></a></li><li><a href="comparing-two.html">Comparing two systems <span class="star" title="Exam focus">★</span></a></li><li><a href="counting-and-ranks.html">Counting and the rank-sum test <span class="star" title="Exam focus">★</span></a></li><li><a href="one-factor-anova.html">One-factor ANOVA and contrasts</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Designing experiments</h4><ul><li><a href="design-basics.html">Experimental design basics <span class="star" title="Exam focus">★</span></a></li><li><a href="factorial-anova.html">Two-factor and m-factor ANOVA</a></li><li><a href="two-level-designs.html">2^m designs and contrasts</a></li><li><a href="fractional-factorial.html">Fractional factorial designs</a></li><li><a href="drawing-conclusions.html">From results to conclusions <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Presenting and modelling</h4><ul><li><a href="presenting-results.html">Presenting results <span class="star" title="Exam focus">★</span></a></li><li><a href="regression.html">Linear regression</a></li><li><a href="correlation.html">Correlation is not causation</a></li><li><a href="workloads.html">Workloads and fitting distributions</a></li></ul></div><p class="note">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="crumb"><span class="mono">Reference</span><span class="mono">For your research</span></div><h1>Which method?</h1><p class="lede">A decision map for real studies: what to report, which interval or test to run, which design to choose, and a checklist for writing it up. Each row links to the page that explains it.</p></div>
+
+<section class="blk reveal" id="describe"><div class="sh"><span class="mono">01</span><h2>Describing your measurements</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Your situation</th><th>Use</th><th>Page</th></tr></thead><tbody>
+<tr><td>Summarize times, or anything whose sum is meaningful</td><td>Arithmetic mean</td><td><a href="means.html">means</a></td></tr>
+<tr><td>Summarize rates (MFLOPS, bandwidth)</td><td>Harmonic mean</td><td><a href="means.html#good-mean">means</a></td></tr>
+<tr><td>Multiplicative effects (successive speedups)</td><td>Geometric mean</td><td><a href="means.html#geometric">means</a></td></tr>
+<tr><td>Skewed data, outliers</td><td>Median + SIQR or percentiles, box plot</td><td><a href="variability.html">variability</a></td></tr>
+<tr><td>Symmetric, unimodal data</td><td>Mean + s (or COV)</td><td><a href="variability.html#choose">variability</a></td></tr>
+<tr><td>Is my data normal? Do two sets share a shape?</td><td>Q–Q plot (+ Shapiro–Wilk or A–D test)</td><td><a href="distributions.html">distributions</a></td></tr>
+<tr><td>Relationship between two variables</td><td>Scatter plot, then correlation or regression</td><td><a href="correlation.html">correlation</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="precision"><div class="sh"><span class="mono">02</span><h2>Precision and sample size</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Question</th><th>Use</th><th>Condition</th></tr></thead><tbody>
+<tr><td>How precise is my mean? (n ≥ 30)</td><td>CI with z</td><td>CLT</td></tr>
+<tr><td>How precise is my mean? (n &lt; 30)</td><td>CI with t, n − 1 df</td><td>Data roughly normal</td></tr>
+<tr><td>How precise is a proportion?</td><td>CI for π</td><td>np ≥ 10 and n(1 − p) ≥ 10</td></tr>
+<tr><td>How many runs do I need?</td><td>n = (z·s / (e·x̄))² from a pilot</td><td>Round up</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="compare"><div class="sh"><span class="mono">03</span><h2>Comparing alternatives</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Your data</th><th>Use</th><th>Page</th></tr></thead><tbody>
+<tr><td>One mean against a claimed value</td><td>z test (σ known / large n) or t test</td><td><a href="hypothesis-testing.html">tests</a></td></tr>
+<tr><td>Quick look at two systems</td><td>Visual CI test</td><td><a href="comparing-two.html#visual">two systems</a></td></tr>
+<tr><td>Two systems, same inputs (workloads, seeds, users)</td><td><b>Paired</b>: CI of mean difference (t, n − 1 df)</td><td><a href="comparing-two.html#paired-example">paired</a></td></tr>
+<tr><td>… and the differences are not normal</td><td>Wilcoxon signed-rank</td><td><a href="counting-and-ranks.html#signed-rank">signed-rank</a></td></tr>
+<tr><td>Two systems, independent inputs, large n</td><td>Two-sample z</td><td><a href="comparing-two.html#unpaired">unpaired</a></td></tr>
+<tr><td>… small n, similar variances (&lt; 4× apart)</td><td>Pooled t, n₁ + n₂ − 2 df</td><td><a href="comparing-two.html#unpaired">unpaired</a></td></tr>
+<tr><td>… small n, different variances</td><td>Smith–Satterthwaite t</td><td><a href="comparing-two.html#unpaired-example">unpaired</a></td></tr>
+<tr><td>… not normal</td><td>Wilcoxon rank-sum (exact by counting if small; Z if both n &gt; 8)</td><td><a href="counting-and-ranks.html">rank-sum</a></td></tr>
+<tr><td>Three or more alternatives</td><td>One-factor ANOVA, then contrasts</td><td><a href="one-factor-anova.html">ANOVA</a></td></tr>
+<tr><td>Do variances differ? (stability)</td><td>Levene's test</td><td><a href="example-paper.html#tests">example paper</a></td></tr>
+<tr><td>Many tests at once</td><td>Holm–Bonferroni correction</td><td><a href="p-values.html#reading">p-values</a></td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="design"><div class="sh"><span class="mono">04</span><h2>Designing the experiment</h2></div>
+<div class="tbl-wrap"><table><thead><tr><th>Situation</th><th>Design</th></tr></thead><tbody>
+<tr><td>One factor</td><td>One-factor design, n replications per level</td></tr>
+<tr><td>2–3 factors, interactions matter</td><td>Full factorial with ≥ 2 replications, m-factor ANOVA</td></tr>
+<tr><td>Many factors, find the important ones</td><td>n2<sup>m</sup> screening, then full factorial on the winners</td></tr>
+<tr><td>Many factors, few runs</td><td>2<sup>k−p</sup> fractional factorial (high resolution)</td></tr>
+<tr><td>Configuration testing</td><td>Pairwise coverage</td></tr>
+<tr><td>Stochastic method (ML training)</td><td>Fixed seeds as replicates, paired across conditions</td></tr>
+</tbody></table></div>
+</section>
+<section class="blk reveal" id="checklist"><div class="sh"><span class="mono">05</span><h2>Write-up checklist</h2></div>
+<ol class="steps"><li><b>Gap → RQ → H₀/H₁</b> for each claim, with the metric and direction.</li><li><b>Design matrix</b>: factors, levels, responses, replicates, total runs, and why that n.</li><li><b>Setup</b>: hardware, software versions, seeds, data splits, so others can repeat it.</li><li><b>Test table</b>: for each hypothesis, test, assumptions checked, α, correction, decision rule.</li><li><b>Results</b>: estimates with CIs, p-values, effect sizes; charts with error bars, honest axes.</li><li><b>Decision</b> for each hypothesis: supported or not, in words.</li><li><b>Threats to validity</b>: construct, internal, external, conclusion, each with mitigation.</li><li><b>Practical meaning</b>, limits, and future work.</li></ol>
+</section>
+<footer class="foot"><p class="credit">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob. Dr. Ahmed's contact (from the syllabus): moataz@kfupm.edu.sa, office 22/302. Not official course material: if this guide and the slides disagree, the slides and the instructor win.</p><div class="links"><a href="index.html">Research.guide</a><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">Old notes</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#describe">Describing your measurements</a><a href="#precision">Precision and sample size</a><a href="#compare">Comparing alternatives</a><a href="#design">Designing the experiment</a><a href="#checklist">Write-up checklist</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<script src="assets/data.en.js?v=1"></script>
+<script src="assets/site.js?v=1"></script>
+</body>
+</html>

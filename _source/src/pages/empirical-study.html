@@ -1,0 +1,56 @@
+<!--meta {"ghost":"→","lede":"Every empirical study has the same skeleton: context, gaps, research questions, hypotheses, an experiment design, threats to validity, analysis and conclusions. Your term paper follows it phase by phase. This page also shows how results get <b>misread</b>.","meta":["Module 1 · Introduction","Module 2 · proposal"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>This is the outline of your term paper and of most papers you will read.</span></li><li><span>Knowing the outline tells you what a reviewer expects in each section.</span></li><li><span>The “interpretation” examples are the kind of reasoning the exam asks for: what does this result really say?</span></li></ul>
+</sec>
+<sec id="structure" t="The structure of an empirical study">
+<fig k="study_flow" cap="The six phases. The middle three (research questions, design, results) are where statistics and experiment design come in."/>
+<div class="tbl-wrap"><table><thead><tr><th>Part</th><th>What goes in it</th></tr></thead><tbody>
+<tr><td>Research context</td><td>General problem definition; research review; identification of <b>gaps</b>.</td></tr>
+<tr><td>Research questions and hypotheses</td><td>RQs that address the gaps of interest. <b>Abstract</b> hypotheses (about the world) and <b>concrete</b> hypotheses (about your design).</td></tr>
+<tr><td>Experimental design</td><td>Independent and dependent variables; a plan to vary the variables systematically; control of the operational context.</td></tr>
+<tr><td>Threats to validity</td><td>Construct, internal, external, conclusion.</td></tr>
+<tr><td>Data analysis and presentation</td><td>Quantitative (hypothesis testing, power analysis) and qualitative.</td></tr>
+<tr><td>Results and conclusions</td><td>Limits and influences; the answer to each question and its <b>practical</b> significance; enough detail for someone to repeat the study.</td></tr>
+</tbody></table></div>
+<div class="box paper"><span class="bt">In your paper</span><p>The ICS 500 term paper phases map onto this exactly: proposal (5%), literature review (25%), RQs and hypotheses (5%), solution and experiment design (20%), results (25%), presentation (10%), final report (10%). See <a href="example-paper.html">a paper, step by step</a>.</p></div>
+</sec>
+<sec id="proposal" t="Problem statement vs research questions">
+<p>We do research to solve a problem (basic or applied), and to show that we <i>can</i> do research. A research proposal develops in this order:</p>
+<ol class="steps"><li><b>Problem:</b> why it is important.</li><li><b>Literature review:</b> what has been done, and the gaps.</li><li><b>Research questions:</b> the questions, and the hypotheses that follow from them.</li><li><b>Solution approach:</b> how you will tackle them.</li><li><b>Limitations and challenges:</b> scope, and the obstacles you expect.</li></ol>
+<p>The <b>problem statement</b> says what is wrong in the world. The <b>research questions</b> say what exactly you will find out. A problem can produce several RQs; each RQ should map to a gap.</p>
+</sec>
+<sec id="contribution" t="What counts as a contribution?">
+<ul><li>A better understanding of how things work.</li><li>Identification of problems with the current state of the art.</li><li>A characterization of the properties of new tools or techniques.</li><li>Evidence that approach A is better than approach B.</li></ul>
+<p>Whichever it is, the next question is always: <b>how will you validate your claims?</b></p>
+</sec>
+<sec id="evaluation-plan" t="An evaluation plan: Merger vs Rational Architect">
+<p>The slides' running example is a formal experiment comparing two tools for merging UML class diagrams from two stakeholders.</p>
+<div class="kv2"><b>Independent variable</b><span>The tool: Merger vs Rational Architect (RA).</span><b>Dependent variables</b><span>Correctness, speed, subjective assessment.</span><b>Task</b><span>Merge class diagrams from two stakeholders' models.</span><b>Subjects</b><span>Graduate students in CS.</span><b>Hypotheses</b><span>H1: Merger produces correct merges more often than RA. H2: subjects merge faster with Merger. H3: subjects prefer Merger.</span><b>Results</b><span>H1 supported (strong evidence). H2 and H3 rejected. Subjects found the tool unintuitive.</span></div>
+<p>The same study is used on the <a href="threats-to-validity.html">threats to validity</a> page: it is the model answer for “what are the threats in this study?”.</p>
+</sec>
+<sec id="interpretation" t="Interpreting results: two warnings">
+<h3>1 · Count or rate?</h3>
+<p>A media study said the Honda Accord was the most frequently stolen car. What does it tell us? Very little. Should you buy a Mercedes instead? A later study measured <b>theft claims per 1,000 cars on the road</b>: Lincoln Navigator 12.2, Cadillac Escalade 10.3 (and every Escalade was recovered, thanks to GPS). Honda and Camry were nowhere near the top 10. There are simply very many Hondas on the road.</p>
+<fig k="honda" cap="The same data measured two ways. A raw count mixes “how risky” with “how common”. Divide by exposure before you compare."/>
+<h3>2 · Conflicting evidence</h3>
+<p>A summer project compared Java and C on two computers. On a Pentium III 600 MHz with 128 MB, C was 1.4× faster. On an AMD 1 GHz with 256 MB, Java was 1.09× faster. How do we account for this? List what differs (CPU, clock, memory, perhaps compiler and JVM versions), treat each difference as a candidate <b>confounding variable</b>, and design a study that varies them one at a time. Until then the honest conclusion is: the result depends on the platform.</p>
+</sec>
+<sec id="problems-challenges" t="Systematic problems and challenges" deep>
+<p><b>Problems the slides list:</b> research ideas are not empirically validated (they should be directed beforehand and validated afterwards); people search for the perfect study instead of focusing on credibility; they study the obvious; they collect lots of data that answers no important question; they lack useful hypotheses; they draw no conclusions from data.</p>
+<p><b>Challenges:</b> create better studies that establish principles that are <b>causal</b> (correlated, temporally ordered, backed by a testable theory), <b>actionable</b> (the causal agent can be controlled) and <b>general</b>. Answer important questions; run families of focused studies; keep them cost-effective and reproducible; give credible interpretations (eliminate alternative explanations, give a compelling logic); take validity seriously; ask important questions; and make the data public.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Research questions with no gap behind them.</b> Each RQ should point to a gap from your review.</p></div><div><p><b>Comparing raw counts</b> when the groups have different sizes. Use a rate.</p></div><div><p><b>Reporting only statistical significance.</b> Say what the result means in practice.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">design</span><p>In the Merger study, name the independent and dependent variables.</p>
+<details><summary>Answer</summary><div class="ans"><p>Independent: the tool (Merger or RA), the thing the researcher changes. Dependent: correctness, speed, subjective assessment, the things measured.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">interpretation</span><p>Server A had 120 crashes last year, server B had 40. Is A less reliable?</p>
+<details><summary>Answer</summary><div class="ans"><p>Not yet known. Normalize by exposure: hours of operation, number of requests or users. If A served ten times the load, its crash rate is lower.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Concrete hypotheses are about…","o":["the world in general","your experimental design","the literature"],"a":1,"w":"Abstract hypotheses are about the world; concrete ones are stated in terms of your design and measures."},{"q":"Why was the Honda result misleading?","o":["It used a count, not a rate per car on the road","It used too few cars","It used the wrong test"],"a":0,"w":"Many Hondas on the road means many thefts even at a low rate."},{"q":"What must a results section give so others can repeat the study?","o":["Only the p-values","Sufficient information for repeatability","Only the conclusions"],"a":1,"w":"Repeatability is part of the structure of an empirical study."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Modules 1 and 2; ICS 500 syllabus, Term 261 (term paper phases).</li></ul>
+</sec>

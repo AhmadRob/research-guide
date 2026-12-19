@@ -1,0 +1,76 @@
+<!--meta {"ghost":"SLR","lede":"A literature review builds an <b>argument</b>, not a library: it compares what others did against a set of criteria and ends with the <b>gaps</b> your research will fill. It can be conventional, fully <b>systematic</b> (SLR), or in between.","meta":["Module 2 · Literature review"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>It is 25% of the term paper: summarize approaches, build a comparison framework and table, identify gaps.</span></li><li><span>Midterm Q1 asked which review type <b>you</b> used, and the pros and cons against the other two. Expect the same style again.</span></li></ul>
+</sec>
+<sec id="what-it-is" t="What a literature review is">
+<p>An academic piece of writing that shows knowledge and understanding of the literature on a topic, placed in context. It includes a <b>critical evaluation</b>, hence “review”, not “report”. When you do one, the outcome should:</p>
+<ul><li>summarize and analyse previous research and theories;</li><li>identify areas of controversy and contested claims;</li><li>highlight the gaps in research to date.</li></ul>
+<p>“Your task is to build an argument, not a library” (Rudestam and Newton, 1992).</p>
+</sec>
+<sec id="conventional" t="The conventional (structured) review">
+<ol class="steps"><li>Identify the relevant research.</li><li>Develop an <g k="assessment-framework">assessment framework</g>: a set of criteria.</li><li>Analyse each work against the criteria (usually as a comparison table).</li><li>Identify the gaps.</li></ol>
+<p>The slides' example is Alssir and Ahmed (2012), a comparison framework for web security testing approaches: each approach is a row, each criterion a column. The example paper on this site does the same with five fields (task, datasets, taxonomy, pipeline, results) and two tables. See <a href="example-paper.html#framework">its framework</a>.</p>
+</sec>
+<sec id="why-slr" t="Why systematic reviews exist">
+<p>Linus Pauling, a Nobel laureate, reviewed the literature without a system and concluded that large doses of vitamin C prevent the common cold. An exhaustive systematic review by Knipschild and colleagues found that even mega-doses cannot prevent a cold. Pauling's review had missed 5 of the “top 15” studies, even though he was an expert.</p>
+<p>The lesson: expertise does not protect you from <b>selection bias</b>. The evidence-based paradigm grew in medicine because errors cost lives. Software errors can too (the London Ambulance Service failure), so software engineering adopted it, and the SLR is a key part of it.</p>
+</sec>
+<sec id="slr" t="What makes a review systematic">
+<p>A <g k="slr">systematic literature review</g> is a defined, methodical way to summarize the empirical evidence about a treatment or technology, by identifying, assessing and analysing the published primary studies on a specific research question. It costs much more effort than a conventional review, but gives a much stronger basis for claims. It differs because it has:</p>
+<ul><li>a defined and documented <b>review protocol</b>;</li><li>a defined and documented <b>search strategy</b>;</li><li>explicit <b>inclusion and exclusion criteria</b>;</li><li><b>quality assessment</b> of the primary studies;</li><li>review and cross-checking processes with <b>multiple independent researchers</b>.</li></ul>
+<p><g k="prisma">PRISMA</g> (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) is the standard way to report how studies were identified, screened and included.</p>
+</sec>
+<sec id="three-types" t="Conventional, SLR-inspired, full SLR">
+<p>The midterm named three options. The middle one is not on the slides, so here is the working definition: an <g k="slr-inspired">SLR-inspired review</g> borrows the most useful parts of an SLR (a stated search string, written inclusion and exclusion criteria, counts of papers found and kept) but drops the expensive parts (a validated protocol, independent reviewers, formal quality scoring).</p>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>Conventional structured</th><th>SLR-inspired</th><th>Full SLR</th></tr></thead><tbody>
+<tr><td>Protocol</td><td>None</td><td>Informal, partly written</td><td>Written, validated by experts before starting</td></tr>
+<tr><td>Search</td><td>Expert's choice</td><td>Stated search string, a few databases</td><td>Documented, iterative, several databases, snowballing</td></tr>
+<tr><td>Selection</td><td>Judgment</td><td>Written criteria, one reviewer</td><td>Piloted criteria, two or more reviewers, disagreements resolved, exclusions logged</td></tr>
+<tr><td>Quality assessment</td><td>No</td><td>Rarely</td><td>Yes, with a checklist</td></tr>
+<tr><td>Reproducible?</td><td>No</td><td>Partly</td><td>Yes</td></tr>
+<tr><td>Effort</td><td>Low</td><td>Medium</td><td>High (months)</td></tr>
+<tr><td>Main risk</td><td>Missing key studies (Pauling)</td><td>Some bias remains</td><td>Cost; topic may move on</td></tr>
+<tr><td>Fits</td><td>A course paper, a fast-moving niche</td><td>A term paper or thesis chapter</td><td>A standalone review paper, high-stakes evidence</td></tr>
+</tbody></table></div>
+<div class="box mid"><span class="bt">Mid-exam pattern</span><p>“Which approach did you use? Justify, with pros and cons against the other two.” Name your type, give the reason (time, scope, risk), then one pro and one con against each of the other two. The full model answer is on the <a href="midterm.html#q1">solved midterm</a>.</p></div>
+</sec>
+<sec id="slr-process" t="The SLR process (Kitchenham and Charters, 2007)">
+<div class="tbl-wrap"><table><thead><tr><th>Phase</th><th>Steps</th></tr></thead><tbody>
+<tr><td><b>Plan</b> the review</td><td>Specify research questions → develop the review protocol → validate the protocol</td></tr>
+<tr><td><b>Conduct</b> the review</td><td>Identify relevant research → select primary studies → assess study quality → extract required data → synthesize data</td></tr>
+<tr><td><b>Document</b> the review</td><td>Write the review report → validate the report</td></tr>
+</tbody></table></div>
+<h3>Research questions</h3>
+<p>The starting point. They decide which studies are relevant, guide the search, and shape the search strings, the inclusion and exclusion criteria and the data collection. Example (stance detection SLR, Alturayeif, Luqman and Ahmed, 2023): RQ1 What is the current state of stance detection research? RQ2 What taxonomy represents its applications? RQ3 What is its focus? RQ4 What are the major developments? RQ5 What are the research gaps?</p>
+<h3>Protocol</h3>
+<p>The protocol specifies the methods before you start. A predefined protocol <b>reduces researcher bias</b>: choosing papers that match your expectations, or changing the research question to fit what the search found. Contents: background (why the survey), research questions (the most important part), search strategy (terms, databases, journals, conferences), quality assessment criteria, data extraction strategy (what is extracted, where it is stored), synthesis procedure, and timetable.</p>
+<p>Validation: agree on how the protocol is reviewed; ask independent experts (in the field and in empirical methods); students present it to their supervisors. Pilot its elements and expect to refine questions, search strategy, extraction forms and aggregation. Protocols are often 20 pages or more, and become the basis of the final report.</p>
+<h3>Search</h3>
+<p>Search strategies are iterative and best built with a librarian: preliminary and trial searches, reviews of results, consultation with experts. Derive major terms from the RQs, add synonyms and alternative spellings, check the keywords of relevant papers, then join synonyms with <b>OR</b> and major terms with <b>AND</b>. Example string: “stance detection” OR “stance prediction” OR “stance identification” OR “stance classification” OR “stance recognition”.</p>
+<h3>Selection</h3>
+<p>Criteria are set in the protocol, based on the RQs, and piloted so they are interpreted reliably. Selection is multi-stage: first titles and abstracts (exclude the obvious), then full text. Two or more researchers read the full text; disagreements must be resolved; keep a list of excluded studies with reasons.</p>
+<h3>Quality</h3>
+<p>Quality is the extent to which a primary study minimizes <b>bias</b> (results that depart systematically from the truth), maximizes <b>internal validity</b> (design prevents systematic error) and maximizes <b>external validity</b> (results apply outside the study). These are the same words as on the <a href="threats-to-validity.html">validity page</a>.</p>
+<h3>Report</h3>
+<p>Title and authors; structured abstract; background (why the review is needed); review methods (sources and search, selection, quality assessment, extraction, synthesis); included and excluded studies; results; discussion (principal findings, strengths and weaknesses); conclusions and recommendations; acknowledgements; conflicts of interest; references and appendices. The report should itself be reviewed (an expert panel if possible), published (journal, web), and have a way to respond to comments.</p>
+</sec>
+<sec id="prisma-reading" t="Reading a PRISMA diagram" deep>
+<p>A PRISMA flow diagram reads top to bottom: records identified (per database) → duplicates removed → records screened on title and abstract → excluded with count → full texts assessed → excluded with reasons → studies included (plus any found by snowballing). Every box below should equal the box above minus the exclusions. Checking that the numbers add up is a quick test of a review's care.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>A list of summaries with no criteria.</b> That is a report, not a review. Build the framework first.</p></div><div><p><b>Calling a review “systematic”</b> without a protocol, criteria and a second reviewer.</p></div><div><p><b>Gaps that do not follow from the table.</b> A gap should be visible as an empty or weak column.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">search</span><p>Write a search string for “LLM-based code review” with synonyms.</p>
+<details><summary>Answer</summary><div class="ans"><p>(“large language model” OR LLM OR GPT OR “foundation model”) AND (“code review” OR “review comment” OR “pull request review”). OR joins synonyms; AND joins the major concepts.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">protocol</span><p>Why is the protocol written before the search?</p>
+<details><summary>Answer</summary><div class="ans"><p>To stop the results from steering the method: it prevents picking papers that fit your expectations and changing the RQ to fit what you found.</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">types</span><p>You have three weeks for the review of a fast-moving topic. Which approach, and what do you lose?</p>
+<details><summary>Answer</summary><div class="ans"><p>SLR-inspired: stated search string and criteria, counts of papers kept. You lose independent cross-checking and formal quality scoring, so some selection bias remains. Say so in your threats to validity.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"What did Pauling’s vitamin C review show?","o":["Experts never miss studies","Non-systematic reviews can miss key studies","SLRs are unnecessary in medicine"],"a":1,"w":"He missed 5 of the top 15 studies."},{"q":"In a search string, synonyms are joined with…","o":["AND","OR","NOT"],"a":1,"w":"OR for alternatives, AND between major terms."},{"q":"The main purpose of a predefined protocol is to…","o":["reduce researcher bias","save time","increase the number of papers"],"a":0,"w":"It fixes the method before the results can influence it."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>B. Kitchenham and S. Charters (2007), <i>Guidelines for Performing Systematic Literature Reviews in Software Engineering</i>, EBSE 2007-001.</li><li>N. Alturayeif, H. Luqman, M. Ahmed (2023), “A systematic review of machine learning techniques for stance detection and its applications”, <i>Neural Computing and Applications</i>.</li><li>F. Alssir, M. Ahmed (2012), “Web Security Testing Approaches: A Comparison Framework”.</li><li>PRISMA statement, prisma-statement.org.</li></ul>
+</sec>

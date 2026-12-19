@@ -1,0 +1,56 @@
+<!--meta {"ghost":"✓","lede":"Validity is how much you can <b>trust</b> a conclusion. Four kinds of threat attack it: <b>construct</b> (did you measure the right thing?), <b>internal</b> (did your change cause the effect?), <b>external</b> (does it generalize?) and <b>conclusion</b> (are the statistics right?).","meta":["Module 1 · threats to validity","Every exam"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Dr. Ahmed's typical question: “What are the threats to validity in your paper?” You must name each type, give a concrete threat from <b>your</b> study, and say how you reduced it.</span></li><li><span>Every paper needs this section, and reviewers read it closely.</span></li></ul>
+</sec>
+<sec id="four-types" t="The four types">
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>The question it asks</th><th>Typical threats</th></tr></thead><tbody>
+<tr><td><b><g k="construct-validity">Construct</g></b></td><td>Do the measures and treatments really represent the concepts in the hypothesis?</td><td>A weak definition of the concept (“what is correctness?”); a scale too coarse to discriminate; one metric for a multi-sided concept; participants guessing the hypothesis; researcher bias.</td></tr>
+<tr><td><b><g k="internal-validity">Internal</g></b></td><td>Is the effect caused by the independent variable, and not by something else?</td><td><g k="confounding">Confounding variables</g> (learning, familiarity, hardware); order effects; selection of subjects; tuning that favours one condition; data leakage between train and test.</td></tr>
+<tr><td><b><g k="external-validity">External</g></b></td><td>Does the result hold outside this study: other people, tasks, systems, data?</td><td>Toy tasks; students instead of professionals; one dataset or one domain; one hardware platform; lab instead of real use.</td></tr>
+<tr><td><b><g k="conclusion-validity">Conclusion</g></b> (statistical)</td><td>Is the statistical conclusion correct?</td><td>No statistics at all; wrong test (t-test on non-normal data); too few runs (low power); many tests without correction; reporting significance without effect size.</td></tr>
+</tbody></table></div>
+<div class="box why2"><span class="bt">How to tell them apart</span><p>Walk along the argument. <b>Construct</b>: measure → concept. <b>Internal</b>: cause → effect inside this study. <b>Conclusion</b>: data → statistical decision. <b>External</b>: this study → the world.</p></div>
+</sec>
+<sec id="merger" t="Worked example: Merger vs Rational Architect">
+<p>The study on the <a href="empirical-study.html#evaluation-plan">study page</a>: graduate students merged class diagrams with Merger or RA. The slides' threats:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Threat in this study</th><th>How to reduce it</th></tr></thead><tbody>
+<tr><td>Construct</td><td>What is a “merge”? What is “correctness”? The 5-point scale for subjective assessment had too little discriminating power: both tools scored very low. Researcher bias: subjects knew Merger was the favoured tool.</td><td>Define correctness operationally before the study; use a finer, validated scale; blind the subjects to which tool is “ours”.</td></tr>
+<tr><td>Internal</td><td>Confounding: time to learn the tool, and familiarity. All subjects already knew RA, not Merger.</td><td>Training session on both tools; counterbalance the order; measure and control prior experience.</td></tr>
+<tr><td>External</td><td>Task: class models of a toy problem. Subjects: grad students, a sample of what population?</td><td>Realistic models from industry; include practitioners; state the limit honestly.</td></tr>
+<tr><td>Conclusion</td><td>Lack of statistical calculations, or misused assumptions, leads to wrong conclusions.</td><td>Run the right test, check its assumptions, report α, p and effect sizes.</td></tr>
+</tbody></table></div>
+<p>Notice that one weakness (familiarity with RA) also explains result H2: subjects were faster with the tool they already knew.</p>
+</sec>
+<sec id="ml-example" t="Worked example: a machine-learning paper">
+<p>The example paper (requirements classification, 2026) writes a full threats section. Condensed:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Threat</th></tr></thead><tbody>
+<tr><td>Internal</td><td>Hyperparameters were tuned once and reused, so they may favour one configuration. The grouped split shifts length <i>and</i> possibly domain and phrasing, so the effect is not purely length. A fixed preprocessing pipeline could interact with the class distribution. (Reduced by shared code, shared seeds and identical steps.)</td></tr>
+<tr><td>Construct</td><td>F1 and the depth index Δ only approximate usefulness: a near-miss between related categories counts as fully wrong. “Robustness” was tested only against a length shift, so the claim must be limited to that.</td></tr>
+<tr><td>External</td><td>One dataset, one taxonomy, one annotation policy; two split schemes from the same project pool; new domains or standards not covered.</td></tr>
+<tr><td>Statistical conclusion</td><td>Wilcoxon, Levene and Holm–Bonferroni control errors but reduce power, so small real effects may be missed (Type II). Some significant gaps are only 1–3 points (small practical effect). Seed-wise runs share data, so treating them as independent may overstate the sample size.</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="template" t="Writing your threats section">
+<ol class="steps"><li><b>One heading per type</b>, in a fixed order (construct, internal, external, conclusion).</li><li>For each: name the <b>specific</b> threat in your study, not a textbook sentence.</li><li>Say what you did to <b>mitigate</b> it (design choice, control, check).</li><li>Say what <b>remains</b>, and how it limits the claim.</li></ol>
+<div class="box mid"><span class="bt">Exam answer shape</span><p>“<b>Internal:</b> my two systems ran on different machines, so hardware could explain the difference. I ran both on the same machine with 30 seeds; a remaining threat is background load, reduced by repeating runs at different times.” One concrete threat + mitigation + residue per type beats eight generic lines.</p></div>
+</sec>
+<sec id="links" t="Where validity shows up elsewhere" deep>
+<ul><li>SLR quality assessment asks whether a primary study minimizes bias and maximizes internal and external validity (<a href="literature-review.html">reviews</a>).</li><li>Systematic errors attack accuracy, and so internal validity (<a href="errors.html">errors</a>).</li><li>Generalizing a significant result requires external validity (<a href="drawing-conclusions.html">conclusions</a>).</li><li>Wrong test or missing CIs attack conclusion validity (<a href="presenting-results.html">presenting results</a>).</li></ul>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Mixing internal and external.</b> “Only students” is external (who it applies to), not internal.</p></div><div><p><b>Generic threats.</b> “The sample may be small” says nothing; give the n and its effect on power.</p></div><div><p><b>Threats with no mitigation.</b> Always say what you did about each.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">classify</span><p>You compare two sorting libraries, but library A was always run first, while the CPU was cool. Which threat?</p>
+<details><summary>Answer</summary><div class="ans"><p>Internal: run order (and temperature) is a confounding variable. Fix: randomize or alternate the order.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">classify</span><p>You measure “usability” only by task time. Which threat?</p>
+<details><summary>Answer</summary><div class="ans"><p>Construct: one metric does not cover a multi-sided concept (errors, satisfaction, learnability also matter).</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">classify</span><p>You ran 20 t-tests at α = 0.05 and report the two that were significant. Which threat?</p>
+<details><summary>Answer</summary><div class="ans"><p>Conclusion validity: with 20 tests you expect about one false positive by chance. Correct for multiple comparisons (for example Holm–Bonferroni).</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Subjects were all familiar with RA but not Merger. This threatens…","o":["construct validity","internal validity","external validity"],"a":1,"w":"Familiarity is a confounding variable."},{"q":"“Class models were of a toy problem” threatens…","o":["external validity","conclusion validity","construct validity"],"a":0,"w":"It limits generalization to real tasks."},{"q":"A 5-point scale too coarse to tell the tools apart threatens…","o":["construct validity","internal validity","conclusion validity"],"a":0,"w":"The measure does not capture the concept well."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 1 (slides 17, 24–25).</li><li>C. Wohlin et al., <i>Experimentation in Software Engineering</i>, Springer, 2012 (the four validity types).</li><li>N. Nguyen Van, M. Ahmed (2026), <i>IST</i> 198, 108212, section 6.</li></ul>
+</sec>

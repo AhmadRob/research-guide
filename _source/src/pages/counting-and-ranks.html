@@ -1,0 +1,66 @@
+<!--meta {"ghost":"C(n,k)","lede":"When data are not normal, compare systems by <b>ranks</b>. Under H₀ every way of splitting the ranks between A and B is equally likely, so the p-value is just <b>counting</b>: how many splits are at least as extreme as yours, out of <b>C(n, k)</b>.","meta":["Module 5 · Non-parametric tests","Midterm Q6 · counting is examined, not on the slides"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Midterm Q6 (4 marks) needed combinations to count rank splits. Counting is not on the slides, but Dr. Ahmed expects it.</span></li><li><span>Counting also sizes experiments: how many configurations, how many pairs to cover (<a href="design-basics.html">design basics</a>).</span></li><li><span>Rank tests are what you use when your data fail the normality check, as in many ML papers.</span></li></ul>
+</sec>
+<sec id="counting" t="Counting in five rules">
+<div class="tbl-wrap"><table><thead><tr><th>Rule</th><th>Formula</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>Multiplication</b>: independent choices</td><td>n₁ × n₂ × … × n<sub>k</sub></td><td>3 browsers × 2 OS × 2 content types = 12 configurations</td></tr>
+<tr><td><b>Powers</b>: k items, each with v choices</td><td>v<sup>k</sup></td><td>7 two-level factors → 2⁷ = 128 runs</td></tr>
+<tr><td><b>Factorial</b>: order all n items</td><td>n! = n × (n − 1) × … × 1</td><td>4 tasks in a user study can be ordered 4! = 24 ways</td></tr>
+<tr><td><b><g k="permutation">Permutation</g></b>: pick k of n, order matters</td><td>P(n, k) = n! / (n − k)!</td><td>Gold, silver, bronze from 10: 10 × 9 × 8 = 720</td></tr>
+<tr><td><b><g k="combination">Combination</g></b>: pick k of n, order ignored</td><td>C(n, k) = n! / (k! (n − k)!)</td><td>Which 4 of 10 ranks go to A: C(10, 4) = 210</td></tr>
+</tbody></table></div>
+<p>Useful facts: C(n, k) = C(n, n − k); C(n, 0) = 1; a permutation is a combination times the k! orders of the chosen items.</p>
+<lab w="counting"/>
+<div class="box ctx"><span class="bt">Where counting shows up in this course</span><ul><li><b>Rank tests</b>: the exact p-value (below).</li><li><b>Pairwise testing</b>: C(3, 2) × 2 × 2 = 12 pairs of values to cover with 3 two-valued parameters.</li><li><b>Full factorial size</b>: n · v<sup>m</sup> runs; a system with 29 two-valued, 17 three-valued and 15 four-valued parameters has 2²⁹ × 3¹⁷ × 4¹⁵ ≈ 7.4 × 10²⁵ combinations.</li><li><b>Confounding</b>: a 2<sup>k−p</sup> design confounds 2<sup>p</sup> effects together.</li><li><b>ANOVA degrees of freedom</b> count free values.</li></ul></div>
+</sec>
+<sec id="ranks" t="Ranking the data">
+<p>The t-tests assume normal populations. If you cannot assume that: transform the data toward normal, or use a <g k="non-parametric">non-parametric</g> test such as the <g k="rank-sum">Wilcoxon rank-sum</g> test (Mann–Whitney U), which does not depend on the distribution.</p>
+<ol class="steps"><li>Pool both samples and sort them.</li><li>Give ranks 1, 2, …, N (N = n₁ + n₂). Ties get the <b>mean</b> of the ranks they share.</li><li>W₁ = sum of the ranks of sample 1. Check: W₁ + W₂ = N(N + 1)/2.</li></ol>
+<div class="box why2"><span class="bt">Why ranks make the test distribution-free</span><p>If H₀ is true (both samples from the same population), every arrangement of the N ranks between the groups is equally likely, <b>whatever the original distribution</b>. So the distribution of W₁ depends only on n₁ and n₂. Ranks also tame outliers: the largest value is just “rank N”.</p></div>
+</sec>
+<sec id="exact" t="Small samples: the exact p-value by counting">
+<p>Two systems, n<sub>A</sub> = 4 and n<sub>B</sub> = 6 measurements, no ties. H₀: A = B; H₁: A ≠ B.</p>
+<ol class="steps"><li><b>How many ways can the ranks be split?</b> Choose which 4 of the 10 ranks belong to A: C(10, 4) = 210. Under H₀ all 210 are equally likely.</li><li><b>A got ranks 1, 2, 3, 4.</b> W<sub>A</sub> = 10, the smallest possible. Only 1 of the 210 splits gives this.</li><li>One-sided p = 1/210 ≈ 0.0048. Two-sided (the mirror extreme, ranks 7–10, is just as extreme): p = 2/210 ≈ <b>0.0095</b>.</li><li>p &lt; 0.01: reject H₀ even at the 1% level, so about <b>99%</b> confident the systems differ.</li></ol>
+<fig k="ranksum_dist" cap="All 210 splits sorted by A's rank sum. The extremes, W = 10 and W = 34, each happen in only one split: together 2/210."/>
+<h3>Can the test ever reject?</h3>
+<p>With n<sub>A</sub> = n<sub>B</sub> = 3: C(6, 3) = 20 splits. Even the most extreme result gives two-sided p = 2/20 = 0.10 &gt; 0.05. <b>The test can never reject at 5%</b>, whatever the data.</p>
+<div class="tbl-wrap"><table><thead><tr><th>n<sub>A</sub> = n<sub>B</sub></th><th>C(2n, n)</th><th>Smallest two-sided p</th><th>Can reject at 5%?</th></tr></thead><tbody>
+<tr><td>2</td><td>6</td><td>0.333</td><td>No</td></tr><tr><td>3</td><td>20</td><td>0.100</td><td>No</td></tr><tr><td><b>4</b></td><td><b>70</b></td><td><b>0.029</b></td><td><b>Yes</b></td></tr><tr><td>5</td><td>252</td><td>0.008</td><td>Yes (even at 1%)</td></tr>
+</tbody></table></div>
+<p class="ans-final">The smallest equal sample size that can reject at 5% two-sided is 4 per group.</p>
+<div class="box focus"><span class="bt">The idea to keep</span><p>A test has a <b>floor</b> on its p-value set by how many outcomes are possible. With too few measurements, no result is surprising enough. That is a design decision: pick n so that a significant result is at least possible (and likely, if the effect is real).</p></div>
+<lab w="ranksum"/>
+</sec>
+<sec id="normal-approx" t="Larger samples: the normal approximation">
+<div class="rule"><div class="eq"><span>U₁ = W₁ − n₁(n₁ + 1)/2,  Z = (U₁ − n₁n₂/2) / √(n₁n₂(n₁ + n₂ + 1)/12)</span></div><div class="terms"><div><var>U₁</var>number of (sample 1, sample 2) pairs in which the sample-1 value is larger</div><div><var>valid</var>when n₁ and n₂ are both &gt; 8</div></div></div>
+<h3>Slide example: weeks between crashes</h3>
+<p>System I: 15 values; System II: 14 values. Ranked together, System I holds ranks 1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 14, 15, 19, 20, 29: mostly the low ones. W₁ = 162, W₂ = 273 (check: 435 = 29 × 30/2).</p>
+<ol class="steps"><li>U₁ = 162 − 15 × 16/2 = 42. Expected under H₀: 15 × 14/2 = 105.</li><li>σ = √(15 × 14 × 30 / 12) = √525 = 22.9 → Z = (42 − 105)/22.9 = <b>−2.75</b>.</li><li>Two-sided, α = 0.01 → reject if |Z| &gt; 2.575. −2.75 &lt; −2.575 → <b>reject H₀</b>.</li></ol>
+<p class="ans-final">The two systems differ: System I crashes more often (shorter times between crashes).</p>
+<div class="tbl-wrap"><table><thead><tr><th>H₁</th><th>Reject H₀ if</th></tr></thead><tbody>
+<tr><td>Populations not identical</td><td>Z &lt; −z<sub>α/2</sub> or Z &gt; z<sub>α/2</sub></td></tr>
+<tr><td>Population 2 stochastically larger</td><td>Z &lt; −z<sub>α</sub></td></tr>
+<tr><td>Population 1 stochastically larger</td><td>Z &gt; z<sub>α</sub></td></tr>
+</tbody></table></div>
+</sec>
+<sec id="signed-rank" t="The paired version" deep>
+<p>For <b>paired</b> data that are not normal, the <g k="signed-rank">Wilcoxon signed-rank test</g> ranks the absolute differences |A<sub>i</sub> − B<sub>i</sub>| and sums the ranks of the positive ones. The example paper uses it to compare configurations run on the same 30 seeds (paired by seed), one-sided, with Holm–Bonferroni correction. With n pairs there are 2ⁿ equally likely sign patterns under H₀, so with n = 5 the smallest two-sided p is 2/32 = 0.0625: again a counting floor.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Counting splits with order.</b> Which ranks A gets is a combination, not a permutation.</p></div><div><p><b>Forgetting the second tail.</b> Two-sided p doubles the one-sided count.</p></div><div><p><b>Using the normal approximation with n = 4.</b> It needs both n &gt; 8; count exactly instead.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">exact</span><p>n<sub>A</sub> = 3, n<sub>B</sub> = 5, A holds ranks 1, 2, 3. Two-sided p?</p>
+<details><summary>Answer</summary><div class="ans"><p>C(8, 3) = 56 splits; the most extreme, so p = 2/56 = 0.036. Reject at 5%, not at 1%.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">exact</span><p>n<sub>A</sub> = n<sub>B</sub> = 4, A holds ranks 1, 2, 3, 5. One-sided p?</p>
+<details><summary>Answer</summary><div class="ans"><p>W = 11. Splits with W ≤ 11: {1,2,3,4} (W = 10) and {1,2,3,5} (W = 11) → 2 of 70 → p = 0.029 one-sided, 0.057 two-sided.</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">counting</span><p>How many test configurations for 4 parameters with 3, 2, 2 and 5 values?</p>
+<details><summary>Answer</summary><div class="ans"><p>3 × 2 × 2 × 5 = 60.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Ways to give 4 of 10 ranks to A:","o":["P(10, 4) = 5040","C(10, 4) = 210","10⁴"],"a":1,"w":"Order inside A does not matter."},{"q":"With 3 and 3 values, the rank-sum test at 5% two-sided…","o":["can reject if A has ranks 1–3","can never reject","always rejects"],"a":1,"w":"The smallest p is 2/20 = 0.10."},{"q":"Ties in ranking get…","o":["the lower rank","the mean of the shared ranks","removed"],"a":1,"w":"Average the ranks they occupy."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 5 (slides 33–39); I. Miller, J. Freund, R. Johnson, <i>Probability and Statistics for Engineers</i> (counting, U test).</li><li>Midterm, Term 261, Q6.</li></ul>
+</sec>

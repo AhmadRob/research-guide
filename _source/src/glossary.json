@@ -1,0 +1,306 @@
+{
+"ablation": {
+"t": "Ablation study",
+"d": "A systematic test that removes or disables one part of a model or system to measure how much that part contributes."
+},
+"accuracy": {
+"t": "Accuracy",
+"d": "How close the mean of the measurements is to the true value. Hurt by systematic errors."
+},
+"alternative-hypothesis": {
+"t": "Alternative hypothesis (H₁)",
+"d": "The opposite of H₀: usually the claim you want to support. Concluded when H₀ is rejected."
+},
+"assessment-framework": {
+"t": "Assessment framework",
+"d": "The set of criteria used to compare studies in a literature review, usually shown as a comparison table."
+},
+"benchmark": {
+"t": "Benchmark",
+"d": "A standardized, surrogate environment used to evaluate systems; useful only if it predicts performance on real applications."
+},
+"box-plot": {
+"t": "Box plot",
+"d": "A chart of the five-number summary: minimum, Q1, median, Q3, maximum."
+},
+"causation": {
+"t": "Causation",
+"d": "A change in one variable directly produces a change in another through some process. Not implied by correlation alone."
+},
+"central-tendency": {
+"t": "Central tendency",
+"d": "The centre of a set of values: mean, median or mode."
+},
+"clt": {
+"t": "Central Limit Theorem (CLT)",
+"d": "For large n, the mean of independent values from one population is approximately normal with mean μ and standard deviation σ/√n, whatever the population's shape."
+},
+"combination": {
+"t": "Combination C(n, k)",
+"d": "The number of ways to choose k of n items when order does not matter: n!/(k!(n − k)!)."
+},
+"conclusion-validity": {
+"t": "Conclusion validity",
+"d": "Whether the statistical conclusion is correct: right test, enough data, assumptions met, multiple tests corrected."
+},
+"confidence-interval": {
+"t": "Confidence interval (CI)",
+"d": "A range built from a sample so that, over many repetitions, (1 − α) of such ranges contain the true value."
+},
+"confidence-level": {
+"t": "Confidence level",
+"d": "(1 − α) × 100%: how often the interval method captures the true value."
+},
+"confounding": {
+"t": "Confounding variable",
+"d": "An uncontrolled variable that changes along with the treatment and could explain the effect instead. A threat to internal validity."
+},
+"confounding-doe": {
+"t": "Confounding (designs)",
+"d": "In a fractional factorial design, two or more effects that can only be estimated added together, e.g. D = ABC."
+},
+"construct-validity": {
+"t": "Construct validity",
+"d": "Whether the measures and treatments really represent the concepts in the hypothesis."
+},
+"contrast": {
+"t": "Contrast",
+"d": "A weighted combination of effects whose weights sum to zero, used to compare subsets of alternatives."
+},
+"correlation": {
+"t": "Correlation",
+"d": "Whether, and how strongly, two variables vary together; a coefficient from −1 to +1."
+},
+"cov": {
+"t": "Coefficient of variation (COV)",
+"d": "s / x̄: the spread relative to the mean, without units."
+},
+"degrees-of-freedom": {
+"t": "Degrees of freedom (df)",
+"d": "The number of values free to vary after the needed estimates are fixed, e.g. n − 1 for the sample variance."
+},
+"effect": {
+"t": "Effect",
+"d": "In ANOVA, how far an alternative's mean is from the overall mean."
+},
+"effect-size": {
+"t": "Effect size",
+"d": "How large a difference is (e.g. a mean difference with its CI), as opposed to whether it is significant."
+},
+"experiment": {
+"t": "Experiment",
+"d": "A test in which purposeful changes are made to input variables so the causes of changes in the output can be observed and identified."
+},
+"external-validity": {
+"t": "External validity",
+"d": "Whether results generalize beyond the study: to other people, tasks, systems or data."
+},
+"factor": {
+"t": "Factor",
+"d": "An input variable you change in an experiment (an independent variable)."
+},
+"generator": {
+"t": "Generator polynomial",
+"d": "The identity, such as I = ABCD, from which all confoundings of a fractional design follow."
+},
+"holm": {
+"t": "Holm–Bonferroni",
+"d": "A correction for many tests: compare sorted p-values with α/m, α/(m − 1), …, keeping the family-wise error at α."
+},
+"hypothesis": {
+"t": "Hypothesis",
+"d": "A testable, refutable statement derived from a theory; an assertion about a parameter or distribution."
+},
+"index-of-dispersion": {
+"t": "Index of dispersion",
+"d": "Any measure of spread: range, variance, standard deviation, COV, SIQR, percentiles."
+},
+"interaction": {
+"t": "Interaction",
+"d": "When the effect of one factor depends on the level of another factor."
+},
+"internal-validity": {
+"t": "Internal validity",
+"d": "Whether the observed effect is caused by the independent variable and not by something else."
+},
+"iqr": {
+"t": "Interquartile range (IQR)",
+"d": "Q3 − Q1: the width of the middle 50% of the data."
+},
+"least-squares": {
+"t": "Least squares",
+"d": "Choosing regression parameters that minimize the sum of squared residuals."
+},
+"level": {
+"t": "Level",
+"d": "A specific value of a factor, e.g. 64 MB of memory."
+},
+"median": {
+"t": "Median",
+"d": "The middle value of the sorted data; robust to outliers."
+},
+"mixed-methods": {
+"t": "Mixed methods",
+"d": "Using several research methods on the same question so each covers the others' weaknesses."
+},
+"mle": {
+"t": "Maximum likelihood estimation (MLE)",
+"d": "Choosing the parameter value that makes the observed data most likely."
+},
+"mode": {
+"t": "Mode",
+"d": "The most frequent value; used for categorical data."
+},
+"model": {
+"t": "Model",
+"d": "An abstract representation of a phenomenon that keeps some details and leaves others out."
+},
+"non-parametric": {
+"t": "Non-parametric test",
+"d": "A test that does not assume a particular distribution (such as normal), usually based on ranks."
+},
+"null-hypothesis": {
+"t": "Null hypothesis (H₀)",
+"d": "The assumption set up to see if the data can reject it; usually “no difference”."
+},
+"paired": {
+"t": "Paired observations",
+"d": "Measurements of A and B on the same inputs, so each A value has a partner B value; analyse the differences."
+},
+"parameter": {
+"t": "Parameter",
+"d": "A fixed but unknown property of a population, such as the true mean μ."
+},
+"permutation": {
+"t": "Permutation P(n, k)",
+"d": "The number of ordered ways to pick k of n items: n!/(n − k)!."
+},
+"pilot-study": {
+"t": "Pilot study",
+"d": "A small preliminary run used to estimate the mean and spread before deciding the full sample size."
+},
+"plagiarism": {
+"t": "Plagiarism",
+"d": "Presenting another person's ideas or work as your own."
+},
+"power": {
+"t": "Power (1 − β)",
+"d": "The probability that a test rejects H₀ when H₀ is false: the chance to detect a real effect."
+},
+"precision": {
+"t": "Precision",
+"d": "How repeatable measurements are; hurt by random errors and quantified with confidence intervals."
+},
+"prisma": {
+"t": "PRISMA",
+"d": "Preferred Reporting Items for Systematic Reviews and Meta-Analyses: a standard for reporting how studies were found, screened and included."
+},
+"qq-plot": {
+"t": "Q–Q plot",
+"d": "A plot of the quantiles of one data set against another (or a theoretical distribution); a straight line means the same shape."
+},
+"quantile-plot": {
+"t": "Quantile plot",
+"d": "A plot of the sorted data values Q(p) against their quantile levels p = (i − 0.5)/n."
+},
+"r-squared": {
+"t": "Coefficient of determination (R²)",
+"d": "The fraction of the variation in y explained by the regression: 1 − SSE/SST."
+},
+"random-error": {
+"t": "Random error",
+"d": "Unpredictable, unbiased variation in measurements; cannot be removed, only quantified with statistics."
+},
+"rank-sum": {
+"t": "Wilcoxon rank-sum test",
+"d": "A non-parametric test comparing two independent samples by the sum of their joint ranks (Mann–Whitney U)."
+},
+"replication": {
+"t": "Replication",
+"d": "Repeating an experiment at the same input levels, to estimate measurement error."
+},
+"resolution": {
+"t": "Resolution (tool)",
+"d": "The smallest increment between values a measuring tool can show."
+},
+"resolution-doe": {
+"t": "Resolution (design)",
+"d": "The lowest order of confounding in a fractional factorial design; read from the length of the generator."
+},
+"response-variable": {
+"t": "Response variable",
+"d": "The measured output of an experiment (the dependent variable)."
+},
+"scientific-method": {
+"t": "Scientific method",
+"d": "Form a testable hypothesis, design and run an experiment, test the hypothesis statistically, refine."
+},
+"self-plagiarism": {
+"t": "Self-plagiarism",
+"d": "Reusing your own published or submitted work, text or data as if new, without citing it."
+},
+"signed-rank": {
+"t": "Wilcoxon signed-rank test",
+"d": "A non-parametric test for paired data based on the ranks of the absolute differences."
+},
+"significance-level": {
+"t": "Significance level (α)",
+"d": "The probability of rejecting H₀ when it is true (Type I error), chosen before the experiment."
+},
+"siqr": {
+"t": "Semi-interquartile range (SIQR)",
+"d": "(Q3 − Q1)/2: a robust measure of spread."
+},
+"slr": {
+"t": "Systematic literature review (SLR)",
+"d": "A review with a predefined, validated protocol, documented search, explicit selection criteria, quality assessment and several independent reviewers."
+},
+"slr-inspired": {
+"t": "SLR-inspired review",
+"d": "A review that adopts parts of an SLR (stated search string, written criteria, counts) without its full protocol, quality scoring and independent reviewers."
+},
+"smith-satterthwaite": {
+"t": "Smith–Satterthwaite test",
+"d": "A t-test for two independent samples with unequal variances, using an effective number of degrees of freedom."
+},
+"standard-deviation": {
+"t": "Standard deviation (s)",
+"d": "The square root of the variance; spread in the same units as the data."
+},
+"standard-error": {
+"t": "Standard error",
+"d": "The standard deviation of a statistic, such as σ/√n for the sample mean."
+},
+"statistic": {
+"t": "Statistic",
+"d": "A quantity computed from a sample that estimates a parameter; it varies from sample to sample."
+},
+"systematic-error": {
+"t": "Systematic error",
+"d": "A bias from an experimental mistake that pushes measurements in one direction; hurts accuracy."
+},
+"theory": {
+"t": "Theory",
+"d": "A set of precise statements that explains a phenomenon and predicts outcomes in a testable way; the best explanation of the evidence."
+},
+"type-1": {
+"t": "Type I error",
+"d": "Rejecting H₀ when it is true: a false alarm. Probability α."
+},
+"type-2": {
+"t": "Type II error",
+"d": "Not rejecting H₀ when it is false: a missed effect. Probability β."
+},
+"variance": {
+"t": "Variance (s²)",
+"d": "The average squared deviation from the mean, with n − 1 in the denominator for a sample."
+},
+"visual-test": {
+"t": "Approximate visual test",
+"d": "Comparing two systems by their CIs: no overlap → different; a mean inside the other CI → not different; otherwise inconclusive."
+},
+"workload-characterization": {
+"t": "Workload characterization",
+"d": "Observing the key features of a real workload and building a repeatable model of it."
+}
+}

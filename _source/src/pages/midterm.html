@@ -1,0 +1,96 @@
+<div class="hero"><div class="crumb"><span class="mono">Exam</span><span class="mono">Term 261 midterm · 20 marks</span></div><h1>Midterm, solved</h1><p class="lede">All six questions of the ICS 500 midterm (Term 261), each with a full answer, the idea it tests, and the chart that makes it obvious. Formulas are provided in the exam; what earns marks is <b>reasoning</b>.</p>
+<div class="meta"><span class="prio">★ read before the final</span><span class="mono">Q1 review types · Q2 Q–Q plots · Q3 α and errors · Q4 CI and n · Q5 visual CI test · Q6 rank-sum by counting</span></div></div>
+
+<sec id="pattern" t="What the exam rewards">
+<ul class="why"><li><span>Every question ends with “<b>Justify</b>”. A correct answer without the reason gets part marks at best.</span></li><li><span>Q1 asks about <b>your own term paper</b>. The final will too (for example: “What are the threats to validity in your paper?”).</span></li><li><span>Q2–Q6 test how quantities <b>react</b> (α, n, s, confidence) and how to <b>read</b> data, not long computation.</span></li><li><span>Q6 needs <b>counting</b> (combinations), which is not on the slides.</span></li></ul>
+</sec>
+
+<sec id="q1" t="Q1 · Which literature-review approach? (3 marks)">
+<div class="mq"><div class="mqh"><b>Question</b></div><p class="qtext">Which literature-review approach did you apply in your term paper: a systematic literature review (SLR), an SLR-inspired review, or a traditional structured review? Justify your decision, emphasizing the pros and cons of your chosen approach relative to the other two.</p>
+<p><b>Model answer</b> (for a traditional structured review; adapt to yours):</p>
+<p>I used a <b>traditional structured review</b>: I selected the relevant papers myself, built a comparison framework (criteria), compared the approaches in a table, and derived the gaps.</p>
+<p><b>Why:</b> the term had limited time; a full SLR needs a validated protocol, several databases, two independent reviewers and quality assessment, which takes months. The topic is also not safety-critical: missing one relevant paper would not harm anyone, so the risk of selection bias was acceptable.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Compared with</th><th>Pro of my choice</th><th>Con of my choice</th></tr></thead><tbody>
+<tr><td><b>Full SLR</b></td><td>Much faster and cheaper; flexible when the topic moves fast</td><td>Not reproducible; higher risk of missing key studies (Pauling's vitamin C review missed 5 of the top 15); weaker basis for claims</td></tr>
+<tr><td><b>SLR-inspired</b></td><td>Less overhead (no written search string or counts to keep)</td><td>Less transparent: an SLR-inspired review would at least document the search string, inclusion/exclusion criteria and how many papers were kept, which reduces bias at little cost</td></tr>
+</tbody></table></div>
+<p>I reduce the risk by stating the selection criteria in the paper and listing it as a threat to validity.</p>
+<div class="box mid"><span class="bt">What earns the marks</span><p>Name the type · give the reason (time, scope, risk) · one pro and one con against <b>each</b> of the other two. Background: <a href="literature-review.html#three-types">the three types compared</a>.</p></div></div>
+</sec>
+
+<sec id="q2" t="Q2 · Q–Q comparison (2 marks)">
+<div class="mq"><p class="qtext">The measurements of technique A are 6, 2, 10, 4, 8. The table gives the quantile values of techniques B and C at the quantile levels q<sub>i</sub> (obtained by interpolation). Using quantile-quantile comparison, does technique A follow a similar distribution to B or to C? Justify.</p>
+<div class="tbl-wrap"><table><thead><tr><th>q<sub>i</sub></th><th class="c">0.05</th><th class="c">0.1</th><th class="c">0.2</th><th class="c">0.3</th><th class="c">0.4</th><th class="c">0.5</th><th class="c">0.6</th><th class="c">0.7</th><th class="c">0.8</th><th class="c">0.9</th></tr></thead><tbody>
+<tr><td>B</td><td class="c">2</td><td class="c"><b>6</b></td><td class="c">8</td><td class="c"><b>12</b></td><td class="c">14</td><td class="c"><b>18</b></td><td class="c">20</td><td class="c"><b>24</b></td><td class="c">26</td><td class="c"><b>30</b></td></tr>
+<tr><td>C</td><td class="c">2</td><td class="c"><b>4</b></td><td class="c">10</td><td class="c"><b>16</b></td><td class="c">26</td><td class="c"><b>36</b></td><td class="c">50</td><td class="c"><b>64</b></td><td class="c">82</td><td class="c"><b>100</b></td></tr>
+</tbody></table></div>
+<ol class="steps"><li><b>Sort A</b>: 2, 4, 6, 8, 10. A quantile is a sorted value; reading A in its original order (6, 2, 10…) is the trap.</li><li>A has n = 5 values, so its quantile levels are q = (i − 0.5)/5 = <b>0.1, 0.3, 0.5, 0.7, 0.9</b>. These are exactly the bold columns.</li><li>B at those levels: 6, 12, 18, 24, 30. C: 4, 16, 36, 64, 100.</li><li>Plot each against A. B = 3A exactly: a straight line. C = A²: a curve.</li></ol>
+<fig k="qq_exam" cap="A vs B: linear (slope 3, through the origin). A vs C: bends upward."/>
+<p class="ans-final">A follows a distribution of the same shape as B: the Q–Q plot of A against B is linear (B ≈ 3 × A; only the scale differs). Against C it is curved, so the shapes differ.</p>
+<div class="box mid"><span class="bt">Idea tested</span><p>“Equal shape = linearly related quantiles”. Slope and intercept do not matter, only straightness. <a href="distributions.html#qq">Q–Q plots</a>.</p></div></div>
+</sec>
+
+<sec id="q3" t="Q3 · Lowering α (2 marks)">
+<div class="mq"><p class="qtext">Lowering alpha from 0.05 to 0.01 changes the probability of which error type in which direction (increase/decrease)? Which error does it affect in the opposite direction? Justify.</p>
+<fig k="errors" cap="Lowering α moves the critical line outward: the violet Type I area shrinks, the amber Type II area grows."/>
+<p class="ans-final">The probability of a <b>Type I error</b> (rejecting a true H₀) <b>decreases</b>, from 5% to 1%: α is that probability. The probability of a <b>Type II error</b> (β, not rejecting a false H₀) <b>increases</b>, so power 1 − β falls.</p>
+<p><b>Justification:</b> a smaller α moves the critical value further out (z<sub>0.975</sub> = 1.96 → z<sub>0.995</sub> = 2.576 two-sided), so the rejection region shrinks. You reject less often in general: fewer false alarms, but also more real differences fail to reach the line. With n fixed, the only way to lower both is a larger sample (narrower curves).</p>
+<div class="box mid"><span class="bt">Common wrong answer</span><p>Linking α to the CI width and “random error” mixes two ideas. Answer in terms of the two error types and the rejection region. <a href="hypothesis-testing.html#tradeoff">α and β</a>.</p></div>
+<lab w="errors"/></div>
+</sec>
+
+<sec id="q4" t="Q4 · The CI–sample-size relationship (6 marks)">
+<div class="mq"><p class="qtext">Consider the functional relationship  z<sub>1−α/2</sub> · s / √n = x̄ · e.</p>
+<h3>(a) Name and explain the variables. Which are independent and which dependent when you design an experiment?</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Role in design</th></tr></thead><tbody>
+<tr><td>z<sub>1−α/2</sub></td><td>Standard-normal quantile for confidence 1 − α (1.645, 1.96, 2.576)</td><td><b>Independent</b>: you choose the confidence</td></tr>
+<tr><td>e</td><td>Allowed relative error: the half-width as a fraction of the mean (±e·x̄)</td><td><b>Independent</b>: you choose the precision</td></tr>
+<tr><td>s</td><td>Sample standard deviation: spread of the measurements</td><td>Property of the system; estimated from a pilot, not chosen</td></tr>
+<tr><td>x̄</td><td>Sample mean</td><td>Property of the system; estimated from a pilot</td></tr>
+<tr><td>n</td><td>Number of measurements</td><td><b>Dependent</b>: it follows, n = (z·s / (e·x̄))²</td></tr>
+</tbody></table></div>
+<p>Left side = CI half-width; right side = the half-width you require. Solving for n tells you how many runs the requirement costs.</p>
+<h3>(b) n is fixed, you want a narrower interval. What must you give up?</h3>
+<p class="ans-final">Confidence. With n and s fixed, the only free term is z: a smaller z (lower confidence, e.g. 95% → 90%) gives a narrower interval that you are less sure contains μ.</p>
+<h3>(c) A pilot shows a larger spread than expected. How must n change? By what factor if the spread doubles?</h3>
+<p class="ans-final">n must increase. n ∝ s², so doubling s multiplies n by 2² = 4.</p>
+<h3>(d) Doubling n does not halve the width. Why? What factor applies, and what does it imply for the cost of precision?</h3>
+<p class="ans-final">Width ∝ 1/√n, so doubling n multiplies the width by 1/√2 ≈ 0.71 (29% narrower, not 50%). Halving the width needs 4× the measurements: precision grows only with √n while cost grows with n, so each gain in precision costs quadratically more.</p>
+<fig k="width_vs_n" cap="Relative width vs n: 1, 1/2, 1/4, 1/8 at n = 1, 4, 16, 64."/>
+<lab w="ci"/>
+<p class="mono">Background: <a href="sample-size.html">how many measurements</a>, <a href="confidence-intervals.html#what-moves-it">what moves the width</a>.</p></div>
+</sec>
+
+<sec id="q5" t="Q5 · Comparing CIs visually (3 marks)">
+<div class="mq"><p class="qtext">The figure shows several cases of confidence intervals for the performance of systems A and B, all at the same confidence level. H₀: A = B; H₁: A ≠ B. For each case, explain whether H₀ could be rejected. Justify; you may use examples.</p>
+<fig k="ci_exam" cap="The five cases, redrawn."/>
+<div class="tbl-wrap"><table><thead><tr><th>Case</th><th>Reject H₀?</th><th>Justification</th></tr></thead><tbody>
+<tr><td>1</td><td><b>Yes</b></td><td>The CIs do not overlap: A is significantly higher than B.</td></tr>
+<tr><td>2</td><td>No</td><td>They overlap and each mean lies inside the other's CI: no significant difference.</td></tr>
+<tr><td>3</td><td><b>Cannot tell</b></td><td>They overlap, but neither mean is inside the other's CI: the visual test is inconclusive. Run a t-test on the difference; it may still be significant.</td></tr>
+<tr><td>4</td><td>No</td><td>B's mean (and nearly all of its CI) lies inside A's wide CI.</td></tr>
+<tr><td>5</td><td>No</td><td>B's CI lies inside A's CI; the means are close.</td></tr>
+</tbody></table></div>
+<div class="box mid"><span class="bt">Idea tested</span><p>The three rules of the approximate visual test, and the fact that “overlap” alone does not prove “no difference” (case 3). <a href="comparing-two.html#visual">Comparing two systems</a>.</p></div></div>
+</sec>
+
+<sec id="q6" t="Q6 · Wilcoxon rank-sum by counting (4 marks)">
+<div class="mq"><p class="qtext">Consider the Wilcoxon rank-sum test with two sets of measurements, A and B, where n<sub>A</sub> = 4 and n<sub>B</sub> = 6 and there are no ties. Assume H₀: A = B and H₁: A ≠ B.<br>(a) How many distinct ways can the ranks be split between A and B? Justify.<br>(b) System A received ranks 1, 2, 3 and 4. Roughly, what is the p-value, and at what significance level can you reject H₀? That is, how confident would you be that the two systems are different? Justify.<br>(c) With n<sub>A</sub> = n<sub>B</sub> = 3, could the test ever reject H₀ at 5% two-sided, whatever the ranking? If not, what is the smallest equal sample size that could? Justify.</p>
+<h3>(a)</h3>
+<p>The 10 ranks are fixed (1 to 10). A split is decided by which 4 ranks go to A; the order inside A does not matter, so it is a <b>combination</b>:</p>
+<p class="ans-final">C(10, 4) = 10! / (4! · 6!) = 210 distinct splits, all equally likely under H₀.</p>
+<p>(Not 4 + 6 = 10, and not P(10, 4) = 5,040, which counts orders.)</p>
+<h3>(b)</h3>
+<p>Ranks 1–4 give W<sub>A</sub> = 10, the smallest possible rank sum; only 1 of the 210 splits produces it. Two-sided, the mirror extreme (ranks 7–10, W = 34) counts too.</p>
+<fig k="ranksum_dist" cap="Rank sums over all 210 splits. The observed split is alone in its tail."/>
+<p class="ans-final">p = 2/210 ≈ 0.0095 (one-sided 1/210 ≈ 0.0048). Since p &lt; 0.01, reject H₀ even at α = 0.01: about 99% confident the systems differ.</p>
+<h3>(c)</h3>
+<p>With 3 and 3: C(6, 3) = 20 splits. The most extreme result gives two-sided p = 2/20 = 0.10 &gt; 0.05.</p>
+<p class="ans-final">No: the test can never reject at 5%, whatever the data. The smallest equal size that can is n = 4 per group: C(8, 4) = 70, minimum p = 2/70 ≈ 0.029 &lt; 0.05.</p>
+<lab w="ranksum"/>
+<div class="box mid"><span class="bt">Idea tested</span><p>Under H₀ every split is equally likely, so p-values are counts. A test has a p-value floor; too few measurements make significance impossible, which is a design decision. <a href="counting-and-ranks.html">Counting and the rank-sum test</a>.</p></div></div>
+</sec>
+
+<sec id="final-prep" t="Likely final-exam questions">
+<ul><li>What are the threats to validity in your paper? (one per type, with mitigation) → <a href="threats-to-validity.html#template">template</a></li><li>State your hypotheses as H₀/H₁; which test, which α, and why? → <a href="research-questions.html">RQs and hypotheses</a>, <a href="which-method.html">which method</a></li><li>Interpret a p-value or CI from your results; statistical vs practical significance → <a href="p-values.html">p-values</a>, <a href="drawing-conclusions.html">conclusions</a></li><li>Your experiment design: factors, levels, replications, runs; why replicate? → <a href="design-basics.html">design</a>, <a href="factorial-anova.html#replication">replication</a></li><li>Critique a chart → <a href="presenting-results.html">presenting results</a></li></ul>
+</sec>

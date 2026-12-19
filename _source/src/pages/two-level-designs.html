@@ -1,0 +1,45 @@
+<!--meta {"ghost":"±1","lede":"Too many factors and levels? Restrict every factor to <b>two levels</b> (high/low, on/off). Then each effect has 1 degree of freedom and its sum of squares comes straight from a <b>contrast</b>: a column of + and − signs. Use it to find the factors with the largest impact.","meta":["Module 6(b) · n2^m designs"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>Screening: with 2 levels per factor you can test many factors cheaply, then study the important ones in full.</span></li><li><span>The sign table is the tool behind fractional designs on the next page.</span></li></ul>
+</sec>
+<sec id="idea" t="The idea">
+<ol class="steps"><li>A special case of m-factor experiments: restrict each factor to two values (high/low, on/off).</li><li>Find the factors with the <b>largest impact</b>.</li><li>Run a full factorial design with only those factors.</li></ol>
+<p>Number of experiments: n·2<sup>m</sup>. Every effect has df = 1; error has df = 2<sup>m</sup>(n − 1). The price: you only learn about two levels, so you lose information about what happens in between.</p>
+</sec>
+<sec id="contrasts" t="Sums of squares from contrasts (m = 2)">
+<p>Write y<sub>AB</sub> for the sum of the n measurements with A high and B high, y<sub>Ab</sub> for A high, B low, and so on (capital = high).</p>
+<div class="tbl-wrap"><table><thead><tr><th>Measurements</th><th class="c">w<sub>A</sub></th><th class="c">w<sub>B</sub></th><th class="c">w<sub>AB</sub></th></tr></thead><tbody>
+<tr><td>y<sub>AB</sub></td><td class="c">+</td><td class="c">+</td><td class="c">+</td></tr><tr><td>y<sub>Ab</sub></td><td class="c">+</td><td class="c">−</td><td class="c">−</td></tr><tr><td>y<sub>aB</sub></td><td class="c">−</td><td class="c">+</td><td class="c">−</td></tr><tr><td>y<sub>ab</sub></td><td class="c">−</td><td class="c">−</td><td class="c">+</td></tr>
+</tbody></table></div>
+<div class="rule"><div class="eq"><span>w<sub>A</sub> = y<sub>AB</sub> + y<sub>Ab</sub> − y<sub>aB</sub> − y<sub>ab</sub>,  SSA = w<sub>A</sub>² / (n·2<sup>m</sup>)</span></div><div class="terms"><div><var>w<sub>B</sub></var>y<sub>AB</sub> − y<sub>Ab</sub> + y<sub>aB</sub> − y<sub>ab</sub></div><div><var>w<sub>AB</sub></var>y<sub>AB</sub> − y<sub>Ab</sub> − y<sub>aB</sub> + y<sub>ab</sub> (product of the A and B signs)</div><div><var>SSE</var>SST − SSA − SSB − SSAB</div></div></div>
+<p>Read w<sub>A</sub> as “everything with A high minus everything with A low”: the total effect of switching A, averaged over B.</p>
+</sec>
+<sec id="example" t="Worked example">
+<p>Two optimizations, three replications each (slide 12); sums per combination:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Combination</th><th>Rep 1</th><th>Rep 2</th><th>Rep 3</th><th>Sum</th></tr></thead><tbody>
+<tr><td>y<sub>AB</sub></td><td>45.7</td><td>46.4</td><td>44.1</td><td>136.2</td></tr><tr><td>y<sub>Ab</sub></td><td>3.8</td><td>4.1</td><td>3.7</td><td>11.6</td></tr><tr><td>y<sub>aB</sub></td><td>52.5</td><td>52.1</td><td>52.9</td><td>157.5</td></tr><tr><td>y<sub>ab</sub></td><td>3.6</td><td>3.7</td><td>3.5</td><td>10.8</td></tr>
+</tbody></table></div>
+<ol class="steps"><li>w<sub>A</sub> = 136.2 + 11.6 − 157.5 − 10.8 = −20.5 → SSA = 20.5² / 12 = 35.02.</li><li>w<sub>B</sub> = 136.2 − 11.6 + 157.5 − 10.8 = 271.3 → SSB = 6,133.6.</li><li>w<sub>AB</sub> = 136.2 − 11.6 − 157.5 + 10.8 = −22.1 → SSAB = 40.70.</li><li>SST = 6,212.6, so SSE = 3.21 with df = 4 × 2 = 8; s<sub>e</sub>² = 0.401.</li></ol>
+<div class="tbl-wrap"><table><thead><tr><th></th><th>A</th><th>B</th><th>AB</th><th>Error</th></tr></thead><tbody>
+<tr><td>SS</td><td>35.02</td><td>6,133.64</td><td>40.70</td><td>3.21</td></tr><tr><td>df</td><td>1</td><td>1</td><td>1</td><td>8</td></tr><tr><td>F</td><td>87.3</td><td>15,286</td><td>101.4</td><td>F<sub>[0.95; 1, 8]</sub> ≈ 5.3</td></tr>
+</tbody></table></div>
+<p class="ans-final">All three effects are significant, but B dominates: 98.7% of the variation (6,133.6 / 6,212.6). Optimization B is the one that matters.</p>
+<div class="box ctx"><span class="bt">Slide note</span><p>The slide prints F<sub>B</sub> = 15,286 and the table value as ≈ 5.4; recomputing gives 15,302 and 5.32. The differences are rounding of s<sub>e</sub>² and do not change anything.</p></div>
+</sec>
+<sec id="m3" t="Three factors">
+<p>With m = 3 there are 7 effects (A, B, C, AB, AC, BC, ABC) and 8 combinations. Each contrast column is the product of the factor columns; for example</p>
+<div class="rule"><div class="eq"><span>w<sub>AC</sub> = y<sub>abc</sub> − y<sub>Abc</sub> + y<sub>aBc</sub> − y<sub>abC</sub> − y<sub>ABc</sub> + y<sub>AbC</sub> − y<sub>aBC</sub> + y<sub>ABC</sub>,  SSAC = w<sub>AC</sub>² / (2³ n)</span></div></div>
+<p>df(each effect) = 1; SST = SSA + SSB + SSC + SSAB + SSAC + SSBC + SSABC (+ SSE); df(SSE) = (n − 1)2³. Then perform ANOVA as before. It generalizes to m &gt; 3.</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">contrast</span><p>n = 2, sums: y<sub>AB</sub> = 20, y<sub>Ab</sub> = 12, y<sub>aB</sub> = 14, y<sub>ab</sub> = 6. Find SSA.</p>
+<details><summary>Answer</summary><div class="ans"><p>w<sub>A</sub> = 20 + 12 − 14 − 6 = 12; SSA = 144 / (2 × 4) = 18.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">size</span><p>How many runs for a 2⁵ design with 3 replications?</p>
+<details><summary>Answer</summary><div class="ans"><p>3 × 32 = 96 (compared with 3,072 for 4 levels each).</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"In an n2^m design, each effect has…","o":["1 degree of freedom","m degrees of freedom","n − 1 degrees of freedom"],"a":0,"w":"Two levels give one free comparison."},{"q":"The sign of w_AB for y_Ab is…","o":["+","−","0"],"a":1,"w":"(+) × (−) = −."},{"q":"What is lost by using only two levels?","o":["Interactions","Information about the levels in between","Error estimation"],"a":1,"w":"Two points cannot show curvature."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 6(b) (slides 7–16); D. Lilja, ch. 9.</li></ul>
+</sec>

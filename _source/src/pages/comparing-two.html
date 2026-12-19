@@ -1,0 +1,67 @@
+<!--meta {"ghost":"A−B","lede":"Is system A really different from B, or is the gap noise? Start with the <b>visual CI test</b>. If it cannot decide, build a CI for the <b>difference</b>: <b>paired</b> when both ran on the same inputs, <b>unpaired</b> when they did not. If the interval contains 0, the difference is not significant.","meta":["Module 5 · Comparing two alternatives","Midterm Q5"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>“Is my method better than the baseline?” is the question behind most papers, including yours.</span></li><li><span>Midterm Q5 gave five pictures of two CIs and asked whether H₀: A = B could be rejected in each.</span></li></ul>
+</sec>
+<sec id="visual" t="The approximate visual test">
+<p>Example: two cache replacement policies, metric = hit ratio. Compute a CI for each at the same confidence level, then:</p>
+<div class="tbl-wrap"><table><thead><tr><th>What you see</th><th>Conclusion</th></tr></thead><tbody>
+<tr><td>The CIs do not overlap</td><td>The systems differ (reject H₀)</td></tr>
+<tr><td>They overlap, and the mean of one lies inside the other's CI</td><td>No significant difference (do not reject)</td></tr>
+<tr><td>They overlap, but neither mean is inside the other's CI</td><td><b>Inconclusive</b>: do a t-test</td></tr>
+</tbody></table></div>
+<fig k="ci_exam" cap="The five midterm cases. 1: no overlap → reject. 2: each mean inside the other's CI → cannot reject. 3: overlap only at the edges → inconclusive, run a t-test. 4 and 5: B's mean lies inside A's long CI → cannot reject."/>
+<p>Slide data: policy A mean 0.2657, 90% CI (0.197, 0.334); policy B mean 0.4011, 90% CI (0.311, 0.491). They overlap (0.311–0.334) but neither mean is inside the other → inconclusive.</p>
+<div class="box why2"><span class="bt">Why overlap does not prove “no difference”</span><p>The difference of two means has standard error √(s<sub>A</sub>²/n<sub>A</sub> + s<sub>B</sub>²/n<sub>B</sub>), smaller than the sum of the two half-widths. Two CIs can overlap a little while the difference is still significant, as this example shows below.</p></div>
+</sec>
+<sec id="paired-or-not" t="Paired or unpaired?">
+<div class="tbl-wrap"><table><thead><tr><th></th><th><g k="paired">Paired</g></th><th>Unpaired</th></tr></thead><tbody>
+<tr><td>Design</td><td>The same inputs (workloads, seeds, users) go to A and B; each A result has a partner</td><td>Independent inputs; sizes may differ</td></tr>
+<tr><td>Method</td><td>Differences d<sub>i</sub> = A<sub>i</sub> − B<sub>i</sub>, then a one-sample CI of mean d</td><td>CI of the difference of two means</td></tr>
+<tr><td>Strength</td><td>Cancels input-to-input variation</td><td>Simpler to collect</td></tr>
+</tbody></table></div>
+<p>If the data are paired, use the paired method: subtracting inside each pair removes whatever is common to that workload, leaving only the policy effect and noise.</p>
+</sec>
+<sec id="paired-example" t="Paired example: six workloads">
+<div class="tbl-wrap"><table><thead><tr><th>Workload</th><th class="c">1</th><th class="c">2</th><th class="c">3</th><th class="c">4</th><th class="c">5</th><th class="c">6</th></tr></thead><tbody>
+<tr><td>Policy A</td><td class="c">0.35</td><td class="c">0.46</td><td class="c">0.29</td><td class="c">0.54</td><td class="c">0.32</td><td class="c">0.15</td></tr>
+<tr><td>Policy B</td><td class="c">0.28</td><td class="c">0.37</td><td class="c">0.34</td><td class="c">0.60</td><td class="c">0.22</td><td class="c">0.18</td></tr>
+<tr><td><b>A − B</b></td><td class="c">0.07</td><td class="c">0.09</td><td class="c">−0.05</td><td class="c">−0.06</td><td class="c">0.10</td><td class="c">−0.03</td></tr>
+</tbody></table></div>
+<ol class="steps"><li>Same six workloads → paired. Work only with the last row.</li><li>d̄ = 0.020, s = 0.0743, n = 6 → t with 5 df. 90% → t<sub>0.95;5</sub> = 2.015.</li><li>Half-width = 2.015 × 0.0743 / √6 = 0.0611 → CI = (−0.041, 0.081).</li></ol>
+<fig k="paired" cap="The differences scatter on both sides of 0, and the CI of their mean includes 0."/>
+<p class="ans-final">The interval includes zero: at 90% confidence we cannot say policy A is better than B.</p>
+</sec>
+<sec id="unpaired" t="Unpaired: which formula?">
+<div class="tbl-wrap"><table><thead><tr><th>Situation</th><th>Statistic</th><th>df</th></tr></thead><tbody>
+<tr><td>Large samples (n₁, n₂ &gt; 30)</td><td>Z = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂)</td><td>normal</td></tr>
+<tr><td>Small, normal, <b>equal</b> variances (one variance &lt; 4× the other)</td><td>pooled t, S<sub>p</sub>² = [(n₁−1)s₁² + (n₂−1)s₂²] / (n₁+n₂−2)</td><td>n₁ + n₂ − 2</td></tr>
+<tr><td>Small, normal, unequal variances</td><td><g k="smith-satterthwaite">Smith–Satterthwaite</g>: s = √(s₁²/n₁ + s₂²/n₂)</td><td>effective v (below)</td></tr>
+<tr><td>Not normal</td><td><a href="counting-and-ranks.html">Wilcoxon rank-sum</a></td><td>—</td></tr>
+</tbody></table></div>
+<div class="rule"><div class="eq"><span>v = (s<sub>A</sub>²/n<sub>A</sub> + s<sub>B</sub>²/n<sub>B</sub>)² / [ (s<sub>A</sub>²/n<sub>A</sub>)²/(n<sub>A</sub> − 1) + (s<sub>B</sub>²/n<sub>B</sub>)²/(n<sub>B</sub> − 1) ]</span></div><div class="terms"><div><var>CI</var>(x̄<sub>A</sub> − x̄<sub>B</sub>) ∓ t<sub>1−α/2; v</sub> · s</div></div></div>
+<p>Steps: sizes → means → standard deviations → mean difference → s of the difference → v → CI → if the CI includes 0, the difference is not significant.</p>
+</sec>
+<sec id="unpaired-example" t="Unpaired example">
+<div class="tbl-wrap"><table><thead><tr><th></th><th>n</th><th>mean</th><th>s</th><th>s²</th></tr></thead><tbody>
+<tr><td>Policy A</td><td>7</td><td>0.2657</td><td>0.0934</td><td>0.0087</td></tr>
+<tr><td>Policy B</td><td>9</td><td>0.4011</td><td>0.1447</td><td>0.0209</td></tr>
+</tbody></table></div>
+<ol class="steps"><li>7 vs 9 workloads → unpaired.</li><li>Mean difference = −0.135; s = √(0.0087/7 + 0.0209/9) = 0.0598.</li><li>v = 13.6, rounded down to 13. The slide uses t = 1.782 (Excel T.INV(0.95, 13 − 1), that is 12 df; exact t<sub>0.95;13</sub> = 1.771).</li><li>CI = −0.135 ∓ 1.782 × 0.0598 = (−0.242, −0.029).</li></ol>
+<p class="ans-final">Zero is not in the interval: at 90% confidence, A's hit ratio is lower, so policy B is better.</p>
+<p>The visual test could not decide; the t-test can, because it uses the standard error of the difference.</p>
+</sec>
+<sec id="common-mistakes" t="Common mistakes">
+<div class="mist"><div><p><b>Unpaired test on paired data.</b> It throws away the pairing and loses power.</p></div><div><p><b>“The CIs overlap, so no difference.”</b> Only if a mean is inside the other's CI.</p></div><div><p><b>Pooled t with very different variances.</b> Check the 4× rule; otherwise Smith–Satterthwaite.</p></div></div>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">design</span><p>You run two compilers on the same 20 benchmark programs. Paired or unpaired?</p>
+<details><summary>Answer</summary><div class="ans"><p>Paired: each program gives one A time and one B time. Analyse the 20 differences.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">visual</span><p>CI A = (10, 14), CI B = (13, 17). Means 12 and 15. Decide.</p>
+<details><summary>Answer</summary><div class="ans"><p>They overlap (13–14), but 15 is not in (10, 14) and 12 is not in (13, 17) → inconclusive; run a t-test.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"In the paired example, the CI (−0.041, 0.081) means…","o":["A is better","B is better","no significant difference at 90%"],"a":2,"w":"The interval contains 0."},{"q":"The pooled t-test may be used if…","o":["one variance is less than 4× the other","n > 100","data are paired"],"a":0,"w":"The practical equal-variance check."},{"q":"Two CIs overlap and neither mean is in the other CI. Next step?","o":["Conclude no difference","Run a t-test on the difference","Conclude a difference"],"a":1,"w":"The visual test is inconclusive in that case."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 5 (slides 19–32); D. Lilja, ch. 5; midterm Q5.</li></ul>
+</sec>

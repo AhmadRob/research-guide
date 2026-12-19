@@ -1,0 +1,51 @@
+<!--meta {"ghost":"χ²","lede":"To compare alternatives fairly you need a <b>repeatable workload</b>. Study the real one, build a model of it, fit <b>distributions</b> to its key characteristics (hypothesize a family, estimate parameters, check the fit), and use the model in benchmarks and simulations.","meta":["Module 9 · Workload characterization"]}-->
+<sec id="why-it-matters" t="Why it matters">
+<ul class="why"><li><span>A benchmark is only useful if it predicts performance on your real applications. That depends on how well it represents the workload: a construct and external validity question.</span></li><li><span>Simulations and analytical models need distributions, not just means.</span></li></ul>
+</sec>
+<sec id="benchmarks" t="Benchmarks and workloads">
+<p>Ideally you evaluate alternatives under real usage, but that is often impractical (porting effort, or the application does not exist yet). So we use <g k="benchmark">benchmark</g> environments: surrogate, standardized setups that hopefully represent the applications we care about. Choosing one is tied to <g k="workload-characterization">workload characterization</g>: understanding key features (I/O intensity, CPU use, memory access patterns) so the benchmark reflects your real workload.</p>
+<p>To test alternatives under identical conditions the workload must be <b>repeatable</b>. A real user environment is not, so you observe its key characteristics and build a workload model. Then you can study changes in workload and system in a controlled way by changing the model's parameters.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>What it is</th></tr></thead><tbody>
+<tr><td>Test workload</td><td>Any workload used in a performance study; real or synthetic</td></tr>
+<tr><td>Real workload</td><td>Observed on a system in normal operation</td></tr>
+<tr><td>Synthetic workload</td><td>Similar to the real one, but repeatable and controllable; no large real data files and no sensitive data; easy to modify and to port (small); may have built-in measurement</td></tr>
+</tbody></table></div>
+<p>Example: modelling a web server needs the request inter-arrival process and service demands (their <b>distributions</b>, not just summary statistics) and the classes of requests.</p>
+</sec>
+<sec id="hypothesize" t="Step 1 · Hypothesize a family">
+<p>First guess the family (Poisson, normal, exponential…) from the shape, without worrying about parameters yet.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Heuristic</th><th>Reading</th></tr></thead><tbody>
+<tr><td>CV (continuous)</td><td>CV = 1 → exponential; CV &gt; 1 → hyper-exponential; CV &lt; 1 → hypo-exponential. Not useful for every distribution (e.g. N(0, σ²)).</td></tr>
+<tr><td>Lexis ratio τ = σ²/μ (discrete)</td><td>τ = 1 → Poisson; τ &lt; 1 → binomial; τ &gt; 1 → negative binomial</td></tr>
+<tr><td>Histogram</td><td>k equal-width intervals (Sturges: k = ⌊1 + log₂ n⌋); compare its shape with known densities</td></tr>
+</tbody></table></div>
+</sec>
+<sec id="estimate" t="Step 2 · Estimate the parameters">
+<p>Techniques: method of moments, maximum likelihood, least squares.</p>
+<p><b>Method of moments</b>: compute the first k moments of the sample; set them equal to the population moments, one equation per unknown parameter; solve.</p>
+<p><b><g k="mle">Maximum likelihood</g></b>: with one unknown parameter θ and pmf p<sub>θ</sub>(x), the likelihood of the observed data is L(θ) = p<sub>θ</sub>(X₁) p<sub>θ</sub>(X₂) … p<sub>θ</sub>(X<sub>n</sub>). The MLE is the θ that maximizes L(θ) (continuous distributions: same with densities).</p>
+<div class="rule"><div class="eq"><span>Exponential: L(β) = β⁻ⁿ exp(−Σ X<sub>i</sub> / β),  ln L = −n ln β − Σ X<sub>i</sub> / β  ⟹  β̂ = Σ X<sub>i</sub> / n = X̄</span></div></div>
+<p>Set the derivative of ln L to zero: the MLE of the exponential mean is the sample mean.</p>
+</sec>
+<sec id="goodness-of-fit" t="Step 3 · Check the fit">
+<p><b>Visual</b>: density or histogram overplots, frequency comparisons, Q–Q plots, P–P plots, distribution-function difference plots. <b>Statistical</b>: goodness-of-fit tests: Shapiro–Wilk (about 200–500 samples), Anderson–Darling (larger n; sensitive in the tails), Kolmogorov–Smirnov (largest gap between observed and expected CDFs), Shapiro–Francia, chi-square, Poisson-process test.</p>
+<h3>The chi-square test</h3>
+<div class="rule"><div class="eq"><span>D = Σ (o<sub>i</sub> − e<sub>i</sub>)² / e<sub>i</sub>  ~  χ² with k − 1 df</span></div><div class="terms"><div><var>o<sub>i</sub></var>observed count in cell i</div><div><var>e<sub>i</sub></var>expected count under the fitted distribution</div></div></div>
+<p>If D &lt; χ²<sub>[1−α; k−1]</sub>, the observations are consistent with the distribution.</p>
+<fig k="chisq" cap="1,000 random numbers in 10 cells, 100 expected in each. D = 10.38."/>
+<p>Example: D = 10.38; χ²<sub>[0.90; 9]</sub> = 14.68. 10.38 &lt; 14.68 → at the 0.10 level, accept that the numbers come from the specified (uniform) distribution.</p>
+<ul><li>Choose cells so the expected probabilities are equal (e<sub>i</sub> is in the denominator, so small-e cells dominate). Combine adjoining cells to get equiprobable cells.</li><li>If r parameters were estimated from the same sample, use k − r − 1 df.</li><li>For continuous distributions and small samples the test is only an approximation.</li></ul>
+<p>In practice, use distribution-fitting software (ExpertFit, BestFit), and try it on random data you generate.</p>
+</sec>
+<sec id="practice" t="Practice" kind="practice">
+<div class="q"><span class="qn">Q1</span><span class="tag">hypothesize</span><p>Inter-arrival times have mean 2.0 s and standard deviation 2.1 s. Which family to try first?</p>
+<details><summary>Answer</summary><div class="ans"><p>CV = 1.05 ≈ 1 → exponential.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">df</span><p>You fit a normal (2 parameters estimated from the data) and use 12 cells. df for the chi-square test?</p>
+<details><summary>Answer</summary><div class="ans"><p>k − r − 1 = 12 − 2 − 1 = 9.</p></div></details></div>
+</sec>
+<sec id="check-yourself" t="Check yourself" kind="check">
+<div class="quiz" data-quiz='[{"q":"Why use a synthetic workload?","o":["It is always more realistic","It is repeatable and controllable","It needs no model"],"a":1,"w":"Real environments cannot be repeated."},{"q":"The MLE of an exponential mean is…","o":["the median","the sample mean","the maximum"],"a":1,"w":"β̂ = X̄."},{"q":"Lexis ratio τ > 1 suggests…","o":["Poisson","binomial","negative binomial"],"a":2,"w":"Overdispersion."}]'></div>
+</sec>
+<sec id="sources" t="Sources" deep>
+<ul><li>M. Ahmed, ICS 500 slides, Module 9; A. M. Law, W. D. Kelton, <i>Simulation Modeling and Analysis</i>; R. Jain, Example 27.1.</li></ul>
+</sec>

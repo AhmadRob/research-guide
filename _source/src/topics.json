@@ -1,0 +1,33 @@
+[
+ {"title":"Doing research","blurb":"What an experiment is, how a study is built, how to review the literature, how to state research questions and hypotheses, and how to judge validity.","topics":[
+  {"slug":"research-and-science","title":"Research and experimental CS"},
+  {"slug":"empirical-study","title":"Anatomy of an empirical study"},
+  {"slug":"literature-review","title":"Literature reviews and SLRs","focus":1},
+  {"slug":"research-questions","title":"Research questions and hypotheses","focus":1},
+  {"slug":"threats-to-validity","title":"Threats to validity","focus":1},
+  {"slug":"authorship-and-plagiarism","title":"Authorship and plagiarism"}]},
+ {"title":"Describing data","blurb":"Summarize measurements with the right mean, the right spread and a picture of the distribution.","topics":[
+  {"slug":"means","title":"Means: which centre?"},
+  {"slug":"variability","title":"Variability and box plots"},
+  {"slug":"distributions","title":"Distributions and Q–Q plots","focus":1}]},
+ {"title":"Uncertainty and decisions","blurb":"The heart of the course: errors, confidence intervals, α, p-values, and comparing systems.","topics":[
+  {"slug":"errors","title":"Errors, accuracy and precision"},
+  {"slug":"confidence-intervals","title":"Confidence intervals","focus":2},
+  {"slug":"sample-size","title":"How many measurements?","focus":1},
+  {"slug":"hypothesis-testing","title":"Hypothesis tests, α and β","focus":2},
+  {"slug":"p-values","title":"p-values","focus":2},
+  {"slug":"comparing-two","title":"Comparing two systems","focus":1},
+  {"slug":"counting-and-ranks","title":"Counting and the rank-sum test","focus":1},
+  {"slug":"one-factor-anova","title":"One-factor ANOVA and contrasts"}]},
+ {"title":"Designing experiments","blurb":"Factors, levels, replication and interactions; full and fractional factorial designs; turning results into conclusions.","topics":[
+  {"slug":"design-basics","title":"Experimental design basics","focus":1},
+  {"slug":"factorial-anova","title":"Two-factor and m-factor ANOVA"},
+  {"slug":"two-level-designs","title":"2^m designs and contrasts"},
+  {"slug":"fractional-factorial","title":"Fractional factorial designs"},
+  {"slug":"drawing-conclusions","title":"From results to conclusions","focus":1}]},
+ {"title":"Presenting and modelling","blurb":"Show results honestly, model relationships with regression, measure correlation, and characterize workloads.","topics":[
+  {"slug":"presenting-results","title":"Presenting results","focus":1},
+  {"slug":"regression","title":"Linear regression"},
+  {"slug":"correlation","title":"Correlation is not causation"},
+  {"slug":"workloads","title":"Workloads and fitting distributions"}]}
+]
