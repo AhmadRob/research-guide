@@ -58,7 +58,7 @@ def head(title, desc):
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#f7f6f3">
 <link rel="stylesheet" href="assets/site.css?v=1">
-<script>try{{var t=localStorage.getItem('rg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}}catch(e){{}}</script>
+<script>try{{var t=localStorage.getItem('rg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><script>try{{if(localStorage.getItem('rg-side')==='1')document.documentElement.classList.add('side-hidden')}}catch(e){{}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -71,7 +71,7 @@ def head(title, desc):
   <a class="brand" href="index.html"><b>{NAME}</b><span class="mono">research methods, simply</span></a>
   {TOPNAV}
   <div class="search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search topics and terms…" autocomplete="off" aria-label="Search the guide"><div class="results" id="res"></div></div>
-  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><mask id="tgm"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="tg-cut" cx="18.5" cy="5.5" r="7" fill="#000"/></mask><circle class="tg-core" cx="12" cy="12" r="8.5" mask="url(#tgm)"/><path class="tg-rays" d="M12 1.6v2.2M12 20.2v2.2M1.6 12h2.2M20.2 12h2.2M4.65 4.65l1.55 1.55M17.8 17.8l1.55 1.55M4.65 19.35l1.55-1.55M17.8 6.2l1.55-1.55"/></svg></button>
 </header>
 <div class="scrim" id="scrim"></div>
 '''

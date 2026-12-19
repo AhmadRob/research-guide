@@ -16,6 +16,12 @@ const side=$("#side"),scrim=$("#scrim"),mb=$("#menuBtn");
 const setMenu=o=>{if(!side)return;side.classList.toggle("open",o);scrim.classList.toggle("on",o);mb&&mb.setAttribute("aria-expanded",o)};
 if(mb)mb.onclick=()=>setMenu(!side.classList.contains("open"));
 if(scrim)scrim.onclick=()=>setMenu(false);
+/* ---------- hide or show the sidebar on desktop ---------- */
+{const R=document.documentElement,desk=matchMedia("(min-width:1080px)");
+ const sync=()=>{if(!mb)return;if(desk.matches){const h=R.classList.contains("side-hidden");mb.setAttribute("aria-expanded",String(!h));mb.setAttribute("aria-label",h?"Show topics":"Hide topics");mb.title=h?"Show topics":"Hide topics"}else{mb.setAttribute("aria-label","Open topics");mb.removeAttribute("title");mb.setAttribute("aria-expanded",String(!!side&&side.classList.contains("open")))}};
+ if(mb)mb.onclick=()=>{if(desk.matches){const h=!R.classList.contains("side-hidden");R.classList.toggle("side-hidden",h);try{localStorage.setItem("rg-side",h?"1":"0")}catch(e){}sync()}else setMenu(!side.classList.contains("open"))};
+ try{desk.addEventListener("change",sync)}catch(e){desk.addListener&&desk.addListener(sync)}
+ sync()}
 {const cur=$(".part a[aria-current]");if(cur&&side&&innerWidth>=1080){const r=cur.getBoundingClientRect();if(r.top>innerHeight*.7)side.scrollTop=r.top-innerHeight/2}}
 
 /* ---------- reading depth ---------- */

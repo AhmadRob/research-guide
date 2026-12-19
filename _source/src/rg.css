@@ -42,3 +42,14 @@ table td.c,table th.c{text-align:center}
 
 .lab .readout b{display:inline;font:inherit;font-weight:650;color:var(--ink);letter-spacing:0}
 .lab .readout p{font-size:.97rem}
+
+/* ---------- theme button: the moon turns into the sun ---------- */
+.iconbtn svg.tg{width:20px;height:20px;overflow:visible;stroke:none}
+.tg .tg-core{fill:var(--ink);transform-box:fill-box;transform-origin:center;transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.tg .tg-cut{transition:transform .55s cubic-bezier(.22,.8,.24,1)}
+.tg .tg-rays{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;transform-origin:12px 12px;transform:rotate(-120deg) scale(.3);opacity:0;transition:transform .55s cubic-bezier(.22,.8,.24,1),opacity .25s ease}
+[data-theme=dark] .tg .tg-core{transform:scale(.56)}
+[data-theme=dark] .tg .tg-cut{transform:translate(9px,-9px)}
+[data-theme=dark] .tg .tg-rays{transform:none;opacity:1;transition-delay:.08s,.08s}
+.iconbtn#theme:hover .tg{transform:rotate(-12deg);transition:transform .3s ease}
+@media(prefers-reduced-motion:reduce){.tg *{transition:none!important}}
