@@ -57,7 +57,7 @@ def head(title, desc):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Math&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <meta name="theme-color" content="#f7f6f3">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script>try{{var t=localStorage.getItem('rg-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark'}}catch(e){{}}</script><script>try{{if(localStorage.getItem('rg-side')==='1')document.documentElement.classList.add('side-hidden')}}catch(e){{}}</script><script>try{{var s=document.documentElement.style,w=localStorage.getItem('rg-sidew'),u=localStorage.getItem('rg-tocw');if(w)s.setProperty('--side-w',w+'px');if(u)s.setProperty('--toc-w',u+'px')}}catch(e){{}}</script>
 </head>
 <body>
@@ -82,8 +82,8 @@ FOOT = (f'<footer class="foot"><p class="credit">{CREDIT} Dr. Ahmed\'s contact (
         '<a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">Old notes</a><a href="about.html">About</a></div></footer>')
 
 TAIL = '''<script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
-<script src="assets/data.en.js?v=3"></script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/data.en.js?v=4"></script>
+<script src="assets/site.js?v=4"></script>
 </body>
 </html>'''
 

@@ -314,7 +314,8 @@ W["counting"]=el=>{
  var q=function(s,r){return(r||D).querySelector(s)};
  var side=q("#side"),toc=q("#toc"),shell=q(".shell");
  if(!shell||!side)return;
- var fine=W.matchMedia("(min-width:1080px) and (hover:hover) and (pointer:fine)");
+ var deskq=W.matchMedia("(min-width:1080px)"),mouseq=W.matchMedia("(hover:hover) and (pointer:fine)");
+ var fine={get matches(){return deskq.matches&&mouseq.matches}};
  var get=function(k){try{return localStorage.getItem(P+"-"+k)}catch(e){return null}},
      set=function(k,v){try{if(v==null)localStorage.removeItem(P+"-"+k);else localStorage.setItem(P+"-"+k,v)}catch(e){}};
  var vis=function(el){if(!el)return false;var cs=getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden")return false;var r=el.getBoundingClientRect();return r.width>40};
@@ -349,10 +350,13 @@ W["counting"]=el=>{
  var hl=D.createElement("div");hl.className="edge-hint l";D.body.appendChild(hl);
  var hr=D.createElement("div");hr.className="edge-hint r";D.body.appendChild(hr);
  var timer=0,armed=null,open=null,leaveT=0;
- function canL(){return fine.matches&&!sideShown()}
- function canR(){return fine.matches&&dr&&!vis(toc)}
+ function canL(){return mouseq.matches&&!sideShown()&&!side.classList.contains("open")}
+ function canR(){return mouseq.matches&&dr&&!vis(toc)}
  function show(kind){var d=kind==="side"?dl:dr;fill(d,kind);d.classList.add("open");open=kind;hl.classList.remove("go");hr.classList.remove("go")}
- function hide(){if(dl)dl.classList.remove("open");if(dr)dr.classList.remove("open");open=null}
+ function hide(){if(dl)dl.classList.remove("open");if(dr)dr.classList.remove("open");open=null;unmag()}
+ /* dock magnifier: links swell as the pointer runs along them (like the blade nav) */
+ var magL=[];function unmag(){magL.forEach(function(a){a.style.transform="";a.classList.remove("near")});magL=[]}
+ function mag(d,y){magL=[].slice.call(d.querySelectorAll("a"));var best=null,bd=1e9;magL.forEach(function(a){var r=a.getBoundingClientRect(),c=r.top+r.height/2,dd=Math.abs(c-y),g=Math.exp(-Math.pow(dd/46,2));a.style.transform="scale("+(1+0.16*g).toFixed(3)+")";if(dd<bd){bd=dd;best=a}});magL.forEach(function(a){a.classList.toggle("near",a===best&&bd<22)})}
  function disarm(){clearTimeout(timer);armed=null;hl.classList.remove("go");hr.classList.remove("go")}
  D.addEventListener("mousemove",function(e){
   if(R.classList.contains("rs-drag"))return;
@@ -360,7 +364,7 @@ W["counting"]=el=>{
   var edge=inBand&&x<=6&&canL()?"side":(inBand&&x>=w-7&&canR()?"toc":null);
   if(open){var d=open==="side"?dl:dr,r=d.getBoundingClientRect();
    var inside=x>=r.left-24&&x<=r.right+24&&y>=r.top-24&&y<=r.bottom+24;
-   if(inside||edge===open){clearTimeout(leaveT);leaveT=0}else if(!leaveT)leaveT=setTimeout(function(){hide();leaveT=0},380);
+   if(inside||edge===open){clearTimeout(leaveT);leaveT=0;if(!W.matchMedia("(prefers-reduced-motion:reduce)").matches)mag(d,y)}else if(!leaveT)leaveT=setTimeout(function(){hide();leaveT=0},380);
    return}
   if(edge){if(armed!==edge){disarm();armed=edge;(edge==="side"?hl:hr).classList.add("go");timer=setTimeout(function(){show(edge)},450)}}
   else if(armed)disarm()});
@@ -372,7 +376,7 @@ W["counting"]=el=>{
  W.addEventListener("resize",later);W.addEventListener("scroll",later,{passive:true});
  shell.addEventListener("transitionend",later);
  new MutationObserver(function(){later();setTimeout(place,460);if(sideShown()&&open==="side")hide()}).observe(R,{attributes:true,attributeFilter:["class"]});
- if(fine.addEventListener)fine.addEventListener("change",later);
+ [deskq,mouseq].forEach(function(m){if(m.addEventListener)m.addEventListener("change",later)});
  place();setTimeout(place,500);
 })();
 

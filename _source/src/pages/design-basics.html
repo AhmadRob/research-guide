@@ -92,10 +92,38 @@
 <p>The same method works for higher degrees. A <b>3-way element</b> is one value from each of three different factors. For each group of three factors (C(m, 3) groups), multiply their three level counts and add. One test covers C(m, 3) triples, and the fewest tests is at least the product of the <b>three</b> largest level counts. Degree 3 always needs more tests than degree 2, because each test covers a smaller share of the elements. With all factors at v levels and degree m, you are back to every configuration, v<sup>m</sup>.</p>
 </sec>
 <sec id="orthogonal" t="Building tests from ±1 tables">
-<p>Map each two-valued parameter to −1 and +1. A complete table for k base factors has 2<sup>k</sup> rows; extra columns are products of base columns.</p>
-<div class="tbl-wrap"><table><thead><tr><th>A</th><th>B</th><th>C = A·B</th></tr></thead><tbody>
-<tr><td>−1</td><td>−1</td><td>1</td></tr><tr><td>−1</td><td>1</td><td>−1</td></tr><tr><td>1</td><td>−1</td><td>−1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
-<p>4 tests cover all pairs of up to <b>3</b> two-valued parameters (A, B, C = AB). With 8 rows (A, B, C and D = AB, E = AC, F = BC, G = ABC), 8 tests handle up to <b>7</b> two-valued parameters. Every pair of columns shows each of the four combinations (−−, −+, +−, ++) equally often: the columns are <b>orthogonal</b>. This is the same table used for <a href="fractional-factorial.html">fractional factorial designs</a>.</p>
+<p>Picking tests by hand can fail (the A-J-Y then B-K-Z path above needs 5 tests). A ±1 table gives a correct design straight away. Map each two-valued parameter to −1 (first value) and +1 (second value); each <b>column</b> is a factor and each <b>row</b> is one test.</p>
+<h3>The 4-row table: up to 3 factors</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Test</th><th>A</th><th>B</th><th>C = A·B</th></tr></thead><tbody>
+<tr><td>1</td><td>−1</td><td>−1</td><td>+1</td></tr><tr><td>2</td><td>−1</td><td>+1</td><td>−1</td></tr><tr><td>3</td><td>+1</td><td>−1</td><td>−1</td></tr><tr><td>4</td><td>+1</td><td>+1</td><td>+1</td></tr></tbody></table></div>
+<p>A and B list all 2 × 2 = 4 combinations; C is A × B row by row. Any two columns show each sign pair (−−, −+, +−, ++) <b>exactly once</b>, so 4 tests cover all 12 pairs of 3 two-valued factors. With the slide factors, row 1 is Chrome, iOS, JavaScript (A-J-Z): another valid 4-test answer.</p>
+<h3>The 8-row table: up to 7 factors</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Test</th><th>A</th><th>B</th><th>C</th><th>D = AB</th><th>E = AC</th><th>F = BC</th><th>G = ABC</th></tr></thead><tbody>
+<tr><td>1</td><td>−1</td><td>−1</td><td>−1</td><td>+1</td><td>+1</td><td>+1</td><td>−1</td></tr>
+<tr><td>2</td><td>−1</td><td>−1</td><td>+1</td><td>+1</td><td>−1</td><td>−1</td><td>+1</td></tr>
+<tr><td>3</td><td>−1</td><td>+1</td><td>−1</td><td>−1</td><td>+1</td><td>−1</td><td>+1</td></tr>
+<tr><td>4</td><td>−1</td><td>+1</td><td>+1</td><td>−1</td><td>−1</td><td>+1</td><td>−1</td></tr>
+<tr><td>5</td><td>+1</td><td>−1</td><td>−1</td><td>−1</td><td>−1</td><td>+1</td><td>+1</td></tr>
+<tr><td>6</td><td>+1</td><td>−1</td><td>+1</td><td>−1</td><td>+1</td><td>−1</td><td>−1</td></tr>
+<tr><td>7</td><td>+1</td><td>+1</td><td>−1</td><td>+1</td><td>−1</td><td>−1</td><td>−1</td></tr>
+<tr><td>8</td><td>+1</td><td>+1</td><td>+1</td><td>+1</td><td>+1</td><td>+1</td><td>+1</td></tr>
+</tbody></table></div>
+<p>A, B and C list all 2³ = 8 combinations; the other four columns are their products. Any two columns show each sign pair <b>exactly twice</b> (8 rows / 4 pairs). The columns are <b>orthogonal</b>; this is the same table used for <a href="fractional-factorial.html">fractional factorial designs</a>.</p>
+<h3>The general rule</h3>
+<div class="rule"><div class="eq"><span>rows = 2<sup>k</sup></span><span class="or">AND</span><span>usable columns = 2<sup>k</sup> − 1</span></div><div class="terms"><div><var>k</var>base columns that list every combination (2 for the 4-row table, 3 for the 8-row table)</div><div><var>columns</var>every non-empty product of the base letters</div><div><var>so</var>a table with n rows holds up to n − 1 two-valued factors</div></div></div>
+<div class="box why2"><span class="bt">Why 2<sup>k</sup> − 1 and not 2<sup>k</sup></span><p>With A, B, C the products are A, B, C, AB, AC, BC, ABC: 3 + 3 + 1 = 7. The only product left is the one with no letters, a column of +1 in every row. A factor there would never change, so it cannot be tested (in the analysis that column gives the mean). Copying a column does not help: two factors in the same column always move together, so (−, +) and (+, −) never appear.</p></div>
+<div class="tbl-wrap"><table><thead><tr><th>Rows 2<sup>k</sup></th><th>Base columns k</th><th>Max factors 2<sup>k</sup> − 1</th><th>Full testing of that many factors</th></tr></thead><tbody>
+<tr><td>4</td><td>2</td><td>3</td><td>2³ = 8</td></tr><tr><td>8</td><td>3</td><td>7</td><td>2⁷ = 128</td></tr><tr><td>16</td><td>4</td><td>15</td><td>2¹⁵ = 32,768</td></tr>
+</tbody></table></div>
+<p><b>Choosing the table for m factors:</b> take the smallest 2<sup>k</sup> with 2<sup>k</sup> − 1 ≥ m. 3 factors → 4 rows; 4 to 7 factors → 8 rows; 8 to 15 factors → 16 rows. Unused columns are simply left out.</p>
+<h3>What each table covers</h3>
+<div class="tbl-wrap"><table><thead><tr><th>Coverage</th><th>4-row table, 3 factors</th><th>8-row table, 7 factors</th></tr></thead><tbody>
+<tr><td>Pairs</td><td>C(3, 2) × 2² = 12, all covered once</td><td>C(7, 2) × 2² = 84, all covered twice</td></tr>
+<tr><td>Triples</td><td>C(3, 3) × 2³ = 8, only 4 covered (C is fixed by A and B)</td><td>C(7, 3) × 2³ = 280, 252 covered (90%)</td></tr>
+<tr><td>Full combinations</td><td>4 of 8</td><td>8 of 128 (about 6%)</td></tr>
+</tbody></table></div>
+<p>The slides call the 8-row table <b>3-way</b>: the base columns A, B and C show all 8 of their triples. Not every group of three columns does: in 7 groups one column is the product of the other two (ABD, ACE, BCF, DEF, AFG, BEG, CDG), and those show only 4 of their 8 triples. A check that there is enough room (slots ≥ elements) does not by itself guarantee full coverage.</p>
+<div class="box focus"><span class="bt">In one sentence</span><p>A ±1 table with n rows covers every pair of up to n − 1 two-valued factors: 4 runs for 3 factors, 8 runs for 7, instead of 2<sup>m</sup> runs.</p></div>
 </sec>
 <sec id="choose" t="Choosing a design">
 <div class="tbl-wrap"><table><thead><tr><th>Situation</th><th>Design</th><th>Page</th></tr></thead><tbody>
@@ -120,6 +148,8 @@
 <details><summary>Answer</summary><div class="ans"><p>Full: 24. Pairs: AB 4, AC 6, AD 4, BC 6, BD 4, CD 6 = 30; minimum 3 × 2 = 6 tests.</p><p>Triples (C(4, 3) = 4 groups): ABC 12, ABD 8, ACD 12, BCD 12 = 44. One test covers C(4, 3) = 4 triples; minimum 3 × 2 × 2 = 12 tests. 3-way needs more because each test covers a smaller share of the elements.</p></div></details></div>
 <div class="q"><span class="qn">Q6</span><span class="tag">design</span><p>Using the slide factors, a student picks A-J-Y and then B-K-Z. Can they still reach 100% coverage with 4 tests?</p>
 <details><summary>Answer</summary><div class="ans"><p>No. Still missing: AK, AZ, BJ, BY, JZ, KY. Every remaining test repeats one covered pair (for example A-K-Z repeats KZ), so each adds at most 2 new pairs and 3 more tests are needed: 5 in total. The two first tests shared no value, which blocks the optimum.</p></div></details></div>
+<div class="q"><span class="qn">Q7</span><span class="tag">±1 table</span><p>A mobile app is tested on browser (Chrome / Safari), OS (iOS / Android), network (Wi-Fi / 5G), theme (light / dark) and language (Arabic / English). (a) How many tests would full testing need? (b) Which ±1 table do you use, and which columns? (c) Write test 1. (d) How many pairwise elements are there, and how many pairs does one test cover? (e) What is the lower limit on the number of tests, and does the table meet it? (f) What share of full testing does the table run?</p>
+<details><summary>Answer</summary><div class="ans"><p>(a) 2⁵ = 32. Full testing uses no C(…): one value of each factor, so the multiplication rule.</p><p>(b) The 8-row table: the 4-row table holds only 4 − 1 = 3 factors. Use columns A to E (any five work).</p><p>(c) Row 1 of A–E is −1, −1, −1, +1, +1: Chrome, iOS, Wi-Fi, dark, English.</p><p>(d) C(5, 2) × 2² = 10 × 4 = 40 pairs (the power is 2 because a pair has two factors). One test covers C(5, 2) = 10.</p><p>(e) 2 × 2 = 4 (sanity check 40 / 10 = 4). The table uses 8 ≥ 4, so every pair appears twice. The true best for five two-valued factors is 6 tests; 4 is only a lower limit.</p><p>(f) 8 / 32 = 25%.</p></div></details></div>
 </sec>
 <sec id="check-yourself" t="Check yourself" kind="check">
 <div class="quiz" data-quiz='[{"q":"Replication is needed to…","o":["measure experimental error","reduce the number of runs","test more levels"],"a":0,"w":"Without it, error and interaction cannot be separated."},{"q":"An interaction means…","o":["two factors are correlated","one factor’s effect depends on another’s level","the response is noisy"],"a":1,"w":"The definition from the slides."},{"q":"Pairwise coverage of 3 two-valued parameters needs at least…","o":["4 tests","8 tests","12 tests"],"a":0,"w":"Each test covers 3 of the 12 pairs."},{"q":"Factors with 4, 3, 2 and 2 levels. The fewest tests for pairwise coverage is at least…","o":["4 × 3 = 12","4 × 3 × 2 × 2 = 48","C(4, 2) = 6"],"a":0,"w":"The two largest factors have 12 value pairs, and each test covers one of them."}]'></div>
