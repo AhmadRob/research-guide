@@ -14,6 +14,7 @@
 <tr><td><g k="replication">Replication</g></td><td>Re-running the whole experiment at the same levels</td><td>3 repetitions per configuration, to measure error</td></tr>
 <tr><td><g k="interaction">Interaction</g></td><td>The effect of one factor depends on the level of another</td><td>More memory helps only at high multiprogramming</td></tr>
 </tbody></table></div>
+<fig k="doe_terms" cap="The vocabulary in one picture. Factors and their levels go in, one run uses one setting of every factor, and the response comes out. Repeating a setting shows how much the response moves by noise alone."/>
 <div class="box ctx"><span class="bt">Context the slides assume</span><p>Two more principles from Montgomery: <b>randomization</b> (run configurations in random order so drift and warm-up do not line up with a factor) and <b>blocking</b> (group runs by a nuisance factor, such as the machine, and compare within groups; pairing is the simplest block). Both protect internal validity.</p></div>
 </sec>
 <sec id="ofat" t="Why not one factor at a time?" deep>
@@ -43,6 +44,7 @@
 <tr><td>B J Z</td><td>BJ, BZ, JZ</td><td>9/12 = 75%</td></tr>
 <tr><td>B K Y</td><td>BK, BY, KY</td><td>12/12 = 100%</td></tr>
 </tbody></table></div>
+<fig k="pairwise_tests" cap="The slide design as a coverage matrix. Rows are the 4 tests, columns the 12 pairs. Every row has one dot in each group (3 pairs per test), and every column has exactly one dot (no pair repeated, none missed)."/>
 <p class="ans-final">4 tests cover every pair, instead of 8 for every combination. The price: a bug that needs three specific settings together (say only A-J-Z) can be missed.</p>
 <h3>How to pick the tests by hand</h3>
 <ol class="steps"><li>Each new test should add <b>only new pairs</b>. Write its pairs and cross out any already covered; a repeat is wasted effort.</li><li>In a perfect design, <b>every two tests share exactly one value</b>. A-J-Y and A-K-Z share only A, so they cannot share a pair.</li><li>Do not pick tests that share <b>no</b> value either. A-J-Y then B-K-Z looks perfect at step 2 (3 new pairs), but afterwards every remaining test repeats a pair, and you need 5 tests instead of 4. A good step is not always a good total; that is why real designs come from ±1 tables (below).</li></ol>
@@ -65,6 +67,7 @@
 <p>With k groups there are k inside parts and C(k, 2) between parts. Add them all.</p>
 <h3>Q3: why the two largest levels set the minimum</h3>
 <p>Take the two factors with the most levels, say 4 and 3. Together they have 4 × 3 = 12 value pairs. Any one test picks exactly one value of each, so it covers <b>exactly one</b> of those 12. Therefore no design can have fewer than 12 tests. The biggest pair of factors gives the strongest limit.</p>
+<fig k="min_grid" cap="The exam-system example: device (4 levels) and browser (3 levels) make a 4 × 3 grid. Whatever else a test sets, it lands in exactly one cell, so at least 12 tests are needed."/>
 <div class="box ctx"><span class="bt">It is a lower limit, not the answer</span><p>The real best design can need more tests, because with many factors some repeats cannot be avoided. Dividing the total pairs by C(m, 2) gives the average product over all factor pairs, which can never beat the largest product, so it never gives a higher minimum; use it only as a sanity check.</p></div>
 </sec>
 <sec id="big-system" t="Worked exam problem: the 61-parameter system">

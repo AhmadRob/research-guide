@@ -392,4 +392,166 @@ def pictogram():
     s += '<text x="195" y="18" text-anchor="middle" class="ft">height and width doubled: 4× the area</text><text x="490" y="18" text-anchor="middle" class="ft">only height doubled: 2× the area</text></svg>'
     return s
 
-FIGS = {k: v for k, v in globals().items() if callable(v) and k not in ("P", "npdf", "tpdf", "ci_case_plot")}
+def _t(x, y, t, cls="ft", a="middle", col=None, b=False):
+    st = f' style="fill:{col}{";font-weight:650" if b else ""}"' if (col or b) else ""
+    if b and not col: st = ' style="font-weight:650"'
+    return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}" dominant-baseline="central" class="{cls}"{st}>{t}</text>'
+
+def _box(x, y, w, h, fill="var(--card)", stroke=HAIR, rx=10, sw=1.4, dash=""):
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{rx}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{d}/>'
+
+def _tint(c, pct=14): return f"color-mix(in srgb,{c} {pct}%,transparent)"
+
+def count_tree():
+    W, H = 680, 262
+    s = f'<svg viewBox="0 0 {W} {H}" class="gsvg" role="img" aria-label="Tree of choices: 2 browsers, then 2 operating systems, then 2 content types give 8 configurations">'
+    cols = [(150, "Browser", "2 choices"), (300, "OS", "× 2 choices"), (450, "Content", "× 2 choices"), (585, "Configuration", "= 8")]
+    for x, h, sub in cols:
+        s += _t(x, 14, h, "fl") + _t(x, 31, sub, "ft")
+    ys = [52 + i * 25 for i in range(8)]
+    def node(x, y, lab, c):
+        return _box(x - 17, y - 11, 34, 22, _tint(c, 16), c, 8, 1.3) + _t(x, y, lab, "ft", col=INK, b=True)
+    s += node(40, sum(ys) / 8, "·", MID)
+    b = ["A", "B"]; o = ["J", "K"]; c = ["Y", "Z"]
+    for i in range(2):
+        yb = sum(ys[i * 4:i * 4 + 4]) / 4
+        s += f'<line x1="57" y1="{sum(ys)/8:.1f}" x2="133" y2="{yb:.1f}" stroke="{MID}" stroke-width="1.2"/>'
+        s += node(150, yb, b[i], ACC)
+        for j in range(2):
+            yo = sum(ys[i * 4 + j * 2:i * 4 + j * 2 + 2]) / 2
+            s += f'<line x1="167" y1="{yb:.1f}" x2="283" y2="{yo:.1f}" stroke="{MID}" stroke-width="1.2"/>'
+            s += node(300, yo, o[j], BLUE)
+            for k in range(2):
+                yl = ys[i * 4 + j * 2 + k]
+                s += f'<line x1="317" y1="{yo:.1f}" x2="433" y2="{yl:.1f}" stroke="{MID}" stroke-width="1.2"/>'
+                s += node(450, yl, c[k], AMB)
+                s += f'<line x1="470" y1="{yl:.1f}" x2="540" y2="{yl:.1f}" stroke="{HAIR}" stroke-width="1" stroke-dasharray="2 3"/>'
+                s += _t(585, yl, f"{b[i]}-{o[j]}-{c[k]}", "ft", col=INK)
+    s += _t(340, 255, "every path from left to right is one test configuration: 2 × 2 × 2 = 8", "ft")
+    return s + "</svg>"
+
+def comb_perm():
+    W, H = 730, 236
+    s = f'<svg viewBox="0 0 {W} {H}" class="gsvg" role="img" aria-label="Picking 2 of 3 factors: 6 ordered picks, 3 different pairs">'
+    f = ["Browser", "OS", "Content"]; x0, y0, cw, ch = 170, 56, 100, 44
+    s += _t(x0 + 1.5 * cw, 16, "second pick", "fl")
+    s += _t(40, y0 + 1.5 * ch - 9, "first", "fl") + _t(40, y0 + 1.5 * ch + 9, "pick", "fl")
+    for j in range(3): s += _t(x0 + j * cw + cw / 2, 40, f[j], "ft", col=INK)
+    for i in range(3):
+        s += _t(x0 - 10, y0 + i * ch + ch / 2, f[i], "ft", "end", col=INK)
+        for j in range(3):
+            x, y = x0 + j * cw + 3, y0 + i * ch + 3
+            if i == j:
+                s += _box(x, y, cw - 6, ch - 6, "none", HAIR, 8, 1, "3 3") + _t(x + cw / 2 - 3, y + ch / 2 - 3, "same factor", "ft")
+            elif j > i:
+                s += _box(x, y, cw - 6, ch - 6, _tint(ACC, 16), ACC, 8, 1.4) + _t(x + cw / 2 - 3, y + ch / 2 - 3, f"{f[i][0]} + {f[j][0]}", "ft", col=INK, b=True)
+            else:
+                s += _box(x, y, cw - 6, ch - 6, "var(--card)", HAIR, 8, 1.2) + _t(x + cw / 2 - 3, y + ch / 2 - 3, f"{f[i][0]} + {f[j][0]}", "ft")
+    tx = 500
+    s += _t(tx, 72, "All 6 filled cells: order matters", "ft", "start", col=INK, b=True)
+    s += _t(tx, 92, "P(3, 2) = 3 × 2 = 6", "ft", "start")
+    s += _t(tx, 128, "Each pair appears twice", "ft", "start", col=INK, b=True)
+    s += _t(tx, 148, "(B + O and O + B)", "ft", "start")
+    s += _t(tx, 184, "Keep one of each: order ignored", "ft", "start", col=ACC, b=True)
+    s += _t(tx, 204, "C(3, 2) = 6 ÷ 2! = 3", "ft", "start", col=ACC)
+    return s + "</svg>"
+
+def pairwise_tests():
+    pairs = [("Browser–OS", ["AJ", "AK", "BJ", "BK"]), ("Browser–Content", ["AY", "AZ", "BY", "BZ"]), ("OS–Content", ["JY", "JZ", "KY", "KZ"])]
+    tests = ["AJY", "AKZ", "BJZ", "BKY"]
+    W, x0, cw, gap, y0, rh = 680, 104, 44, 18, 70, 34
+    H = y0 + rh * 5 + 30
+    s = f'<svg viewBox="0 0 {W} {H}" class="gsvg" role="img" aria-label="Four tests cover each of the 12 pairs exactly once">'
+    cols = []
+    x = x0
+    for g, ps in pairs:
+        s += _t(x + 2 * cw, 18, g, "fl")
+        s += f'<line x1="{x + 4}" y1="32" x2="{x + 4 * cw - 4}" y2="32" stroke="{HAIR}" stroke-width="1.2"/>'
+        for p_ in ps:
+            cols.append((x + cw / 2, p_)); s += _t(x + cw / 2, 50, p_, "ft", col=INK, b=True); x += cw
+        x += gap
+    for r, t in enumerate(tests):
+        y = y0 + r * rh
+        s += _box(10, y + 4, 78, rh - 8, _tint(ACC, 14), ACC, 8, 1.2) + _t(49, y + rh / 2, "-".join(t), "ft", col=INK, b=True)
+        for cx, p_ in cols:
+            hit = all(ch in t for ch in p_)
+            s += f'<circle cx="{cx:.1f}" cy="{y + rh / 2:.1f}" r="{8 if hit else 2.5}" fill="{ACC if hit else HAIR}"/>'
+    y = y0 + 4 * rh
+    s += f'<line x1="{x0}" y1="{y + 4}" x2="{x - gap}" y2="{y + 4}" stroke="{HAIR}" stroke-width="1"/>'
+    s += _t(49, y + rh / 2 + 4, "covered", "ft", col=INK)
+    for cx, _ in cols: s += _t(cx, y + rh / 2 + 4, "1×", "ft", col=OK, b=True)
+    s += _t(W / 2, H - 10, "each row (test) hits 3 pairs, one per group; each column (pair) is hit exactly once", "ft")
+    return s + "</svg>"
+
+def min_grid():
+    W, H = 680, 250
+    s = f'<svg viewBox="0 0 {W} {H}" class="gsvg" role="img" aria-label="The 4 by 3 grid of device and browser value pairs; each test fills one cell, so at least 12 tests">'
+    dev = ["Laptop", "Tablet", "Phone", "Desktop"]; br = ["Chrome", "Safari", "Edge"]
+    x0, y0, cw, ch = 150, 50, 92, 40
+    s += _t(x0 + 1.5 * cw, 16, "Browser · 3 levels", "fl") + _t(x0 - 12, 36, "Device · 4 levels", "fl", "end")
+    for j, b in enumerate(br): s += _t(x0 + j * cw + cw / 2, 36, b, "ft", col=INK)
+    n = 1
+    for i, d in enumerate(dev):
+        s += _t(x0 - 12, y0 + i * ch + ch / 2, d, "ft", "end", col=INK)
+        for j in range(3):
+            x, y = x0 + j * cw + 3, y0 + i * ch + 3
+            on = n == 1
+            s += _box(x, y, cw - 6, ch - 6, _tint(ACC, 22) if on else _tint(BLUE, 9), ACC if on else HAIR, 8, 1.3)
+            s += _t(x + cw / 2 - 3, y + ch / 2 - 3, f"test {n}", "ft", col=INK if on else None, b=on); n += 1
+    tx = 455
+    s += _t(tx, 70, "One test sets one device", "ft", "start", col=INK, b=True)
+    s += _t(tx, 90, "and one browser, so it", "ft", "start")
+    s += _t(tx, 110, "fills exactly one cell.", "ft", "start")
+    s += _t(tx, 146, "12 cells → at least 12 tests.", "ft", "start", col=ACC, b=True)
+    s += _t(tx, 176, "Smaller factor pairs have", "ft", "start")
+    s += _t(tx, 196, "smaller grids, so the two", "ft", "start")
+    s += _t(tx, 216, "largest set the minimum.", "ft", "start")
+    return s + "</svg>"
+
+def doe_terms():
+    W, H = 680, 250
+    s = f'<svg viewBox="0 0 {W} {H}" class="gsvg" role="img" aria-label="Factors with levels go into the system; each run gives one value of the response; repeating a setting is replication">'
+    def card(x, y, w, h, title, sub, c):
+        return _box(x, y, w, h, _tint(c, 12), c, 12, 1.4) + _t(x + 14, y + 20, title, "fl", "start") + _t(x + 14, y + 42, sub, "ft", "start")
+    s += card(10, 14, 200, 58, "Factor A: memory", "levels: 32, 64, 128 MB", BLUE)
+    s += card(10, 86, 200, 58, "Factor B: cache", "levels: on, off", BLUE)
+    s += card(258, 44, 190, 70, "System under test", "one run = one setting", MID)
+    s += card(494, 50, 176, 58, "Response variable", "execution time (s)", OK)
+    s += f'<line x1="212" y1="43" x2="254" y2="70" stroke="{MID}" stroke-width="1.4" marker-end="url(#arr)"/>'
+    s += f'<line x1="212" y1="115" x2="254" y2="90" stroke="{MID}" stroke-width="1.4" marker-end="url(#arr)"/>'
+    s += f'<line x1="450" y1="79" x2="490" y2="79" stroke="{MID}" stroke-width="1.4" marker-end="url(#arr)"/>'
+    s += _box(10, 166, 660, 70, "none", HAIR, 12, 1.2, "4 4")
+    s += _t(26, 186, "Replication: the same setting (64 MB, cache on) run 3 times", "fl", "start")
+    for k, v in enumerate(["0.25 s", "0.28 s", "0.26 s"]):
+        s += _box(26 + k * 92, 202, 80, 24, _tint(OK, 14), OK, 7, 1.2) + _t(66 + k * 92, 214, v, "ft", col=INK)
+    s += _t(310, 214, "→  nothing changed, so the spread is pure noise:", "ft", "start")
+    s += _t(310, 230, "the experimental error (SSE)", "ft", "start", col=ACC, b=True)
+    s += _t(340, 152, "3 × 2 = 6 settings; with 3 replications, 18 runs", "ft")
+    return s + "</svg>"
+
+def confound_table():
+    import itertools as it
+    rows = [(a, b, c) for a, b, c in it.product([-1, 1], repeat=3)]
+    heads = ["A", "B", "C", "AB", "AC", "BC", "ABC"]
+    W, x0, cw, y0, rh = 680, 70, 70, 58, 24
+    H = y0 + rh * 8 + 46
+    s = f'<svg viewBox="0 0 {W} {H}" class="gsvg" role="img" aria-label="Sign table of a 2^3 design; factor D is placed in the ABC column, so D and ABC are confounded">'
+    hx = x0 + 6 * cw
+    s += _box(hx + 4, 8, cw - 8, y0 + rh * 8 - 2, _tint(ACC, 14), ACC, 10, 1.4)
+    for j, h in enumerate(heads):
+        s += _t(x0 + j * cw + cw / 2, 22, h, "fl" if j < 6 else "fl", col=ACC if j == 6 else None)
+    s += _t(hx + cw / 2, 40, "= D", "ft", col=ACC, b=True)
+    s += _t(32, 22, "run", "ft")
+    for i, (a, b, c) in enumerate(rows):
+        y = y0 + i * rh + rh / 2
+        s += _t(32, y, str(i + 1), "ft")
+        vals = [a, b, c, a * b, a * c, b * c, a * b * c]
+        for j, v in enumerate(vals):
+            s += _t(x0 + j * cw + cw / 2, y, "+1" if v > 0 else "−1", "ft", col=INK if j < 3 or j == 6 else None, b=(j == 6))
+    y = y0 + rh * 8 + 20
+    s += _t(x0, y, "8 runs, 4 factors: D takes the ABC column. Any effect read from it is ABC + D together,", "ft", "start")
+    s += _t(x0, y + 18, "so the design cannot tell them apart. That is confounding, written ABC = D.", "ft", "start", col=ACC, b=True)
+    return s + "</svg>"
+
+FIGS = {k: v for k, v in globals().items() if callable(v) and k not in ("P", "npdf", "tpdf", "ci_case_plot") and not k.startswith("_")}

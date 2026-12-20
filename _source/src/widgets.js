@@ -144,3 +144,71 @@ W["counting"]=el=>{
  paint();
  addEventListener("storage",function(e){if(e.key===K)paint()});
 })();
+
+/* ---------- resizable panels + edge docks (desktop with a mouse) ---------- */
+(function(){
+ var P="rg",D=document,R=D.documentElement,W=window;
+ var q=function(s,r){return(r||D).querySelector(s)};
+ var side=q("#side"),toc=q("#toc"),shell=q(".shell");
+ if(!shell||!side)return;
+ var fine=W.matchMedia("(min-width:1080px) and (hover:hover) and (pointer:fine)");
+ var get=function(k){try{return localStorage.getItem(P+"-"+k)}catch(e){return null}},
+     set=function(k,v){try{if(v==null)localStorage.removeItem(P+"-"+k);else localStorage.setItem(P+"-"+k,v)}catch(e){}};
+ var vis=function(el){if(!el)return false;var cs=getComputedStyle(el);if(cs.display==="none"||cs.visibility==="hidden")return false;var r=el.getBoundingClientRect();return r.width>40};
+ var sideShown=function(){return vis(side)&&!R.classList.contains("side-hidden")};
+ /* ----- drag handles ----- */
+ function handle(kind){var h=D.createElement("div");h.className="rs-h";h.setAttribute("role","separator");h.setAttribute("aria-orientation","vertical");
+  h.title="Drag to resize. Double-click to reset.";D.body.appendChild(h);
+  var lo=kind==="side"?200:170,hi=kind==="side"?460:380,prop=kind==="side"?"--side-w":"--toc-w";
+  h.addEventListener("pointerdown",function(e){e.preventDefault();h.setPointerCapture(e.pointerId);h.classList.add("on");R.classList.add("rs-drag");
+   var mv=function(ev){var b=shell.getBoundingClientRect(),w=kind==="side"?ev.clientX-b.left:b.right-ev.clientX;w=Math.round(Math.max(lo,Math.min(hi,w)));R.style.setProperty(prop,w+"px");place()};
+   var up=function(){h.removeEventListener("pointermove",mv);h.removeEventListener("pointerup",up);h.removeEventListener("pointercancel",up);h.classList.remove("on");R.classList.remove("rs-drag");
+    var v=parseInt(getComputedStyle(R).getPropertyValue(prop));if(v)set(kind==="side"?"sidew":"tocw",v);place()};
+   h.addEventListener("pointermove",mv);h.addEventListener("pointerup",up);h.addEventListener("pointercancel",up)});
+  h.addEventListener("dblclick",function(){R.style.removeProperty(prop);set(kind==="side"?"sidew":"tocw",null);setTimeout(place,40)});
+  return h}
+ var hs=handle("side"),ht=toc?handle("toc"):null;
+ function place(){
+  var ok=fine.matches;
+  if(ok&&sideShown()){var r=side.getBoundingClientRect();hs.style.left=r.right+"px";hs.classList.add("show")}else hs.classList.remove("show");
+  if(ht){if(ok&&vis(toc)){var t=toc.getBoundingClientRect();ht.style.left=t.left+"px";ht.classList.add("show")}else ht.classList.remove("show")}
+ }
+ /* ----- docks ----- */
+ function dock(kind){var d=D.createElement("nav");d.className="dock "+(kind==="side"?"l":"r");d.setAttribute("aria-label",kind==="side"?"Topics":"On this page");D.body.appendChild(d);return d}
+ var dl=dock("side"),dr=toc?dock("toc"):null;
+ function fill(d,kind){
+  if(kind==="side"){d.innerHTML='<div class="dock-h"><b>Topics</b><span>rest at the left edge</span></div>'+side.innerHTML;
+   d.style.setProperty("--dw",(parseInt(getComputedStyle(R).getPropertyValue("--side-w"))||300)+"px");
+   var cur=q("[aria-current]",d);if(cur)setTimeout(function(){cur.scrollIntoView({block:"center"})},30)}
+  else{d.innerHTML=toc.innerHTML;
+   d.style.setProperty("--dw",(parseInt(getComputedStyle(R).getPropertyValue("--toc-w"))||260)+40+"px")}
+  [].forEach.call(d.querySelectorAll("[id]"),function(n){n.removeAttribute("id")})}
+ var hl=D.createElement("div");hl.className="edge-hint l";D.body.appendChild(hl);
+ var hr=D.createElement("div");hr.className="edge-hint r";D.body.appendChild(hr);
+ var timer=0,armed=null,open=null,leaveT=0;
+ function canL(){return fine.matches&&!sideShown()}
+ function canR(){return fine.matches&&dr&&!vis(toc)}
+ function show(kind){var d=kind==="side"?dl:dr;fill(d,kind);d.classList.add("open");open=kind;hl.classList.remove("go");hr.classList.remove("go")}
+ function hide(){if(dl)dl.classList.remove("open");if(dr)dr.classList.remove("open");open=null}
+ function disarm(){clearTimeout(timer);armed=null;hl.classList.remove("go");hr.classList.remove("go")}
+ D.addEventListener("mousemove",function(e){
+  if(R.classList.contains("rs-drag"))return;
+  var x=e.clientX,w=W.innerWidth,y=e.clientY,inBand=y>70;
+  var edge=inBand&&x<=6&&canL()?"side":(inBand&&x>=w-7&&canR()?"toc":null);
+  if(open){var d=open==="side"?dl:dr,r=d.getBoundingClientRect();
+   var inside=x>=r.left-24&&x<=r.right+24&&y>=r.top-24&&y<=r.bottom+24;
+   if(inside||edge===open){clearTimeout(leaveT);leaveT=0}else if(!leaveT)leaveT=setTimeout(function(){hide();leaveT=0},380);
+   return}
+  if(edge){if(armed!==edge){disarm();armed=edge;(edge==="side"?hl:hr).classList.add("go");timer=setTimeout(function(){show(edge)},450)}}
+  else if(armed)disarm()});
+ D.addEventListener("mouseleave",disarm);
+ D.addEventListener("keydown",function(e){if(e.key==="Escape"&&open)hide()});
+ D.addEventListener("click",function(e){if(open&&e.target.closest&&e.target.closest(".dock a"))setTimeout(hide,60)});
+ /* ----- keep handles in place ----- */
+ var raf=0,later=function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(place)};
+ W.addEventListener("resize",later);W.addEventListener("scroll",later,{passive:true});
+ shell.addEventListener("transitionend",later);
+ new MutationObserver(function(){later();setTimeout(place,460);if(sideShown()&&open==="side")hide()}).observe(R,{attributes:true,attributeFilter:["class"]});
+ if(fine.addEventListener)fine.addEventListener("change",later);
+ place();setTimeout(place,500);
+})();
