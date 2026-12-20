@@ -53,3 +53,44 @@ table td.c,table th.c{text-align:center}
 [data-theme=dark] .tg .tg-rays{transform:none;opacity:1;transition-delay:.08s,.08s}
 .iconbtn#theme:hover .tg{transform:rotate(-12deg);transition:transform .3s ease}
 @media(prefers-reduced-motion:reduce){.tg *{transition:none!important}}
+
+/* ---------- topics button: three lines that morph (same motion as the theme button) ---------- */
+.menu-btn svg.mb{overflow:visible}
+.mb path{transform-box:view-box;transform-origin:12px 12px}
+.mb-ready .mb path{transition:transform .55s cubic-bezier(.34,1.56,.64,1),opacity .25s ease,transform-origin 0s}
+/* phone menu open: a cross */
+.menu-btn[aria-expanded=true] .mb .l1{transform:rotate(45deg) translateY(5px)}
+.menu-btn[aria-expanded=true] .mb .l2{transform:scaleX(0);opacity:0}
+.menu-btn[aria-expanded=true] .mb .l3{transform:rotate(-45deg) scaleX(1.6) translate(3px,-5px)}
+/* desktop sidebar shown: an arrow that points to where it will go */
+@media(min-width:1080px){
+  .menu-btn[aria-expanded=true] .mb path{transform-origin:4px 12px}
+  .menu-btn[aria-expanded=true] .mb .l1{transform:rotate(-45deg) scaleX(.5) translateY(5px)}
+  .menu-btn[aria-expanded=true] .mb .l2{transform:none;opacity:1}
+  .menu-btn[aria-expanded=true] .mb .l3{transform:rotate(45deg) scaleX(.8) translateY(-5px)}
+}
+.mb-ready .menu-btn svg.mb{transition:transform .3s ease}
+.menu-btn:hover svg.mb{transform:translateX(-2px)}
+@media(prefers-reduced-motion:reduce){.mb path,.menu-btn svg.mb{transition:none!important}}
+
+/* ---------- progress, saved on this device ---------- */
+.prog-box{margin:0 0 22px;padding:0 0 18px;border-bottom:1px solid var(--hair)}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.prog-top b{font:600 .8rem var(--m);color:var(--ink)}
+.prog-bar{height:6px;border-radius:99px;background:var(--hair);overflow:hidden;margin:9px 0 7px}
+.prog-bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:inherit;transition:width .55s cubic-bezier(.22,.8,.24,1)}
+.prog-foot{display:flex;justify-content:space-between;gap:8px;font:500 .7rem var(--m);color:var(--mid)}
+.prog-reset{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:var(--mid);text-decoration:underline;text-underline-offset:2px}
+.prog-reset:hover,.prog-reset.sure{color:var(--ink)}
+.side .part a.is-done::before,.pcard li a.is-done::before{content:"✓";color:var(--ok);font-weight:700;margin-inline-end:6px;flex:none}
+.done-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:34px 0 8px;padding:18px 0 0;border-top:1px solid var(--hair)}
+.done-btn{font-weight:600}
+.done-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.done-btn svg .ck{stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .45s cubic-bezier(.22,.8,.24,1) .05s}
+.chip.done-btn[aria-pressed=true]{border-color:var(--ok);background:var(--ok-soft);color:var(--ink)}
+.done-btn[aria-pressed=true] svg{stroke:var(--ok)}
+.done-btn[aria-pressed=true] svg .ck{stroke-dashoffset:0}
+.done-pill{border:1px solid var(--hair2);background:none;border-radius:999px;padding:2px 10px;cursor:pointer;color:var(--mid)}
+button.done-pill[aria-pressed=true]{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+@media(prefers-reduced-motion:reduce){.prog-bar i,.done-btn svg .ck{transition:none!important}}
+@media print{.prog-box,.done-row,.done-pill{display:none!important}}
