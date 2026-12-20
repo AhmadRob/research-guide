@@ -20,16 +20,73 @@
 <p>Changing one factor while holding the others fixed (OFAT) is intuitive, but it cannot see interactions: if memory only matters at high load, OFAT at low load says “memory does nothing”. A factorial design varies factors together, so every run informs every effect, and interactions become measurable.</p>
 </sec>
 <sec id="full-vs-pairwise" t="Full coverage vs pairwise coverage">
-<p>Example: test deployment configurations with three two-valued parameters: browser (Chrome A, Safari B), OS (iOS J, Android K), content (HTML5 Y, JavaScript Z).</p>
-<ul><li><b>All combinations</b>: 2³ = 8 test configurations.</li><li><b>All pairwise interaction elements</b>: C(3, 2) × 2 × 2 = 12 pairs (AJ, AK, BJ, BK, AY, AZ, BY, BZ, JY, JZ, KY, KZ).</li><li>One configuration, say A-J-Y, covers 3 of the 12 pairs (AJ, AY, JY).</li></ul>
-<div class="tbl-wrap"><table><thead><tr><th>Tests added</th><th>New pairs covered</th><th>Degree-2 coverage</th></tr></thead><tbody>
+<p>Slide example: you want to check that a web app works on every deployment setup. Each setup has three factors, and each factor has two levels. The letters are short names used in the slides.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Factor</th><th>Level 1</th><th>Level 2</th></tr></thead><tbody>
+<tr><td>Web browser</td><td>Chrome (A)</td><td>Safari (B)</td></tr>
+<tr><td>Operating system</td><td>iOS (J)</td><td>Android (K)</td></tr>
+<tr><td>Content</td><td>HTML5 (Y)</td><td>JavaScript (Z)</td></tr>
+</tbody></table></div>
+<p>A <b>test configuration</b> picks one level of every factor, for example A-J-Y (Chrome on iOS with HTML5). The number of configurations follows the multiplication rule: <b>(levels of factor 1) × (levels of factor 2) × …</b>. Here 2 × 2 × 2 = 2³ = <b>8</b>. If all m factors have v levels, the count is v<sup>m</sup>.</p>
+<h3>Why pairs are enough</h3>
+<p>Most configuration bugs come from <b>two settings together</b>, for example a crash only with Chrome on iOS. So instead of running every configuration, we make sure every <g k="pairwise-coverage">pair of values</g> is tried at least once. A pair (an <b>interaction element</b>) is one value from one factor plus one value from a different factor, such as AJ or KZ.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Factor pair</th><th>Value pairs</th><th>Factor left empty</th></tr></thead><tbody>
+<tr><td>Browser–OS</td><td>AJ, AK, BJ, BK</td><td>Content</td></tr>
+<tr><td>Browser–Content</td><td>AY, AZ, BY, BZ</td><td>OS</td></tr>
+<tr><td>OS–Content</td><td>JY, JZ, KY, KZ</td><td>Browser</td></tr>
+</tbody></table></div>
+<p>That is C(3, 2) × 2² = 3 × 4 = <b>12 pairs</b>: C(3, 2) picks which two factors, and 2 × 2 pairs their values. In the slides, the empty square in each row is the factor the pair does not care about.</p>
+<div class="box why2"><span class="bt">Why 12 is bigger than 8 and that is fine</span><p>The 8 counts <b>full tests</b> (three parts each). The 12 counts <b>pairs</b> (two parts each), and a pair is only a piece of a test. Each test contains C(3, 2) = 3 pairs: A-J-Y contains AJ, AY and JY. The 8 tests hold 8 × 3 = 24 pairs with repeats, and each pair appears twice, so there are 24 / 2 = 12 different pairs.</p></div>
+<p>Since one test covers 3 pairs, 12 / 3 = <b>4 tests</b> is the best possible. The slides build them one at a time; <b>degree-2 coverage</b> = pairs covered / all pairs.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Test added</th><th>New pairs covered</th><th>Degree-2 coverage</th></tr></thead><tbody>
 <tr><td>A J Y</td><td>AJ, AY, JY</td><td>3/12 = 25%</td></tr>
 <tr><td>A K Z</td><td>AK, AZ, KZ</td><td>6/12 = 50%</td></tr>
 <tr><td>B J Z</td><td>BJ, BZ, JZ</td><td>9/12 = 75%</td></tr>
 <tr><td>B K Y</td><td>BK, BY, KY</td><td>12/12 = 100%</td></tr>
 </tbody></table></div>
-<p class="ans-final">4 tests cover every pair, instead of 8 for every combination.</p>
-<p>The gain grows fast: a system with 61 parameters (29 with 2 values, 17 with 3, 15 with 4) has 2²⁹ × 3¹⁷ × 4¹⁵ ≈ 7.4 × 10²⁵ combinations; pairwise needs <b>41 tests</b>. The price: three-way and higher interactions are not covered.</p>
+<p class="ans-final">4 tests cover every pair, instead of 8 for every combination. The price: a bug that needs three specific settings together (say only A-J-Z) can be missed.</p>
+<h3>How to pick the tests by hand</h3>
+<ol class="steps"><li>Each new test should add <b>only new pairs</b>. Write its pairs and cross out any already covered; a repeat is wasted effort.</li><li>In a perfect design, <b>every two tests share exactly one value</b>. A-J-Y and A-K-Z share only A, so they cannot share a pair.</li><li>Do not pick tests that share <b>no</b> value either. A-J-Y then B-K-Z looks perfect at step 2 (3 new pairs), but afterwards every remaining test repeats a pair, and you need 5 tests instead of 4. A good step is not always a good total; that is why real designs come from ±1 tables (below).</li></ol>
+<p>There is more than one correct 4-test answer. Any set that covers all 12 pairs with 4 tests earns the marks.</p>
+</sec>
+<sec id="counting-a-plan" t="Counting a test plan: the three questions">
+<p>Every configuration-testing question asks some of the same three things. The method below works for <b>any</b> mix of levels. The counting rules behind it (multiplication, combinations) are on <a href="counting-and-ranks.html#counting">Counting in five rules</a>.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Question</th><th>All m factors have v levels</th><th>Levels differ</th></tr></thead><tbody>
+<tr><td><b>Q1</b> Full test configurations</td><td>v<sup>m</sup></td><td>Multiply every factor's level count</td></tr>
+<tr><td><b>Q2</b> Pairwise elements to cover</td><td>C(m, 2) × v²</td><td>For every pair of factors, multiply their two level counts; add</td></tr>
+<tr><td><b>Q3</b> Fewest tests for pairwise coverage</td><td>v²</td><td>At least (largest level count) × (second largest)</td></tr>
+</tbody></table></div>
+<p>Also useful: <b>one test covers C(m, 2) pairs</b>, because it sets all m factors and every choice of two of them is one pair.</p>
+<h3>Q2 step by step (the recipe)</h3>
+<ol class="steps"><li>Write the level counts in a row, for example A = 3, B = 2, C = 2.</li><li>List every pair of factors: AB, AC, BC. The list must have C(m, 2) rows.</li><li>For each pair, multiply <b>only those two</b> numbers: AB = 6, AC = 6, BC = 4.</li><li>Add: 6 + 6 + 4 = <b>16</b>.</li></ol>
+<p>You never multiply three numbers, and you use v² only when every factor has the same v.</p>
+<h3>Q2 for many factors: the group method</h3>
+<p>When many factors share a level count, group them and count by group instead of listing every pair.</p>
+<div class="rule"><div class="eq"><span>C(g, 2) × v²</span><span class="or">AND</span><span>g₁ × g₂ × v₁ × v₂</span></div><div class="terms"><div><var>left</var>pairs inside one group</div><div><var>right</var>pairs between two groups</div><div><var>g</var>number of factors in the group</div><div><var>v</var>levels of each factor in that group</div><div><var>note</var>C(1, 2) = 0: a group of one factor has no inside pairs</div></div></div>
+<p>With k groups there are k inside parts and C(k, 2) between parts. Add them all.</p>
+<h3>Q3: why the two largest levels set the minimum</h3>
+<p>Take the two factors with the most levels, say 4 and 3. Together they have 4 × 3 = 12 value pairs. Any one test picks exactly one value of each, so it covers <b>exactly one</b> of those 12. Therefore no design can have fewer than 12 tests. The biggest pair of factors gives the strongest limit.</p>
+<div class="box ctx"><span class="bt">It is a lower limit, not the answer</span><p>The real best design can need more tests, because with many factors some repeats cannot be avoided. Dividing the total pairs by C(m, 2) gives the average product over all factor pairs, which can never beat the largest product, so it never gives a higher minimum; use it only as a sanity check.</p></div>
+</sec>
+<sec id="big-system" t="Worked exam problem: the 61-parameter system">
+<p>A system has 61 parameters: 29 with 2 values, 17 with 3 values and 15 with 4 values. The slides state that full testing needs 7.4 × 10²⁵ tests and pairwise testing needs 41. Here is how each number is reached.</p>
+<p><b>Q1, full configurations.</b> Multiply all level counts, grouped: 2²⁹ × 3¹⁷ × 4¹⁵ ≈ 5.4 × 10⁸ × 1.3 × 10⁸ × 1.1 × 10⁹ ≈ <b>7.4 × 10²⁵</b>.</p>
+<p><b>Q2, pairwise elements.</b> Three groups, so 3 inside parts and 3 between parts:</p>
+<div class="tbl-wrap"><table><thead><tr><th>Part</th><th>Calculation</th><th>Pairs</th></tr></thead><tbody>
+<tr><td>Inside the 2-value group</td><td>C(29, 2) × 2² = 406 × 4</td><td>1,624</td></tr>
+<tr><td>Inside the 3-value group</td><td>C(17, 2) × 3² = 136 × 9</td><td>1,224</td></tr>
+<tr><td>Inside the 4-value group</td><td>C(15, 2) × 4² = 105 × 16</td><td>1,680</td></tr>
+<tr><td>Between 2- and 3-value</td><td>29 × 17 × 2 × 3</td><td>2,958</td></tr>
+<tr><td>Between 2- and 4-value</td><td>29 × 15 × 2 × 4</td><td>3,480</td></tr>
+<tr><td>Between 3- and 4-value</td><td>17 × 15 × 3 × 4</td><td>3,060</td></tr>
+<tr><td colspan="2"><b>Total</b></td><td><b>14,026</b></td></tr>
+</tbody></table></div>
+<p><b>Pairs per test.</b> One test sets all 61 parameters: C(61, 2) = 61 × 60 / 2 = <b>1,830</b> pairs.</p>
+<p><b>Q3, minimum tests.</b> The two largest level counts are 4 and 4, so at least 4 × 4 = <b>16</b> tests. (Sanity check: 14,026 / 1,830 ≈ 7.7, below 16 as expected.)</p>
+<p class="ans-final">At least 16 tests are needed; the design in the slides uses 41. Either way, it is about 41 tests instead of 7.4 × 10²⁵.</p>
+<div class="box focus"><span class="bt">The idea to keep</span><p>Full combinations grow by <b>multiplying</b> with every new factor. Pairs grow only with the <b>number of factor pairs</b>. The bigger the system, the bigger the saving from pairwise testing.</p></div>
+</sec>
+<sec id="three-way" t="Beyond pairs: 3-way coverage" deep>
+<p>The same method works for higher degrees. A <b>3-way element</b> is one value from each of three different factors. For each group of three factors (C(m, 3) groups), multiply their three level counts and add. One test covers C(m, 3) triples, and the fewest tests is at least the product of the <b>three</b> largest level counts. Degree 3 always needs more tests than degree 2, because each test covers a smaller share of the elements. With all factors at v levels and degree m, you are back to every configuration, v<sup>m</sup>.</p>
 </sec>
 <sec id="orthogonal" t="Building tests from ±1 tables">
 <p>Map each two-valued parameter to −1 and +1. A complete table for k base factors has 2<sup>k</sup> rows; extra columns are products of base columns.</p>
@@ -50,12 +107,20 @@
 <sec id="practice" t="Practice" kind="practice">
 <div class="q"><span class="qn">Q1</span><span class="tag">terms</span><p>You test a web server with thread pool size (8, 16, 32) and cache (on, off), measuring throughput, 5 times each. Name the parts.</p>
 <details><summary>Answer</summary><div class="ans"><p>Response: throughput. Factors: pool size (3 levels), cache (2 levels). Replications: 5. Total runs: 3 × 2 × 5 = 30.</p></div></details></div>
-<div class="q"><span class="qn">Q2</span><span class="tag">pairs</span><p>How many pairwise interaction elements for 4 two-valued parameters?</p>
-<details><summary>Answer</summary><div class="ans"><p>C(4, 2) × 2 × 2 = 6 × 4 = 24.</p></div></details></div>
+<div class="q"><span class="qn">Q2</span><span class="tag">pairs</span><p>How many pairwise interaction elements for 4 two-valued parameters? What is the fewest number of tests that could cover them?</p>
+<details><summary>Answer</summary><div class="ans"><p>C(4, 2) × 2² = 6 × 4 = 24 pairs. One test covers C(4, 2) = 6 pairs, and the two largest levels give 2 × 2 = 4, so at least 4 tests.</p></div></details></div>
+<div class="q"><span class="qn">Q3</span><span class="tag">pairs</span><p>Factors A = 3, B = 3, C = 2, D = 2 levels. Find the full configurations, the pairwise elements and the minimum tests.</p>
+<details><summary>Answer</summary><div class="ans"><p>Full: 3 × 3 × 2 × 2 = 36. Pairs: AB 9, AC 6, AD 6, BC 6, BD 6, CD 4, total 37. Minimum: 3 × 3 = 9 tests (instead of 36).</p></div></details></div>
+<div class="q"><span class="qn">Q4</span><span class="tag">pairs</span><p>An online exam system is tested on device (4 levels), browser (3), language (3), network (2) and theme (2). Find the full configurations, the pairwise elements (two ways), the pairs per test and the minimum tests.</p>
+<details><summary>Answer</summary><div class="ans"><p>Full: 4 × 3 × 3 × 2 × 2 = 144.</p><p>Listing the 10 factor pairs: 12 + 12 + 8 + 8 + 9 + 6 + 6 + 6 + 6 + 4 = 77. Group method (groups {A}, {B, C}, {D, E}): inside 0 + 9 + 4, between 24 + 16 + 24, total 77.</p><p>Pairs per test: C(5, 2) = 10. Minimum: 4 × 3 = 12 tests, because device and browser alone have 12 value pairs and each test covers one.</p></div></details></div>
+<div class="q"><span class="qn">Q5</span><span class="tag">3-way</span><p>A mobile app has phone (2 levels), network (2), language (3) and theme (2). How many pairwise elements and 3-way elements are there? What is the minimum number of tests for each?</p>
+<details><summary>Answer</summary><div class="ans"><p>Full: 24. Pairs: AB 4, AC 6, AD 4, BC 6, BD 4, CD 6 = 30; minimum 3 × 2 = 6 tests.</p><p>Triples (C(4, 3) = 4 groups): ABC 12, ABD 8, ACD 12, BCD 12 = 44. One test covers C(4, 3) = 4 triples; minimum 3 × 2 × 2 = 12 tests. 3-way needs more because each test covers a smaller share of the elements.</p></div></details></div>
+<div class="q"><span class="qn">Q6</span><span class="tag">design</span><p>Using the slide factors, a student picks A-J-Y and then B-K-Z. Can they still reach 100% coverage with 4 tests?</p>
+<details><summary>Answer</summary><div class="ans"><p>No. Still missing: AK, AZ, BJ, BY, JZ, KY. Every remaining test repeats one covered pair (for example A-K-Z repeats KZ), so each adds at most 2 new pairs and 3 more tests are needed: 5 in total. The two first tests shared no value, which blocks the optimum.</p></div></details></div>
 </sec>
 <sec id="check-yourself" t="Check yourself" kind="check">
-<div class="quiz" data-quiz='[{"q":"Replication is needed to…","o":["measure experimental error","reduce the number of runs","test more levels"],"a":0,"w":"Without it, error and interaction cannot be separated."},{"q":"An interaction means…","o":["two factors are correlated","one factor’s effect depends on another’s level","the response is noisy"],"a":1,"w":"The definition from the slides."},{"q":"Pairwise coverage of 3 two-valued parameters needs at least…","o":["4 tests","8 tests","12 tests"],"a":0,"w":"Each test covers 3 of the 12 pairs."}]'></div>
+<div class="quiz" data-quiz='[{"q":"Replication is needed to…","o":["measure experimental error","reduce the number of runs","test more levels"],"a":0,"w":"Without it, error and interaction cannot be separated."},{"q":"An interaction means…","o":["two factors are correlated","one factor’s effect depends on another’s level","the response is noisy"],"a":1,"w":"The definition from the slides."},{"q":"Pairwise coverage of 3 two-valued parameters needs at least…","o":["4 tests","8 tests","12 tests"],"a":0,"w":"Each test covers 3 of the 12 pairs."},{"q":"Factors with 4, 3, 2 and 2 levels. The fewest tests for pairwise coverage is at least…","o":["4 × 3 = 12","4 × 3 × 2 × 2 = 48","C(4, 2) = 6"],"a":0,"w":"The two largest factors have 12 value pairs, and each test covers one of them."}]'></div>
 </sec>
 <sec id="sources" t="Sources" deep>
-<ul><li>M. Ahmed, ICS 500 slides, Module 6(a) (slides 1–15); D. C. Montgomery, <i>Design and Analysis of Experiments</i>; D. Lilja, ch. 9.</li></ul>
+<ul><li>M. Ahmed, ICS 500 slides, Module 6(a) (slides 1–15). Counting method for unequal levels: the course's 61-parameter example, worked out here; D. C. Montgomery, <i>Design and Analysis of Experiments</i>; D. Lilja, ch. 9.</li></ul>
 </sec>

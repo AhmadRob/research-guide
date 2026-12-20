@@ -28,7 +28,21 @@
 </header>
 <div class="scrim" id="scrim"></div>
 <div class="shell has-toc"><nav class="side" id="side" aria-label="All topics"><div class="side-links"><a href="index.html">Home</a><a href="midterm.html">Midterm, solved</a><a href="which-method.html">Which method?</a><a href="example-paper.html">A paper, step by step</a><a href="formulas.html" aria-current="page">Formula sheet</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="flashcards.html">Flashcards</a></div><div class="part"><h4><span class="mono">Part 1</span>Doing research</h4><ul><li><a href="research-and-science.html">Research and experimental CS</a></li><li><a href="empirical-study.html">Anatomy of an empirical study</a></li><li><a href="literature-review.html">Literature reviews and SLRs <span class="star" title="Exam focus">★</span></a></li><li><a href="research-questions.html">Research questions and hypotheses <span class="star" title="Exam focus">★</span></a></li><li><a href="threats-to-validity.html">Threats to validity <span class="star" title="Exam focus">★</span></a></li><li><a href="authorship-and-plagiarism.html">Authorship and plagiarism</a></li></ul></div><div class="part"><h4><span class="mono">Part 2</span>Describing data</h4><ul><li><a href="means.html">Means: which centre?</a></li><li><a href="variability.html">Variability and box plots</a></li><li><a href="distributions.html">Distributions and Q–Q plots <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 3</span>Uncertainty and decisions</h4><ul><li><a href="errors.html">Errors, accuracy and precision</a></li><li><a href="confidence-intervals.html">Confidence intervals <span class="star" title="Exam focus">★</span></a></li><li><a href="sample-size.html">How many measurements? <span class="star" title="Exam focus">★</span></a></li><li><a href="hypothesis-testing.html">Hypothesis tests, α and β <span class="star" title="Exam focus">★</span></a></li><li><a href="p-values.html">p-values <span class="star" title="Exam focus">★</span></a></li><li><a href="comparing-two.html">Comparing two systems <span class="star" title="Exam focus">★</span></a></li><li><a href="counting-and-ranks.html">Counting and the rank-sum test <span class="star" title="Exam focus">★</span></a></li><li><a href="one-factor-anova.html">One-factor ANOVA and contrasts</a></li></ul></div><div class="part"><h4><span class="mono">Part 4</span>Designing experiments</h4><ul><li><a href="design-basics.html">Experimental design basics <span class="star" title="Exam focus">★</span></a></li><li><a href="factorial-anova.html">Two-factor and m-factor ANOVA</a></li><li><a href="two-level-designs.html">2^m designs and contrasts</a></li><li><a href="fractional-factorial.html">Fractional factorial designs</a></li><li><a href="drawing-conclusions.html">From results to conclusions <span class="star" title="Exam focus">★</span></a></li></ul></div><div class="part"><h4><span class="mono">Part 5</span>Presenting and modelling</h4><ul><li><a href="presenting-results.html">Presenting results <span class="star" title="Exam focus">★</span></a></li><li><a href="regression.html">Linear regression</a></li><li><a href="correlation.html">Correlation is not causation</a></li><li><a href="workloads.html">Workloads and fitting distributions</a></li></ul></div><p class="note">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob.</p></nav><main id="main" tabindex="-1"><div class="col"><div class="hero"><div class="crumb"><span class="mono">Reference</span></div><h1>Formula sheet</h1><p class="lede">Formulas are provided in the exam, so this page pairs each one with <b>what it means</b> and <b>what moves it</b>: the part that is actually examined.</p></div>
-<section class="blk reveal" id="describe"><div class="sh"><span class="mono">01</span><h2>Describing data</h2></div>
+<section class="blk reveal" id="counting"><div class="sh"><span class="mono">01</span><h2>Counting and test plans</h2></div>
+<p>Know these by heart: the other formulas and many exam questions are built on them.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
+<tr><td>n₁ × n₂ × … × n<sub>m</sub></td><td>One choice from each of several lists (multiplication rule)</td></tr>
+<tr><td>v<sup>m</sup></td><td>m factors with v levels each; also the size of a full 2<sup>m</sup> design</td></tr>
+<tr><td>P(n, k) = n!/(n − k)!</td><td>Pick k of n, order matters</td></tr>
+<tr><td>C(n, k) = n!/(k!(n − k)!)  ·  C(n, 2) = n(n − 1)/2</td><td>Pick k of n, order ignored; C = P / k!</td></tr>
+<tr><td>Σ over factor pairs of vᵢ × vⱼ  (= C(m, 2) v² if all equal)</td><td>Pairwise elements to cover</td></tr>
+<tr><td>C(g, 2) v²  and  g₁ g₂ v₁ v₂</td><td>Group method: pairs inside a group, pairs between two groups</td></tr>
+<tr><td>C(m, 2)</td><td>Pairs covered by one test of m factors</td></tr>
+<tr><td>tests ≥ v<sub>max</sub> × v<sub>2nd</sub></td><td>Each test covers one value pair of the two biggest factors</td></tr>
+</tbody></table></div>
+<p>Worked through on <a href="design-basics.html#counting-a-plan">Experimental design basics</a>.</p>
+</section>
+<section class="blk reveal" id="describe"><div class="sh"><span class="mono">02</span><h2>Describing data</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
 <tr><td>x̄ = (1/n) Σ x<sub>i</sub></td><td>Equal weights; one outlier moves it</td></tr>
 <tr><td>x̄<sub>H</sub> = n / Σ (1/x<sub>i</sub>)</td><td>For rates: equals total work / total time</td></tr>
@@ -41,7 +55,7 @@
 <tr><td>q<sub>i</sub> = (i − 0.5) / n</td><td>Quantile level of the i-th <b>sorted</b> value</td></tr>
 </tbody></table></div>
 </section>
-<section class="blk reveal" id="intervals"><div class="sh"><span class="mono">02</span><h2>Intervals and sample size</h2></div>
+<section class="blk reveal" id="intervals"><div class="sh"><span class="mono">03</span><h2>Intervals and sample size</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
 <tr><td>x̄ ∓ z<sub>1−α/2</sub> s/√n  (n ≥ 30)</td><td>Centre ± (confidence) × (standard error); width ∝ z·s/√n</td></tr>
 <tr><td>x̄ ∓ t<sub>1−α/2; n−1</sub> s/√n  (n &lt; 30)</td><td>t &gt; z pays for not knowing σ</td></tr>
@@ -52,7 +66,7 @@
 </tbody></table></div>
 <p>Common values: z<sub>0.95</sub> = 1.645 (90% two-sided), z<sub>0.975</sub> = 1.960 (95%), z<sub>0.995</sub> = 2.576 (99%). t<sub>0.95;5</sub> = 2.015, t<sub>0.95;7</sub> = 1.895, t<sub>0.95;12</sub> = 1.782, t<sub>0.975;8</sub> = 2.306.</p>
 </section>
-<section class="blk reveal" id="tests"><div class="sh"><span class="mono">03</span><h2>Tests</h2></div>
+<section class="blk reveal" id="tests"><div class="sh"><span class="mono">04</span><h2>Tests</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
 <tr><td>Z = (x̄ − μ₀) / (σ/√n)</td><td>Observed distance in units of chance variation</td></tr>
 <tr><td>α = Pr(reject | H₀ true), β = Pr(not reject | H₀ false)</td><td>Lower α → higher β; bigger n → lower both</td></tr>
@@ -64,7 +78,7 @@
 <tr><td>C(n, k) = n!/(k!(n−k)!)</td><td>Number of rank splits; exact p = (extreme splits)/C(n, k)</td></tr>
 </tbody></table></div>
 </section>
-<section class="blk reveal" id="anova"><div class="sh"><span class="mono">04</span><h2>ANOVA and designs</h2></div>
+<section class="blk reveal" id="anova"><div class="sh"><span class="mono">05</span><h2>ANOVA and designs</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
 <tr><td>SST = SSA + SSE; df: kn − 1 = (k − 1) + k(n − 1)</td><td>Between + within</td></tr>
 <tr><td>F = [SSA/(k − 1)] / [SSE/(k(n − 1))]</td><td>Is between-variation larger than noise?</td></tr>
@@ -75,7 +89,7 @@
 <tr><td>I = ABCD → A = BCD …</td><td>Multiply by the generator; squares vanish; resolution = generator length</td></tr>
 </tbody></table></div>
 </section>
-<section class="blk reveal" id="regression"><div class="sh"><span class="mono">05</span><h2>Regression and fitting</h2></div>
+<section class="blk reveal" id="regression"><div class="sh"><span class="mono">06</span><h2>Regression and fitting</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Formula</th><th>Logic in one line</th></tr></thead><tbody>
 <tr><td>b₁ = (Σxy − n x̄ȳ)/(Σx² − n x̄²), b₀ = ȳ − b₁x̄</td><td>Least squares</td></tr>
 <tr><td>R² = 1 − SSE/SST</td><td>Fraction of variation explained</td></tr>
@@ -85,7 +99,7 @@
 <tr><td>β̂ = X̄</td><td>MLE of an exponential mean</td></tr>
 </tbody></table></div>
 </section>
-<footer class="foot"><p class="credit">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob. Dr. Ahmed's contact (from the syllabus): moataz@kfupm.edu.sa, office 22/302. Not official course material: if this guide and the slides disagree, the slides and the instructor win.</p><div class="links"><a href="index.html">Research.guide</a><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">Old notes</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#describe">Describing data</a><a href="#intervals">Intervals and sample size</a><a href="#tests">Tests</a><a href="#anova">ANOVA and designs</a><a href="#regression">Regression and fitting</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
+<footer class="foot"><p class="credit">Based on the course <b>ICS 500 Research Methods &amp; Experiment Design in Computing</b> taught by <b>Dr. Moataz Ahmed</b> at King Fahd University of Petroleum and Minerals (KFUPM). Prepared by Ahmed Abu Alrob. Dr. Ahmed's contact (from the syllabus): moataz@kfupm.edu.sa, office 22/302. Not official course material: if this guide and the slides disagree, the slides and the instructor win.</p><div class="links"><a href="index.html">Research.guide</a><a href="midterm.html">Midterm</a><a href="which-method.html">Which method?</a><a href="glossary.html">Glossary</a><a href="practice.html">Practice</a><a href="https://ahmadrob.github.io/ICS-500-Study-Notes/">Old notes</a><a href="about.html">About</a></div></footer></div></main><aside class="toc" id="toc" aria-label="On this page"><div class="mono" style="margin-bottom:10px">On this page</div><a href="#counting">Counting and test plans</a><a href="#describe">Describing data</a><a href="#intervals">Intervals and sample size</a><a href="#tests">Tests</a><a href="#anova">ANOVA and designs</a><a href="#regression">Regression and fitting</a></aside></div><script>window.MG={base:"",lang:"en",t:{"more":"More","right":"Correct.","wrong":"Not quite.","noHits":"No match for “%s”.","k_topic":"TOPIC","k_section":"SECTION","k_term":"TERM","k_page":"PAGE"}}</script>
 <script src="assets/data.en.js?v=1"></script>
 <script src="assets/site.js?v=1"></script>
 </body>

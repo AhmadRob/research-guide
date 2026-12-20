@@ -302,5 +302,13 @@
 "workload-characterization": {
 "t": "Workload characterization",
 "d": "Observing the key features of a real workload and building a repeatable model of it."
+},
+"pairwise-coverage": {
+"t": "Pairwise coverage",
+"d": "A test plan in which every pair of values from two different factors appears in at least one test. Degree-2 coverage = pairs covered / all pairs."
+},
+"multiplication-rule": {
+"t": "Multiplication rule",
+"d": "When you make one choice from each of several lists, the number of outcomes is the product of the list sizes, e.g. 2 × 2 × 3 = 12 test configurations."
 }
 }
