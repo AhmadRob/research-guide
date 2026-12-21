@@ -109,7 +109,7 @@ def sections(body, toc):
         attrs = m.group(1)
         sid = re.search(r'id="([^"]+)"', attrs).group(1); title = re.search(r't="([^"]+)"', attrs).group(1)
         kind = (re.search(r'kind="([^"]+)"', attrs) or [None, ""])[1]
-        cls = "blk reveal" + (" deep" if " deep" in attrs else "") + (" no-print" if "noprint" in attrs else "")
+        cls = "blk reveal" + (" deep" if " deep" in attrs else "") + (" no-print" if "noprint" in attrs else "") + (f" k-{kind}" if kind else "")
         n += 1; toc.append((sid, html.unescape(title), " deep" in attrs))
         extra = ""
         if kind == "practice":

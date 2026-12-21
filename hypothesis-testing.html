@@ -68,13 +68,13 @@
 <section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">07</span><h2>Common mistakes</h2></div>
 <div class="mist"><div><p><b>“Lowering α makes the test better.”</b> It trades false alarms for missed effects.</p></div><div><p><b>Confusing β with α.</b> α is about a true H₀; β about a false one.</p></div><div><p><b>“Not rejected, so H₀ is true.”</b> Maybe the test had low power.</p></div></div>
 </section>
-<section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<section class="blk reveal k-practice" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q1</span><span class="tag">errors</span><p>A new scheduler is truly faster, but your test says “no significant difference”. Which error? What would reduce its chance?</p>
 <details><summary>Answer</summary><div class="ans"><p>Type II (missed a real effect). Increase n (or reduce noise, or use a paired design); raising α would also help but increases false alarms.</p></div></details></div>
 <div class="q"><span class="qn">Q2</span><span class="tag">compute</span><p>n = 64, σ = 8 ms, x̄ = 52 ms. Test H₀: μ = 50 against H₁: μ &gt; 50 at α = 0.05.</p>
 <details><summary>Answer</summary><div class="ans"><p>SE = 8/8 = 1; Z = 2.0 &gt; z<sub>0.05</sub> = 1.645 → reject H₀. The mean is significantly above 50 ms.</p></div></details></div>
 </section>
-<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<section class="blk reveal k-check" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
 <div class="quiz" data-quiz='[{"q":"Lowering α from 0.05 to 0.01 (same n)…","o":["decreases Type I and increases Type II","decreases both","increases Type I"],"a":0,"w":"The rejection region shrinks."},{"q":"Power is…","o":["1 − α","1 − β","α + β"],"a":1,"w":"The chance of rejecting a false H₀."},{"q":"What reduces both α and β together?","o":["A one-sided test","A larger sample size","A smaller confidence level"],"a":1,"w":"Narrower sampling distributions overlap less."}]'></div>
 </section>
 <section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>

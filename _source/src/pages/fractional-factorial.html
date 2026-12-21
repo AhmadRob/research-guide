@@ -42,6 +42,24 @@
 <p>An effect's order is its number of letters (ABCD is 4, I is 0). Confounding an i-th order effect with a j-th order one is of order i + j. The <g k="resolution-doe">resolution</g> is the minimum order over all confoundings, which you can read off the generator: <b>I = ABCD → resolution IV</b>; I = ABD → resolution III.</p>
 <p>Higher resolution is better, assuming higher-order interactions are smaller than lower-order effects. Design 1 confounds the mean with a 4th-order interaction and main effects with 3rd-order ones; Design 2 confounds main effects with 2-factor interactions (D = AB), which is riskier.</p>
 </sec>
+<sec id="cheat-sheet" t="2ᵏ⁻ᵖ in one table">
+<div class="tbl-wrap"><table><thead><tr><th>Question</th><th>Rule</th><th>Example</th></tr></thead><tbody>
+<tr><td>Runs</td><td>2ᵏ⁻ᵖ (k factors, p extra factors on product columns)</td><td>7 factors, p = 4 → 8 runs</td></tr>
+<tr><td>Does it fit?</td><td>runs − 1 ≥ k</td><td>9 factors need 16 runs (8 − 1 = 7 &lt; 9)</td></tr>
+<tr><td>Largest p for k factors</td><td>smallest r with 2ʳ − 1 ≥ k, then p = k − r</td><td>k = 5 → r = 3 → p = 2</td></tr>
+<tr><td>Fixed 2ʳ runs</td><td>at most 2ʳ − 1 factors, p ≤ 2ʳ − 1 − r</td><td>16 runs: up to 15 factors, p ≤ 11</td></tr>
+<tr><td>Which columns</td><td>highest-order interactions first (ABC before AB); never a base factor (D on A makes A and D inseparable)</td><td>2⁴⁻¹: D = ABC</td></tr>
+<tr><td>Effects per column</td><td>2ᵖ</td><td>p = 1: pairs; p = 4: 16 per column</td></tr>
+</tbody></table></div>
+<p>Only the k − p <b>base</b> factors are set freely; the added factors are computed from them (D = A × B × C in each run), which is why only 2ᵏ⁻ᵖ runs are needed and why each added factor is mixed with the interaction it replaced. A design for A, B, C alone is not confounded; confounding starts when a fourth factor is squeezed in.</p>
+<div class="box focus"><span class="bt">Finding the pairs fast</span><p>For I = ABCD, an effect's partner is the letters it is missing: A = BCD, AB = CD, ABC = D. In general multiply both sides of the generator by the effect and erase squares.</p></div>
+<div class="tbl-wrap"><table><thead><tr><th>Resolution</th><th>Main effects mixed with</th><th>Trust main effects?</th></tr></thead><tbody>
+<tr><td>III (I = ABD)</td><td>2-factor interactions (A = BD)</td><td>risky</td></tr>
+<tr><td>IV (I = ABCD)</td><td>3-factor (A = BCD); 2-factor mixed with 2-factor (AB = CD)</td><td>yes</td></tr>
+<tr><td>V</td><td>4-factor; 2-factor only with 3-factor</td><td>yes, and two-factor effects too</td></tr>
+</tbody></table></div>
+<p class="ans-final">Smaller p means less confounding but more runs; for the same p, the generator decides quality (resolution = number of letters in the generator). Both rest on the assumption that higher-order interactions are small.</p>
+</sec>
 <sec id="practice" t="Practice" kind="practice">
 <div class="q"><span class="qn">Q1</span><span class="tag">confounding</span><p>A 2⁴⁻¹ design uses D = ABC. What is BD confounded with?</p>
 <details><summary>Answer</summary><div class="ans"><p>I = ABCD; multiply by BD: BD = AB²CD² = AC.</p></div></details></div>

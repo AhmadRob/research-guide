@@ -34,6 +34,24 @@
 <tr><td>Many tests at once</td><td>Holm–Bonferroni correction</td><td><a href="p-values.html#reading">p-values</a></td></tr>
 </tbody></table></div>
 </sec>
+<sec id="which-anova" t="Which ANOVA? The variations side by side">
+<p>All the ANOVA variants share one idea: split the total variation into parts, then test each part against the noise with F = mean square ÷ s²ₑ. They differ in how many factors there are, how many levels, and how many runs you can afford.</p>
+<div class="tbl-wrap stack"><table><thead><tr><th>Variant</th><th>Factors × levels</th><th>Splits SST into</th><th>Error df</th><th>Use it when</th></tr></thead><tbody>
+<tr><td><b>t-test</b> (not ANOVA)</td><td>1 factor × 2 levels</td><td>(one difference)</td><td>n₁ + n₂ − 2</td><td>only two alternatives: simpler, shows the direction and a CI of the difference (F = t²)</td></tr>
+<tr><td><a href="one-factor-anova.html"><b>One-factor ANOVA</b></a></td><td>1 factor × k levels</td><td>SSA + SSE</td><td>k(n − 1)</td><td>three or more alternatives of one factor; one test keeps the false-alarm risk at α (many t-tests would raise it)</td></tr>
+<tr><td><a href="factorial-anova.html"><b>Two-factor ANOVA</b></a> (full factorial, replicated)</td><td>2 factors × a, b levels</td><td>SSA + SSB + SSAB + SSE</td><td>ab(n − 1)</td><td>two factors changed together and you need the interaction; every combination run n ≥ 2 times</td></tr>
+<tr><td><a href="factorial-anova.html#m-factor"><b>m-factor ANOVA</b></a> (full factorial)</td><td>m factors, any levels</td><td>2ᵐ − 1 effects + SSE</td><td>(cells)(n − 1)</td><td>several factors, all combinations affordable</td></tr>
+<tr><td><a href="two-level-designs.html"><b>n2ᵐ design</b></a></td><td>m factors × 2 levels</td><td>2ᵐ − 1 effects, each df 1, SS = w² ÷ n2ᵐ</td><td>2ᵐ(n − 1)</td><td>screening: find which factors matter, cheaply; SS from +/− contrasts</td></tr>
+<tr><td><a href="fractional-factorial.html"><b>2ᵏ⁻ᵖ fractional</b></a></td><td>k factors × 2 levels, 2ᵏ⁻ᵖ runs</td><td>effects confounded in groups of 2ᵖ</td><td>(n − 1)2ᵏ⁻ᵖ</td><td>too many factors for 2ᵏ runs and high-order interactions can be assumed negligible</td></tr>
+</tbody></table></div>
+<h3>The same steps in every variant</h3>
+<ol class="steps"><li><b>Sums of squares</b> for each part (SS ÷ SST gives the % of variation: how much each part matters).</li><li><b>Degrees of freedom</b>: an effect gets the product of (levels − 1) of its factors; error gets cells × (n − 1); total gets all runs − 1.</li><li><b>Mean squares</b> = SS ÷ df (a variance; this normalises parts built from different numbers of pieces).</li><li><b>F</b> = MS(effect) ÷ s²ₑ for each effect, against F[1 − α; df(effect), df(error)]. Larger means significant at (1 − α).</li><li>If an effect is significant and has more than two levels, use <a href="one-factor-anova.html#contrasts">contrasts</a> with confidence intervals to find which levels differ (0 inside the CI: no difference).</li></ol>
+<div class="mist"><b>Common confusions</b><ul>
+<li><b>Pairwise testing is not ANOVA.</b> Pairwise (covering) designs choose which configurations to run when testing software for bugs; ANOVA analyses measured responses. Neither replaces the other.</li>
+<li><b>n ≥ 2 in every variant.</b> With one run per cell, SSE = 0 and no F can be computed.</li>
+<li><b>SS says how much, F says whether.</b> A large % of variation with few error df can still be non-significant; a small one with tiny noise can be significant.</li>
+<li><b>Not significant ≠ equal.</b> It may be a false negative (too few runs or too much noise).</li></ul></div>
+</sec>
 <sec id="design" t="Designing the experiment">
 <div class="tbl-wrap"><table><thead><tr><th>Situation</th><th>Design</th></tr></thead><tbody>
 <tr><td>One factor</td><td>One-factor design, n replications per level</td></tr>

@@ -31,6 +31,15 @@
 <tr><td><g k="resolution">Resolution</g></td><td>Smallest step between measured values</td><td>The tool</td><td>A property of the tool</td></tr>
 </tbody></table></div>
 </sec>
+<sec id="two-families" t="Two families of error">
+<div class="tbl-wrap"><table><thead><tr><th>Family</th><th>Type</th><th>What it is</th><th>Dealt with by</th></tr></thead><tbody>
+<tr><td rowspan="2">In the <b>data</b></td><td>Systematic</td><td>same bias every run (a timer adding 2 ms)</td><td>fixing the tool or method; repeating does not help</td></tr>
+<tr><td>Random (experimental error, noise)</td><td>unpredictable up-and-down variation; ANOVA's eᵢⱼ and SSE</td><td>replication and averaging; a better setup</td></tr>
+<tr><td rowspan="2">In the <b>decision</b></td><td>Type I = false positive</td><td>claim a difference that is not there; probability α</td><td>choosing α</td></tr>
+<tr><td>Type II = false negative</td><td>miss a difference that is there; probability β</td><td>more runs, less noise (β also rises when α is lowered)</td></tr>
+</tbody></table></div>
+<p class="ans-final">Ask: is it about the numbers measured (systematic or random) or about the conclusion drawn (Type I or II)? Random error in the data is what makes decision errors possible.</p>
+</sec>
 <sec id="practice" t="Practice" kind="practice">
 <div class="q"><span class="qn">Q1</span><span class="tag">classify</span><p>A benchmark always runs right after a reboot, with empty caches, while the competitor runs warm. Which error?</p>
 <details><summary>Answer</summary><div class="ans"><p>Systematic: a bias in one direction for one system. More runs will not remove it; equalize the conditions.</p></div></details></div>

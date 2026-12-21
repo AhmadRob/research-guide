@@ -74,13 +74,13 @@
 <ol class="steps"><li>The line inside the box is the median: the centre.</li><li>The box length is the IQR: the spread of the middle half.</li><li>Where the median sits in the box, and the whisker lengths, show skew.</li><li>To compare systems, put boxes side by side: compare medians, then whether boxes overlap.</li></ol>
 <div class="box ctx"><span class="bt">Context</span><p>Quartile values depend on the method; Excel gives Q1 = 6.17, Q3 = 8.29 on these data, the slide uses data points 6.08 and 8.33. Say which you used. Many tools draw whiskers only to 1.5 × IQR beyond the box and show points past that as outliers (here 12.74 would be one).</p></div>
 </section>
-<section class="blk reveal" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<section class="blk reveal k-practice" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q1</span><span class="tag">COV</span><p>System A: x̄ = 4 ms, s = 2 ms. System B: x̄ = 400 ms, s = 20 ms. Which is more variable?</p>
 <details><summary>Answer</summary><div class="ans"><p>A: COV = 0.5; B: COV = 0.05. A is ten times more variable relative to its mean, even though its s is smaller.</p></div></details></div>
 <div class="q"><span class="qn">Q2</span><span class="tag">choose</span><p>Latencies with a few very long timeouts. Which centre and spread?</p>
 <details><summary>Answer</summary><div class="ans"><p>Median and SIQR (or percentiles such as the 95th): the timeouts would inflate the mean and s.</p></div></details></div>
 </section>
-<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
+<section class="blk reveal k-check" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
 <div class="quiz" data-quiz='[{"q":"Why divide by n − 1 in the sample variance?","o":["To make it larger for fun","Only n − 1 deviations are free once x̄ is known","Because n is unknown"],"a":1,"w":"The deviations sum to zero, so one degree of freedom is used by x̄."},{"q":"For a skewed distribution, report…","o":["mean and s","median and SIQR","range only"],"a":1,"w":"Robust measures, like median over mean."},{"q":"COV is meaningless when…","o":["the mean is zero or negative","n is small","data are skewed"],"a":0,"w":"The ratio explodes or changes sign."}]'></div>
 </section>
 <section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">09</span><h2>Sources</h2></div>

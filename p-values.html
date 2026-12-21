@@ -61,13 +61,13 @@
 <section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">06</span><h2>Common mistakes</h2></div>
 <div class="mist"><div><p><b>“p = 0.03, so H₀ has a 3% chance of being true.”</b> No: 3% is the chance of such extreme data if H₀ were true.</p></div><div><p><b>Choosing α after seeing p.</b> α is fixed in the design.</p></div><div><p><b>“p = 0.2 proves no difference.”</b> Failing to reject is not proof.</p></div><div><p><b>Small p = big effect.</b> With huge n, tiny effects give tiny p.</p></div></div>
 </section>
-<section class="blk reveal" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<section class="blk reveal k-practice" id="practice"><div class="sh"><span class="mono">07</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q1</span><span class="tag">decide</span><p>z = 1.8, two-sided. Reject at α = 0.05? At α = 0.10?</p>
 <details><summary>Answer</summary><div class="ans"><p>p = 2 × (1 − Φ(1.8)) = 2 × 0.036 = 0.072. Not at 0.05; yes at 0.10.</p></div></details></div>
 <div class="q"><span class="qn">Q2</span><span class="tag">one vs two</span><p>The same z = 1.8 with a one-sided H₁ (μ &gt; μ₀). Reject at 0.05?</p>
 <details><summary>Answer</summary><div class="ans"><p>p = 0.036 &lt; 0.05 → reject. One-sided tests are more powerful in their direction, which is why the direction must be chosen before seeing the data.</p></div></details></div>
 </section>
-<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
+<section class="blk reveal k-check" id="check-yourself"><div class="sh"><span class="mono">08</span><h2>Check yourself</h2><span class="score"></span></div>
 <div class="quiz" data-quiz='[{"q":"If p ≥ α…","o":["reject H₀","do not reject H₀","accept H₁"],"a":1,"w":"The data are not surprising enough under H₀."},{"q":"The p-value is computed assuming…","o":["H₁ is true","H₀ is true","nothing"],"a":1,"w":"It is a tail area of the H₀ distribution."},{"q":"Holm–Bonferroni is used to…","o":["increase power","control false alarms over many tests","compute CIs"],"a":1,"w":"It keeps the family-wise error rate at α."}]'></div>
 </section>
 <section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">09</span><h2>Sources</h2></div>

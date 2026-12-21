@@ -82,13 +82,13 @@
 <section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">07</span><h2>Common mistakes</h2></div>
 <div class="mist"><div><p><b>Unpaired test on paired data.</b> It throws away the pairing and loses power.</p></div><div><p><b>“The CIs overlap, so no difference.”</b> Only if a mean is inside the other's CI.</p></div><div><p><b>Pooled t with very different variances.</b> Check the 4× rule; otherwise Smith–Satterthwaite.</p></div></div>
 </section>
-<section class="blk reveal" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<section class="blk reveal k-practice" id="practice"><div class="sh"><span class="mono">08</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q1</span><span class="tag">design</span><p>You run two compilers on the same 20 benchmark programs. Paired or unpaired?</p>
 <details><summary>Answer</summary><div class="ans"><p>Paired: each program gives one A time and one B time. Analyse the 20 differences.</p></div></details></div>
 <div class="q"><span class="qn">Q2</span><span class="tag">visual</span><p>CI A = (10, 14), CI B = (13, 17). Means 12 and 15. Decide.</p>
 <details><summary>Answer</summary><div class="ans"><p>They overlap (13–14), but 15 is not in (10, 14) and 12 is not in (13, 17) → inconclusive; run a t-test.</p></div></details></div>
 </section>
-<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
+<section class="blk reveal k-check" id="check-yourself"><div class="sh"><span class="mono">09</span><h2>Check yourself</h2><span class="score"></span></div>
 <div class="quiz" data-quiz='[{"q":"In the paired example, the CI (−0.041, 0.081) means…","o":["A is better","B is better","no significant difference at 90%"],"a":2,"w":"The interval contains 0."},{"q":"The pooled t-test may be used if…","o":["one variance is less than 4× the other","n > 100","data are paired"],"a":0,"w":"The practical equal-variance check."},{"q":"Two CIs overlap and neither mean is in the other CI. Next step?","o":["Conclude no difference","Run a t-test on the difference","Conclude a difference"],"a":1,"w":"The visual test is inconclusive in that case."}]'></div>
 </section>
 <section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">10</span><h2>Sources</h2></div>

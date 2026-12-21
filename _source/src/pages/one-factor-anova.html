@@ -37,6 +37,16 @@
 <p>Weights enter squared (variances add even when you subtract). Example, 90% CI for alternative 1 − alternative 2: c = −0.0294; s<sub>c</sub> = √0.0057 × √(2/15) = 0.0275; t<sub>0.95;12</sub> = 1.782 → CI = (−0.078, 0.020).</p>
 <p class="ans-final">The CI includes 0: alternatives 1 and 2 do not differ significantly. The ANOVA result comes from alternative 3.</p>
 </sec>
+<sec id="reading" t="Reading the result: what moves F">
+<p>Within one alternative the runs differ only by noise. Between alternatives the means differ by real differences <b>plus</b> noise, because every mean is built from noisy runs. So if H0 is true, s²ₐ and s²ₑ both estimate the noise and F ≈ 1; a real difference adds to s²ₐ only, and F grows.</p>
+<div class="tbl-wrap"><table><thead><tr><th>Term of yᵢⱼ = ȳ.. + αⱼ + eᵢⱼ</th><th>Meaning</th><th>If it grows</th></tr></thead><tbody>
+<tr><td>ȳ.. overall mean</td><td>common baseline</td><td>everything shifts; effects, errors and F unchanged</td></tr>
+<tr><td>αⱼ effect</td><td>alternative mean − overall mean (they sum to 0)</td><td>SSA ↑, F ↑: easier to show a difference</td></tr>
+<tr><td>eᵢⱼ error</td><td>run − <b>its own</b> alternative's mean (random noise)</td><td>SSE ↑, F ↓: more false negatives (Type II)</td></tr>
+<tr><td>n replications</td><td>runs per alternative</td><td>error df ↑, tabulated F ↓, SSA = nΣα² ↑: real effects easier to detect; Type I stays α</td></tr>
+</tbody></table></div>
+<div class="box focus"><span class="bt">Points that come up in questions</span><p>The error is measured from the group's <b>own</b> mean, not the overall mean (that would be the total deviation). The Error column has no F: it is the yardstick (s²ₑ ÷ s²ₑ = 1). You need n ≥ 2: with n = 1, df(SSE) = k(n − 1) = 0. A systematic error shifts a whole column and hides inside the effects; ANOVA cannot see it. Less noise comes from a better setup (each error smaller); more runs do not shrink each error but make the estimate reliable.</p></div>
+</sec>
 <sec id="practice" t="Practice" kind="practice">
 <div class="q"><span class="qn">Q1</span><span class="tag">df</span><p>4 alternatives, 6 measurements each. Give df(SSA), df(SSE), df(SST).</p>
 <details><summary>Answer</summary><div class="ans"><p>3, 4 × 5 = 20, 23.</p></div></details></div>

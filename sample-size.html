@@ -64,13 +64,13 @@
 <p>OS example: 95% confidence, e = 0.005 (relative), p = 0.1097 → n ≈ 1.25 million interrupts; at one per 10 ms that is <b>3.46 hours</b>.</p>
 <div class="box ctx"><span class="bt">Relative or absolute error?</span><p>Here e is relative: ±0.5% <i>of p</i>, which is ±0.00055 absolute; hence the huge n. If the question means ±0.5 percentage points (absolute 0.005), drop p from the denominator: n = 1.96² × 0.1097 × 0.8903 / 0.005² ≈ 15,000 samples, about 2.5 minutes. Read which one is meant.</p></div>
 </section>
-<section class="blk reveal" id="practice"><div class="sh"><span class="mono">06</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<section class="blk reveal k-practice" id="practice"><div class="sh"><span class="mono">06</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q1</span><span class="tag">compute</span><p>Pilot: COV = 0.2. You want 95% confidence within ±2%. How many runs (use z)?</p>
 <details><summary>Answer</summary><div class="ans"><p>n = (1.96 × 0.2 / 0.02)² = 19.6² = 384.2 → 385.</p></div></details></div>
 <div class="q"><span class="qn">Q2</span><span class="tag">reason</span><p>You computed n = 100. Your supervisor wants 99% instead of 95%. Roughly how many?</p>
 <details><summary>Answer</summary><div class="ans"><p>n ∝ z²: (2.576/1.96)² = 1.73 → about 173.</p></div></details></div>
 </section>
-<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">07</span><h2>Check yourself</h2><span class="score"></span></div>
+<section class="blk reveal k-check" id="check-yourself"><div class="sh"><span class="mono">07</span><h2>Check yourself</h2><span class="score"></span></div>
 <div class="quiz" data-quiz='[{"q":"If the pilot’s standard deviation doubles, n…","o":["doubles","quadruples","halves"],"a":1,"w":"n ∝ s²."},{"q":"Which variable is the dependent one when planning?","o":["the confidence level","the allowed error","the number of measurements"],"a":2,"w":"You choose confidence and error; n follows."},{"q":"“Within 7%” in the slide example means e = …","o":["0.07","0.035","0.7"],"a":1,"w":"A 7%-wide interval is ±3.5%."}]'></div>
 </section>
 <section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">08</span><h2>Sources</h2></div>

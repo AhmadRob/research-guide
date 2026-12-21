@@ -42,6 +42,12 @@
 <h3>The problem: size</h3>
 <p>m factors, v levels, n replications → n·v<sup>m</sup> experiments. With m = 5, v = 4, n = 3: 3 × 4⁵ = <b>3,072</b> experiments. That motivates <a href="two-level-designs.html">two-level</a> and <a href="fractional-factorial.html">fractional</a> designs.</p>
 </sec>
+<sec id="by-eye" t="Reading the data table by eye">
+<p>Before any calculation, the table already says a lot. An effect is believable only if it is <b>much bigger than the difference between repeated runs of the same cell</b>; that is what F formalises.</p>
+<ol class="steps"><li><b>Noise:</b> compare run 1 and run 2 inside each cell (here about 0.05 s).</li><li><b>Main effects:</b> look down the columns (A) and across the rows (B); big jumps compared with the noise suggest real effects.</li><li><b>Interaction:</b> compute B's effect inside each row using the cell means (cell mean ȳᵢⱼ. = average of that cell's n runs). If it changes from row to row by much more than the noise, there is an interaction. Here 32 → 128 MB saves 0.135 s at A = 1 but 0.865 s at A = 4.</li><li><b>Decide</b> with the F tests; eyes give the expectation, F gives the verdict.</li></ol>
+<div class="box focus"><span class="bt">Interaction in one sentence</span><p>The gain from one factor is different at different levels of the other. With two levels: interaction = gain at high B − gain at low B. Equal gains (parallel lines in an interaction plot) mean no interaction.</p></div>
+<p class="ans-final">If the noise were large, the weakest effects (here AB, then B) would stop being significant first. Report that as "not enough evidence", never "no interaction".</p>
+</sec>
 <sec id="practice" t="Practice" kind="practice">
 <div class="q"><span class="qn">Q1</span><span class="tag">df</span><p>a = 3, b = 2, n = 4. Give all df.</p>
 <details><summary>Answer</summary><div class="ans"><p>A 2, B 1, AB 2, error 3 × 2 × 3 = 18, total 23. Check: 2 + 1 + 2 + 18 = 23.</p></div></details></div>

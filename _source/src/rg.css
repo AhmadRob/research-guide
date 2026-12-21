@@ -129,3 +129,15 @@ button.done-pill[aria-pressed=true]{border-color:var(--ok);color:var(--ok);backg
 .dock.r a:hover{color:var(--ink);border-left-color:var(--red)}
 @media(prefers-reduced-motion:reduce){.dock,.edge-hint{transition:none!important}}
 @media print{.dock,.edge-hint,.rs-h{display:none!important}}
+
+/* ---------- quick revision: the essentials only (rules, key boxes, tables, figures, first line of each section) ---------- */
+body.quick .blk.k-practice,body.quick .blk > details,body.quick .box.ctx{display:none!important}
+body.quick .blk > p:not(:first-of-type):not(.ans-final){display:none}
+body.quick .blk > .tbl-wrap + p:not(.ans-final){display:none}
+@media print{body.quick .blk.k-practice,body.quick .blk > p,body.quick .box.ctx{display:block!important}}
+body.quick .lab,body.quick figcaption,body.quick #why-it-matters,body.quick .box.why2,body.quick .blk > ul:not(.why):not(.key){display:none!important}
+body.quick .blk.k-check{display:none!important}
+body.quick .box.paper{display:none!important}
+body.quick .blk > p:not(.ans-final){display:none}
+body.quick .blk > p:first-of-type:not(.ans-final):only-of-type{display:block}
+@media print{body.quick .box.paper{display:block!important}body.quick .blk > p{display:block!important;-webkit-line-clamp:unset}}

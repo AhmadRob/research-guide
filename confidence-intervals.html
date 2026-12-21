@@ -87,7 +87,7 @@
 <section class="blk reveal" id="common-mistakes"><div class="sh"><span class="mono">10</span><h2>Common mistakes</h2></div>
 <div class="mist"><div><p><b>“95% chance μ is in my interval.”</b> The 95% is about the method over many repetitions.</p></div><div><p><b>Using z with n = 8.</b> Small n and normal data → t with n − 1 df.</p></div><div><p><b>Thinking a narrow CI means correct.</b> It means precise; a systematic error can still bias it.</p></div><div><p><b>Halving the width by doubling n.</b> You need four times n.</p></div></div>
 </section>
-<section class="blk reveal" id="practice"><div class="sh"><span class="mono">11</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
+<section class="blk reveal k-practice" id="practice"><div class="sh"><span class="mono">11</span><h2>Practice</h2><span class="toolbar" style="margin:0 0 0 auto"><button class="chip" type="button" data-open-all="1">Show all answers</button><button class="chip" type="button" data-open-all="0">Hide all</button></span></div>
 <div class="q"><span class="qn">Q1</span><span class="tag">compute</span><p>n = 36 runs, x̄ = 120 ms, s = 18 ms. Give the 95% CI.</p>
 <details><summary>Answer</summary><div class="ans"><p>n ≥ 30 → z = 1.96. Half-width = 1.96 × 18/6 = 5.88. CI = (114.1, 125.9) ms.</p></div></details></div>
 <div class="q"><span class="qn">Q2</span><span class="tag">reason</span><p>Your 95% CI is (10, 14). Without new data, what is the 90% CI like? The 99%?</p>
@@ -95,7 +95,7 @@
 <div class="q"><span class="qn">Q3</span><span class="tag">reason</span><p>A reviewer wants your CI one third as wide. How many more runs?</p>
 <details><summary>Answer</summary><div class="ans"><p>Width ∝ 1/√n, so n must grow 3² = 9 times (all else equal).</p></div></details></div>
 </section>
-<section class="blk reveal" id="check-yourself"><div class="sh"><span class="mono">12</span><h2>Check yourself</h2><span class="score"></span></div>
+<section class="blk reveal k-check" id="check-yourself"><div class="sh"><span class="mono">12</span><h2>Check yourself</h2><span class="score"></span></div>
 <div class="quiz" data-quiz='[{"q":"Going from 90% to 99% confidence makes the interval…","o":["narrower","wider","unchanged"],"a":1,"w":"Higher confidence needs more standard errors."},{"q":"For n = 12 normal measurements, use…","o":["z","t with 11 df","t with 12 df"],"a":1,"w":"n − 1 degrees of freedom."},{"q":"Four times as many measurements makes the width…","o":["one quarter","one half","the same"],"a":1,"w":"1/√4 = 1/2."},{"q":"A 95% CI for A − B is (0.2, 1.4). At α = 0.05 the difference is…","o":["significant","not significant","impossible to tell"],"a":0,"w":"0 is outside the interval."}]'></div>
 </section>
 <section class="blk reveal deep" id="sources"><div class="sh"><span class="mono">13</span><h2>Sources</h2></div>
