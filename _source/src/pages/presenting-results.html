@@ -14,6 +14,9 @@
 </sec>
 <sec id="guidelines" t="Guidelines for good charts">
 <ol class="steps"><li><b>Minimum effort from the reader</b>: label curves directly instead of using a legend box.</li><li><b>Maximize information</b>: words instead of symbols; clearly labelled axes with units.</li><li><b>Minimize ink</b>: drop grid lines and decoration that carry no information.</li><li><b>Use accepted practice</b>: origin at (0, 0); the independent variable (cause) on the x-axis; linear, increasing scales with equal divisions.</li><li><b>Avoid ambiguity</b>: show axes, scale divisions and the origin; identify every curve and bar. Checklists are available.</li></ol>
+<p>Every guideline has the same purpose: the reader should get the message <b>at a glance</b>, without decoding anything.</p>
+<fig k="chart_labels" cap="Guidelines 1–2. Left: the reader must decode λ, R, S₁ and look back and forth to a legend. Right: the axes say what and in which unit, and each line is named where it is."/>
+<fig k="chart_ink" cap="Guideline 3. A dense grid adds ink but no information and pushes the data into the background. Axes with tick marks are enough; if exact values matter, use a few light lines at round values."/>
 </sec>
 <sec id="mistakes" t="Common mistakes">
 <div class="tbl-wrap"><table><thead><tr><th>Mistake</th><th>Fix</th></tr></thead><tbody>
@@ -24,21 +27,29 @@
 <tr><td>Improper scale ranges chosen automatically by software</td><td>Set ranges yourself</td></tr>
 <tr><td>A line chart for categories (MIPS by CPU type)</td><td>A column chart: a line suggests values between the categories</td></tr>
 </tbody></table></div>
+<fig k="chart_two_y" cap="Many y variables. Left: time, throughput and utilisation each need their own axis, so the reader keeps checking which line uses which scale, and scales can be stretched to make lines cross. Right: one y variable with one unit; several alternatives on it are fine."/>
+<fig k="chart_line_vs_column" cap="Line vs column. CPU type is qualitative: there is nothing between Intel and AMD, so joining them with a line is wrong. Columns keep categories separate. Lines are for continuous x (load, time, size)."/>
+<div class="box focus"><span class="bt">Choose the chart from the variable type</span><p>Qualitative x (ordered or not) → columns or bars. Continuous x → a line. Showing uncertainty → mean with a CI bar; showing the spread of the data → a box plot.</p></div>
 </sec>
 <sec id="games" t="Pictorial games (how charts mislead)">
 <h3>1 · Non-zero origins</h3>
 <fig k="nonzero_origin" cap="The same two curves. With the axis starting at 2,600 the gap looks dramatic; from 0 it is about 0.1%."/>
 <p>The <b>three-quarter-high rule</b>: the height of the highest point should be at least three quarters of the horizontal offset of the rightmost point (height/width ≥ ¾), with the origin shown.</p>
+<fig k="chart_scale_range" cap="The opposite mistake. Left: the axis runs to twice the data and the chart is flat, so a real change looks like nothing. Right: origin at 0, the top just above the data, and a tall shape: the change looks as big as it is."/>
 <h3>2 · Double-whammy graphs</h3>
 <p>Plotting two related metrics (throughput and response time against users) where knowing one gives the other: it doubles the apparent goodness or badness of the result.</p>
+<fig k="chart_double_whammy" cap="An overloaded system serves fewer requests and makes each wait longer: one fact. Two crossing lines read as two separate problems. Show one metric, or say that they are linked."/>
 <h3>3 · Random quantities without confidence intervals</h3>
 <fig k="chart_ci" cap="Without intervals, MINE looks better everywhere. With them, the bands overlap: the difference may be noise."/>
 <h3>4 · Pictograms scaled by height</h3>
 <fig k="pictogram" cap="Doubling both height and width draws four times the area for a value only twice as large."/>
 <h3>5 · Inappropriate histogram cells</h3>
 <p>The same response times with cells of width 2 show a shape; with width 6 they show two bars. Choose the cell size honestly (see <a href="distributions.html#histograms">histograms</a>).</p>
+<fig k="chart_hist_cells" cap="The same 29 response times. Wide cells hide the peak at 4–6 and the long tail; narrow cells show them. Too narrow makes the chart bumpy; a common rule is at least five values per cell."/>
 <h3>6 · Broken scales in column charts</h3>
 <p>Cutting the y-axis (0 then 9–12) makes systems with response times between 9 and 12 look wildly different: the same effect as a non-zero origin.</p>
+<fig k="chart_broken_scale" cap="The same six systems. With the axis broken at about 9, B (12) looks four times C (9). From 0, every system is within about 30% of the others. The rule applies to horizontal bar charts too."/>
+<p class="ans-final">Every pictorial game makes the picture disagree with the numbers. The test: would a reader who only looked at the shapes reach the same conclusion as one who read the values?</p>
 </sec>
 <sec id="special" t="Special charts">
 <h3>Gantt charts</h3>

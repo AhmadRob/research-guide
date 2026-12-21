@@ -5,6 +5,7 @@
 <sec id="idea" t="The idea">
 <ol class="steps"><li>A special case of m-factor experiments: restrict each factor to two values (high/low, on/off).</li><li>Find the factors with the <b>largest impact</b>.</li><li>Run a full factorial design with only those factors.</li></ol>
 <p>Number of experiments: n·2<sup>m</sup>. Every effect has df = 1; error has df = 2<sup>m</sup>(n − 1). The price: you only learn about two levels, so you lose information about what happens in between.</p>
+<fig k="contrast_boxes" cap="The contrast trick in one picture, with the four sums 20, 12, 8, 4. Each effect is one row of + and − boxes: add the + boxes, subtract the − boxes. The AB row equals the gain from A at high B minus the gain at low B."/>
 </sec>
 <sec id="contrasts" t="Sums of squares from contrasts (m = 2)">
 <p>Write y<sub>AB</sub> for the sum of the n measurements with A high and B high, y<sub>Ab</sub> for A high, B low, and so on (capital = high).</p>

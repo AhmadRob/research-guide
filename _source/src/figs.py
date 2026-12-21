@@ -554,4 +554,155 @@ def confound_table():
     s += _t(x0, y + 18, "so the design cannot tell them apart. That is confounding, written ABC = D.", "ft", "start", col=ACC, b=True)
     return s + "</svg>"
 
+def _pair(a, b): return '<div class="figs2">' + a + b + '</div>'
+def _ttl(p, t, good):
+    mark = "✓" if good else "✗"; col = OK if good else ACC
+    p.add(f'<text x="{p.W/2:.0f}" y="16" text-anchor="middle" class="fl"><tspan style="fill:{col}">{mark}</tspan> {t}</text>')
+
+def chart_labels():
+    def mini(good):
+        p = P(310, 220, 0, 10, 0, 10, pad=(44, 14, 28, 40))
+        p.curve(lambda x: 1 + 0.08 * x * x, 0, 10, col=ACC, w=2.2).curve(lambda x: 0.8 + 0.45 * x, 0, 10, col=BLUE, w=2.2, dash="" if good else "5 4")
+        p.axes(xt=[0, 5, 10], yt=[0, 5, 10], xl="arrival rate (jobs/s)" if good else "λ", yl="response time (s)" if good else "R")
+        if good:
+            p.text(9.6, 9.1, "System A", anchor="end", col=ACC, dy=-4).text(9.6, 5.3, "System B", anchor="end", col=BLUE, dy=14)
+        else:
+            p.add(f'<rect x="58" y="38" width="64" height="38" rx="4" fill="var(--card)" stroke="{HAIR}"/>'
+                  f'<line x1="64" y1="50" x2="80" y2="50" stroke="{ACC}" stroke-width="2"/><text x="86" y="54" class="ft">S₁</text>'
+                  f'<line x1="64" y1="66" x2="80" y2="66" stroke="{BLUE}" stroke-width="2" stroke-dasharray="5 4"/><text x="86" y="70" class="ft">S₂</text>')
+        _ttl(p, "names and units, labels on the lines" if good else "symbols, legend box", good)
+        return p.svg("labelled chart" if good else "chart with symbols and a legend")
+    return _pair(mini(False), mini(True))
+
+def chart_ink():
+    def mini(good):
+        p = P(310, 220, 0, 6, 0, 10, pad=(38, 14, 28, 40))
+        if not good:
+            for gx in range(0, 61):
+                x = p.X(gx / 10); p.add(f'<line x1="{x:.1f}" y1="{p.t}" x2="{x:.1f}" y2="{p.Y(0):.1f}" stroke="{HAIR}" stroke-width="0.6"/>')
+            for gy in range(0, 21):
+                y = p.Y(gy / 2); p.add(f'<line x1="{p.l}" y1="{y:.1f}" x2="{p.W - p.r}" y2="{y:.1f}" stroke="{HAIR}" stroke-width="0.6"/>')
+        p.pts([(1, 2.1), (2, 3.6), (3, 5.2), (4, 6.1), (5, 7.9)], col=ACC)
+        p.axes(xt=[1, 2, 3, 4, 5], yt=[0, 5, 10])
+        _ttl(p, "axes and ticks are enough" if good else "dense grid hides the data", good)
+        return p.svg("clean chart" if good else "chart with a dense grid")
+    return _pair(mini(False), mini(True))
+
+def chart_line_vs_column():
+    cats = ["Intel", "AMD", "ARM"]; vals = [7.5, 5.2, 8.6]
+    def mini(good):
+        p = P(310, 220, 0, 3, 0, 10, pad=(38, 14, 28, 40))
+        if good:
+            for i, v in enumerate(vals): p.rect(i + 0.25, 0, i + 0.75, v, "var(--red-soft)", stroke=ACC, rx=3)
+        else:
+            p.curve(lambda x: vals[0] + (vals[1] - vals[0]) * (x - 0.5) if x < 1.5 else vals[1] + (vals[2] - vals[1]) * (x - 1.5), 0.5, 2.5, col=ACC, w=2.2, n=2)
+            p.pts([(i + 0.5, v) for i, v in enumerate(vals)], col=ACC)
+            p.text(1.0, 3.2, "halfway Intel–AMD?", col=MID)
+        for i, c in enumerate(cats): p.add(f'<text x="{p.X(i + 0.5):.1f}" y="{p.Y(0) + 18:.1f}" text-anchor="middle" class="ft">{c}</text>')
+        p.axes(yt=[0, 5, 10])
+        _ttl(p, "columns for categories" if good else "a line implies values in between", good)
+        return p.svg("column chart of three CPUs" if good else "line chart joining three CPUs")
+    return _pair(mini(False), mini(True))
+
+def chart_scale_range():
+    def mini(y1, good, title):
+        p = P(310, 220 if good else 150, 0, 10, 0, y1, pad=(44, 14, 28, 26))
+        p.curve(lambda x: 2600 + 0.1 * x * x, 0, 10, col=ACC, w=2.2).curve(lambda x: 2600 + 0.08 * x * x, 0, 10, col=MID, dash="6 5")
+        p.axes(yt=[0, y1], yfmt=lambda v: f"{v:g}")
+        _ttl(p, title, good)
+        return p.svg(title)
+    return _pair(mini(5200, False, "axis to 5200, flat shape: hides the change"), mini(2700, True, "0 to just above the data, tall (¾ rule)"))
+
+def chart_hist_cells():
+    counts = [2, 4, 11, 6, 3, 3]
+    def mini(wide):
+        p = P(310, 220, 0, 12, 0, 18, pad=(38, 14, 28, 40))
+        bins = [(0, 6, sum(counts[:3])), (6, 12, sum(counts[3:]))] if wide else [(2 * i, 2 * i + 2, c) for i, c in enumerate(counts)]
+        for a, b, c in bins: p.rect(a + 0.08, 0, b - 0.08, c, "var(--red-soft)", stroke=ACC, rx=2)
+        p.axes(xt=[0, 2, 4, 6, 8, 10, 12] if not wide else [0, 6, 12], yt=[0, 9, 18], xl="response time")
+        _ttl(p, "cells of 6: the shape is gone" if wide else "cells of 2: peak and tail visible", not wide)
+        return p.svg("histogram with wide cells" if wide else "histogram with narrow cells")
+    return _pair(mini(True), mini(False))
+
+def chart_broken_scale():
+    sys_ = "ABCDEF"; vals = [10, 12, 9, 11, 10, 9]
+    def mini(broken):
+        y0 = 8.6 if broken else 0
+        p = P(310, 220, 0, 6, y0, 12.5, pad=(38, 14, 28, 40))
+        for i, v in enumerate(vals): p.rect(i + 0.18, y0, i + 0.82, v, "var(--red-soft)", stroke=ACC, rx=2)
+        for i, c in enumerate(sys_): p.add(f'<text x="{p.X(i + 0.5):.1f}" y="{p.Y(y0) + 18:.1f}" text-anchor="middle" class="ft">{c}</text>')
+        p.axes(yt=[9, 10, 11, 12] if broken else [0, 4, 8, 12])
+        if broken:
+            yb = p.Y(y0) - 6; p.add(f'<path d="M{p.l - 8},{yb + 4} l8,-6 l8,6" fill="none" stroke="{MID}"/>')
+        _ttl(p, "broken axis: B looks 4× C" if broken else "axis from 0: all within 30%", not broken)
+        return p.svg("column chart with a broken scale" if broken else "column chart from zero")
+    return _pair(mini(True), mini(False))
+
+def chart_double_whammy():
+    def mini(good):
+        p = P(310, 220, 0, 10, 0, 10, pad=(38, 14, 28, 40))
+        p.curve(lambda x: 0.6 + 0.008 * x ** 3, 0, 10, col=ACC, w=2.2).text(9.7, 8.6, "response time", anchor="end", col=ACC, dy=-4)
+        if not good:
+            p.curve(lambda x: 9 - 0.75 * x, 0, 10, col=BLUE, w=2.2, dash="5 4").text(0.4, 8.6, "throughput", anchor="start", col=BLUE, dy=-6)
+        p.axes(xt=[0, 5, 10], xl="number of users")
+        _ttl(p, "one metric, one axis" if good else "two linked metrics: one problem shown twice", good)
+        return p.svg("single metric" if good else "double-whammy chart")
+    return _pair(mini(False), mini(True))
+
+def chart_two_y():
+    def mini(good):
+        p = P(310, 220, 0, 10, 0, 10, pad=(38, 34, 28, 40))
+        if good:
+            for b, c, lab in ((2.0, ACC, "System A"), (3.2, BLUE, "System B"), (4.6, AMB, "System C")):
+                p.curve(lambda x, b=b: b + 0.45 * x, 0, 10, col=c, w=2.2).text(9.7, b + 4.5, lab, anchor="end", col=c, dy=-6)
+            p.axes(xt=[0, 5, 10], yt=[0, 5, 10], xl="load", yl="time (s)")
+        else:
+            p.curve(lambda x: 1 + 0.8 * x, 0, 10, col=ACC, w=2.2).curve(lambda x: 9 - 0.5 * x, 0, 10, col=BLUE, w=2.2, dash="5 4").curve(lambda x: 3 + 0.3 * x, 0, 10, col=AMB, w=2.2, dash="2 3")
+            p.axes(xt=[0, 5, 10], yt=[0, 5, 10], yfmt=lambda v: f"{v}s", xl="load")
+            for v, t in ((0, "0"), (5, "250"), (10, "500")):
+                p.add(f'<text x="{p.W - p.r + 6}" y="{p.Y(v) + 4:.1f}" class="ft" style="fill:{BLUE}">{t}</text>')
+            p.add(f'<line x1="{p.W - p.r}" y1="{p.t}" x2="{p.W - p.r}" y2="{p.Y(0):.1f}" stroke="{BLUE}"/>')
+        _ttl(p, "one y variable, same unit" if good else "three y variables, which axis is which?", good)
+        return p.svg("one variable per chart" if good else "three y variables on one chart")
+    return _pair(mini(False), mini(True))
+
+def contrast_boxes():
+    W, H = 680, 250
+    s = f'<svg viewBox="0 0 {W} {H}" class="gsvg" role="img" aria-label="Contrasts as plus and minus boxes: A, B and AB from four sums">'
+    sums = [("both high", 20), ("A high, B low", 12), ("A low, B high", 8), ("both low", 4)]
+    signs = {"A": "++--", "B": "+-+-", "AB": "+--+"}
+    x0, cw, y0, rh = 104, 108, 48, 40
+    for j, (lab, v) in enumerate(sums):
+        s += _t(x0 + j * cw + cw / 2, 18, lab, "ft") + _t(x0 + j * cw + cw / 2, 34, f"sum = {v}", "ft", col=INK, b=True)
+    for i, (eff, sg) in enumerate(signs.items()):
+        y = y0 + i * rh
+        s += _t(52, y + rh / 2, eff, "fl")
+        pos = sum(v for (l, v), c in zip(sums, sg) if c == "+"); neg = sum(v for (l, v), c in zip(sums, sg) if c == "-")
+        for j, c in enumerate(sg):
+            col = ACC if c == "+" else BLUE
+            s += _box(x0 + j * cw + 6, y + 5, cw - 12, rh - 10, _tint(col, 16), col, 8, 1.2) + _t(x0 + j * cw + cw / 2, y + rh / 2, c, "fl", col=col)
+        s += _t(x0 + 4 * cw + 14, y + rh / 2, f"{pos} − {neg} = {pos - neg}", "ft", "start", col=INK, b=True)
+    s += _t(W / 2, H - 24, "add the + boxes, subtract the − boxes; AB is + where A and B are the same", "ft")
+    s += _t(W / 2, H - 8, "AB = gain from A when B is high (20 − 8 = 12) − gain when B is low (12 − 4 = 8) = 4", "ft", col=ACC)
+    return s + "</svg>"
+
+def effect_vs_noise():
+    rows = [("A = 1", [(0.25, 0.28), (0.21, 0.19), (0.15, 0.11)]), ("A = 4", [(1.50, 1.61), (1.45, 1.32), (0.70, 0.68)])]
+    p = P(640, 250, 0, 3, 0, 1.8, pad=(70, 175, 26, 40))
+    cols = [ACC, BLUE]
+    for k, (lab, cells) in enumerate(rows):
+        for j, (a, b) in enumerate(cells):
+            x = j + 0.5 + (k - 0.5) * 0.16
+            p.line(x, a, x, b, col=cols[k], w=6).pts([(x, a), (x, b)], col=cols[k], r=3.2)
+        p.curve(lambda t, c=cells: (lambda i: ((c[min(i,2)][0]+c[min(i,2)][1])/2) + (((c[min(i+1,2)][0]+c[min(i+1,2)][1])/2) - ((c[min(i,2)][0]+c[min(i,2)][1])/2)) * (t - 0.5 - i))(int(min(max(t - 0.5, 0), 1.999))), 0.5, 2.5, col=cols[k], w=1.4, dash="4 4", n=40)
+        p.add(f'<text x="{p.X(2.62):.1f}" y="{p.Y((cells[2][0]+cells[2][1])/2) + 4:.1f}" class="fl" style="fill:{cols[k]}">{lab}</text>')
+    for j, m in enumerate(["32 MB", "64 MB", "128 MB"]):
+        p.add(f'<text x="{p.X(j + 0.5):.1f}" y="{p.Y(0) + 18:.1f}" text-anchor="middle" class="ft">{m}</text>')
+    p.axes(yt=[0, 0.5, 1, 1.5], yfmt=lambda v: f"{v:g} s", xl="memory")
+    tx = 482
+    p.add(f'<text x="{tx}" y="60" class="fl">thick bar</text><text x="{tx}" y="78" class="ft">= run 1 vs run 2</text><text x="{tx}" y="94" class="ft">(noise, ≈ 0.05 s)</text>')
+    p.add(f'<text x="{tx}" y="132" class="fl">dashed slope</text><text x="{tx}" y="150" class="ft">= effect of memory</text><text x="{tx}" y="166" class="ft">A = 1: −0.13 s</text><text x="{tx}" y="182" class="ft" style="fill:{BLUE}">A = 4: −0.87 s</text>')
+    p.add(f'<text x="{tx}" y="214" class="ft" style="fill:{ACC}">effects ≫ noise: real</text>')
+    return p.svg("Run-to-run noise compared with the effect of memory at two levels of multiprogramming")
+
 FIGS = {k: v for k, v in globals().items() if callable(v) and k not in ("P", "npdf", "tpdf", "ci_case_plot") and not k.startswith("_")}
