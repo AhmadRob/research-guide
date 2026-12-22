@@ -1,0 +1,110 @@
+<div class="hero"><div class="crumb"><span class="mono">Reference</span></div><h1>Cheat sheet</h1>
+<p class="lede">The whole course on one page: what to use when, the numbers worth knowing, and the steps of each method. The <a href="formulas.html">formula sheet</a> has every formula with its logic; the <a href="book.html">full book</a> has every topic in one place.</p>
+<div class="toolbar no-print" style="margin-top:12px"><button class="chip" type="button" onclick="window.print()">Print or save as PDF</button></div></div>
+
+<sec id="plan" t="Planning a study">
+<div class="cs">
+<div><h3>The proposal, in order</h3><ol><li>Problem, and why it matters</li><li>Literature review: what has been done</li><li>Gaps</li><li>Research questions</li><li>Hypotheses as H₀ / H₁</li><li>Solution approach and experiment design</li><li>Limitations, scope, threats to validity</li></ol><p>A problem statement is the big issue; research questions are the specific, measurable questions about it.</p></div>
+<div><h3>GQM goal template</h3><p><b>Analyze</b> object · <b>for the purpose of</b> evaluation, comparison… · <b>with respect to</b> quality focus · <b>from the viewpoint of</b> user, developer… · <b>in the context of</b> setting. Then goal → questions → one metric per question, so every metric has a reason.</p></div>
+<div><h3>Hypotheses</h3><p>H₀: no difference (the default). H₁: the claim you need evidence for. One-sided (&lt; or &gt;) when theory predicts a direction; two-sided (≠) otherwise. You reject H₀ or fail to reject it; you never prove H₀.</p></div>
+<div><h3>Variables</h3><p><b>Independent</b>: what you manipulate (factor, with levels). <b>Dependent</b>: what you measure. <b>Controlled</b>: held fixed. <b>Counterbalanced</b>: order spread across groups. <b>Confound</b>: a second variable that changes with the independent one.</p></div>
+<div><h3>Within vs between subjects</h3><p><b>Within</b>: each person gets every condition; fewer people, individual differences cancel; risk of learning and order effects → counterbalance. <b>Between</b>: one condition per person; no carry-over, but more people needed.</p></div>
+<div><h3>Before the main study</h3><p>Run a pilot (procedure, timing, task equivalence), a manipulation check (did users notice the change?), an attention check, and a power or sample-size calculation. Fix exclusion rules before collecting data.</p></div>
+</div>
+</sec>
+
+<sec id="validity" t="Threats to validity">
+<div class="tbl-wrap"><table><thead><tr><th>Type</th><th>Question it asks</th><th>Typical threats</th><th>Typical mitigations</th></tr></thead><tbody>
+<tr><td><b>Internal</b></td><td>Is the effect caused by the independent variable?</td><td>Learning and order effects, confounds, history, selection, dropout</td><td>Counterbalancing, randomization, control group, same system except one change</td></tr>
+<tr><td><b>Construct</b></td><td>Did you measure and manipulate what you claim?</td><td>Weak manipulation, unvalidated instruments, mono-operation bias, expectations</td><td>Manipulation check, validated scales, Cronbach's α ≥ 0.70, several measures</td></tr>
+<tr><td><b>External</b></td><td>Does it generalize to other people, systems, settings?</td><td>Convenience sample, one task, one platform, artificial setting</td><td>Varied samples and tasks, replication, report the scope honestly</td></tr>
+<tr><td><b>Statistical conclusion</b></td><td>Are the statistics right and reliable?</td><td>Small n (low power), violated assumptions, many tests, censored data</td><td>Power analysis, effect sizes with CIs, robust tests, Holm correction</td></tr>
+</tbody></table></div>
+<p>Memory aid: internal = is the cause right; construct = is the measure right; external = does it apply elsewhere; statistical = is the math right. All methods are flawed, so combine methods (triangulate).</p>
+</sec>
+
+<sec id="describe" t="Describing data">
+<div class="cs">
+<div><h3>Which mean?</h3><div class="tbl-wrap"><table><tbody>
+<tr><td>Times (sum has meaning)</td><td><b>Arithmetic</b></td></tr>
+<tr><td>Rates (work per second)</td><td><b>Harmonic</b> = total work ÷ total time</td></tr>
+<tr><td>Effects that multiply in a chain</td><td><b>Geometric</b></td></tr>
+<tr><td>Some items matter more</td><td><b>Weighted</b>, weights sum to 1</td></tr>
+<tr><td>Outliers or skew</td><td><b>Median</b></td></tr>
+<tr><td>Categories</td><td><b>Mode</b></td></tr>
+</tbody></table></div><p>Geometric gives consistent but possibly wrong rankings of systems. Normalize after averaging, never before: mean of raw times, then divide by the reference.</p></div>
+<div><h3>Which spread?</h3><div class="tbl-wrap"><table><tbody>
+<tr><td>Bounded data</td><td>Range</td></tr>
+<tr><td>Unbounded, one hump, symmetric</td><td>s or COV = s / x̄</td></tr>
+<tr><td>Anything else (skew, outliers)</td><td>Percentiles or SIQR = (Q3 − Q1)/2</td></tr>
+</tbody></table></div><p>s is in the data's units (variance is units²). COV has no units; meaningless if the mean is ≤ 0. Mean absolute deviation is less hit by outliers than s.</p></div>
+<div><h3>Shape</h3><p>Skewness (third moment): 0 symmetric, + long right tail (mean &gt; median), − long left tail. Midhinge (Q1 + Q3)/2 vs median: the midhinge moves toward the longer tail. A box plot shows min, Q1, median, Q3, max. Exponential data is always right-skewed.</p></div>
+<div><h3>Quartiles by hand</h3><p>Sort first. Excel: position 1 + p(n − 1), interpolate. Or the median of each half. Q2 is the median. Moments: 1st mean, 2nd variance, 3rd skewness.</p></div>
+</div>
+</sec>
+
+<sec id="distributions" t="Finding the distribution">
+<div class="cs">
+<div><h3>Histogram</h3><p>Equal cells over the range; y = count ÷ n. Cells: k = 1 + log₂ n (Sturges). Any cell with fewer than 5 values → wider cells. Cell size can change the shape you see.</p></div>
+<div><h3>Quantiles</h3><p>Sort; the i-th value sits at p = (i − 0.5)/n, the middle of its slice. Quantile plot: p on x, data on y. Steep = values far apart, flat = crowded.</p></div>
+<div><h3>Q–Q plot</h3><p>x = quantiles of another set or a theory (F⁻¹(p)), y = your sorted data. <b>Straight = same shape</b> (slope and intercept do not matter). Normal Q–Q: both ends run away = long tails; both ends flatten = short tails; one end runs away = skew.</p></div>
+<div><h3>Inverse CDFs</h3><p>Exponential: x = −a · ln(1 − p). Normal N(0, 1): x ≈ 4.91[p<sup>0.14</sup> − (1 − p)<sup>0.14</sup>], or tables; for N(μ, σ) use μ + σx. Formal tests: chi-square (bins) and Kolmogorov–Smirnov (largest gap between CDFs).</p></div>
+</div>
+</sec>
+
+<sec id="uncertainty" t="Errors, CIs and sample size">
+<div class="cs">
+<div><h3>Two families of error</h3><p><b>Systematic</b> (a mistake, constant bias) → accuracy; fix the setup, repeating does not help. <b>Random</b> (noise) → precision; repeat and use statistics. Resolution is the tool's smallest step. Decision errors: <b>Type I</b> α (false alarm), <b>Type II</b> β (miss). Lower α → higher β; only more n lowers both.</p></div>
+<div><h3>Which CI?</h3><div class="tbl-wrap"><table><tbody>
+<tr><td>n ≥ 30, or σ known</td><td>x̄ ± z · s/√n</td></tr>
+<tr><td>n &lt; 30, σ unknown, normal data</td><td>x̄ ± t[1 − α/2; n − 1] · s/√n</td></tr>
+<tr><td>Proportion (yes/no)</td><td>p ± z √(p(1 − p)/n), needs np ≥ 10 and n(1 − p) ≥ 10</td></tr>
+<tr><td>Non-normal data</td><td>Average random groups of ≥ 4, CI on the averages (CLT)</td></tr>
+</tbody></table></div></div>
+<div><h3>Numbers worth knowing</h3><p>z: 1.645 (90% two-sided, or 95% one-sided), 1.96 (95%), 2.576 (99%). t has fatter tails than z, so t &gt; z with few runs (t[0.975; 8] = 2.306); past about 30 df, t ≈ z.</p></div>
+<div><h3>Sample size</h3><p>n = (z · s / (e · x̄))², from a pilot's x̄ and s. You choose confidence and e; n follows. n ∝ s² (spread × 2 → n × 4, × 3 → n × 9). Width ∝ 1/√n: halving the width costs 4 × the runs.</p></div>
+</div>
+</sec>
+
+<sec id="testing" t="Testing a hypothesis">
+<div class="cs">
+<div><h3>The recipe</h3><ol><li>State H₀ and H₁; choose α</li><li>Pick the test (z or t, paired or not, parametric or ranks)</li><li>Compute the statistic, e.g. z = (x̄ − μ₀)/(σ/√n)</li><li>Compare with the cut-off, or p with α</li><li>Conclude in words, with an effect size and CI</li></ol></div>
+<div><h3>Cut-offs at α = 0.05</h3><p>Two-sided (≠): reject if |z| &gt; 1.96. One-sided: z &lt; −1.645 or z &gt; 1.645. Two-sided p = 2 × the one-tail area. Reject H₀ if p &lt; α.</p></div>
+<div><h3>CI and test agree</h3><p>Same margin, two views. Reject when μ₀ is outside the CI ⇔ x̄ is outside μ₀ ± margin. Wider margin → harder to reject. “95% confidence” describes the method, not the chance that H₀ is true.</p></div>
+<div><h3>Wording</h3><p>“At the 5% level, the difference is significant.” Or: “We fail to reject H₀; there is not enough evidence of a difference.” Never “H₀ is true”. Report effect sizes (e.g. dz: 0.2 small, 0.5 medium, 0.8 large).</p></div>
+</div>
+</sec>
+
+<sec id="compare" t="Comparing systems">
+<div class="cs">
+<div><h3>Visual CI test</h3><p>No overlap → different. Overlap and one mean inside the other's CI → no difference. Overlap but neither mean inside → run a t-test.</p></div>
+<div><h3>Which test?</h3><div class="tbl-wrap"><table><tbody>
+<tr><td>Same inputs on both (paired)</td><td>CI on the differences d; 0 inside → no difference</td></tr>
+<tr><td>Separate runs, large samples</td><td>z on x̄A − x̄B, s = √(sA²/nA + sB²/nB)</td></tr>
+<tr><td>Small, normal, variances within 4×</td><td>Pooled t, df n₁ + n₂ − 2</td></tr>
+<tr><td>Variances differ more</td><td>Smith–Satterthwaite</td></tr>
+<tr><td>Not normal, or censored</td><td>Wilcoxon (ranks)</td></tr>
+<tr><td>Paired yes/no outcome</td><td>McNemar</td></tr>
+<tr><td>Three or more alternatives</td><td>One-factor ANOVA, then contrasts</td></tr>
+</tbody></table></div></div>
+<div><h3>Rank-sum by counting</h3><p>Rank all values together. Splits = C(nA + nB, nA), all equal under H₀. p = (splits at least as extreme as yours, both ends if two-sided) ÷ total. Too few runs can make significance impossible (3 vs 3: p ≥ 0.10).</p></div>
+</div>
+</sec>
+
+<sec id="doe" t="Designing experiments and ANOVA">
+<div class="cs">
+<div><h3>Counting a design</h3><p>Full factorial = product of the levels. Pairwise elements = Σ over factor pairs of vᵢ × vⱼ. Minimum pairwise tests ≥ the product of the two largest level counts. ±1 orthogonal tables: 2ᵏ rows hold 2ᵏ − 1 factors.</p></div>
+<div><h3>One-factor ANOVA</h3><p>SST = SSA + SSE; df kn − 1 = (k − 1) + k(n − 1). F = MSA/MSE vs the F table. SSA/SST is the share explained, but F decides significance. Then contrasts: weights sum to 0; CI excludes 0 → that difference is real.</p></div>
+<div><h3>Two factors and more</h3><p>SST = SSA + SSB + SSAB + SSE. Interactions need replication (n = 1 → no SSE). m factors give 2ᵐ − 1 effects. 2ᵏ designs: effect from the sign table; % variation = each SS ÷ SST.</p></div>
+<div><h3>Fractional 2ᵏ⁻ᵖ</h3><p>Fewer runs, at the cost of confounding. Generator I = ABCD; multiply by it to find aliases (squares vanish). Resolution = shortest word: III mains aliased with 2-way; IV mains clean; V 2-ways clean.</p></div>
+</div>
+</sec>
+
+<sec id="present" t="Presenting and reviewing">
+<div class="cs">
+<div><h3>Good charts</h3><p>Label axes with units; minimum ink; one unit per y-axis; lines only for continuous x, columns for categories; scale near ¾ of the range; ≥ 5 values per histogram cell; start at 0 or mark a broken axis. Test: would someone who only looked at the shapes reach the same conclusion?</p></div>
+<div><h3>Box plot vs CI bars</h3><p>Box plot shows the spread of the data. CI bars show how sure you are about the mean. Use CI bars to compare systems.</p></div>
+<div><h3>Literature reviews</h3><p>Critical, not a list: build an argument, show controversies and gaps. SLR: question → protocol → search strings in several databases → inclusion/exclusion → quality → extraction → synthesis → report, with a PRISMA flow. Faster reviews trade reproducibility for speed.</p></div>
+<div><h3>Referencing</h3><p>Cite whenever you quote, summarize or paraphrase. Exact words need quotation marks and the source. Self-plagiarism is reusing your own published work without citing it. Declare any AI assistance.</p></div>
+</div>
+</sec>

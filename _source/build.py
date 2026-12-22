@@ -25,7 +25,7 @@ esc = lambda s: html.escape(s, quote=True)
 built = lambda slug: os.path.exists(os.path.join(SRC, "pages", slug + ".html"))
 
 LINKS = [("index.html", "Home"), ("midterm.html", "Midterm, solved"), ("which-method.html", "Which method?"), ("example-paper.html", "A paper, step by step"),
-         ("formulas.html", "Formula sheet"), ("glossary.html", "Glossary"), ("practice.html", "Practice"), ("flashcards.html", "Flashcards")]
+         ("formulas.html", "Formula sheet"), ("cheat-sheet.html", "Cheat sheet"), ("book.html", "Full book"), ("glossary.html", "Glossary"), ("practice.html", "Practice"), ("flashcards.html", "Flashcards")]
 
 def sidebar(cur):
     h = ['<nav class="side" id="side" aria-label="All topics"><div class="side-links">']
@@ -203,7 +203,32 @@ def gen_flashcards():
             f'<p class="lede">{len(GLOSS)} cards, one per glossary term, grouped by part. Mark the ones you know; the rest come back. Your progress stays in this browser.</p></div>'
             '<section class="blk"><div data-widget="flashcards"></div><p class="mono">Tap the card or press Space to flip. Arrow keys move between cards.</p></section>')
 
-GEN = {"glossary": gen_glossary, "practice": gen_practice, "flashcards": gen_flashcards}
+def gen_book():
+    toc = ['<nav class="bk-toc" aria-label="Contents">']
+    parts = []
+    for i, p in enumerate(PARTS):
+        toc.append(f'<h3><span class="mono">Part {i+1}</span> {esc(p["title"])}</h3><ol>')
+        parts.append(f'<div class="bk-part" id="part-{i+1}"><span class="mono">Part {i+1}</span><h2>{esc(p["title"])}</h2><p>{esc(p["blurb"])}</p></div>')
+        for t in (BY[x["slug"]] for x in p["topics"]):
+            meta, body = load(t["slug"])
+            body = sections(expand(body, set()), [])
+            sl = t["slug"]
+            body = re.sub(r'id="([^"]+)"', lambda m: f'id="{sl}-{m.group(1)}"', body)
+            body = re.sub(r'href="#([^"]+)"', lambda m: f'href="#{sl}-{m.group(1)}"', body)
+            toc.append(f'<li><a href="#bk-{sl}">{esc(t["title"])}</a></li>')
+            parts.append(f'<article class="bk-topic" id="bk-{sl}"><div class="bk-head"><span class="mono">Part {i+1} · {esc(p["title"])}</span>'
+                         f'<h2 class="bk-title">{esc(t["title"])}</h2><p class="lede">{meta.get("lede","")}</p>'
+                         f'<a class="mono no-print" href="{sl}.html">Open as its own page →</a></div>{body}</article>')
+        toc.append('</ol>')
+    toc.append('</nav>')
+    hero = ('<div class="hero"><div class="crumb"><span class="mono">Reference</span></div><h1>The full book</h1>'
+            f'<p class="lede">All {len(TOPICS)} topics of the course in one place, in reading order: every explanation, chart, worked example and practice question. '
+            'Use it to read straight through, to search with Ctrl+F, or to print or save as a PDF. Interactive tools are left out of the printed copy.</p>'
+            '<div class="toolbar no-print" style="margin-top:12px"><button class="chip" type="button" onclick="window.print()">Print or save as PDF</button>'
+            '<a class="chip" href="cheat-sheet.html">Cheat sheet</a><a class="chip" href="formulas.html">Formula sheet</a></div></div>')
+    return hero + "".join(toc) + "".join(parts)
+
+GEN = {"glossary": gen_glossary, "practice": gen_practice, "flashcards": gen_flashcards, "book": gen_book}
 
 def stats():
     labs = sum(len(re.findall(r'<lab w=', load(t["slug"])[1])) for t in TOPICS)

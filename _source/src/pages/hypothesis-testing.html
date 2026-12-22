@@ -36,6 +36,22 @@
 <ol class="steps"><li>State H₀ and H₁.</li><li>Choose α.</li><li>Choose n. For a given α, larger n means smaller β.</li><li>Choose the test statistic (Z or t).</li><li>Find the critical values.</li><li>Collect data; compute x̄ and the statistic.</li><li>If the statistic is in the non-rejection region, H₀ cannot be rejected; otherwise reject H₀.</li></ol>
 <p>Steps 1–5 happen <b>before</b> you collect data. The <a href="p-values.html">p-value version</a> skips step 5 and compares p with α at the end.</p>
 </sec>
+<sec id="one-margin" t="One margin, two views: CI and regions">
+<p>A confidence interval and a two-sided test are the <b>same decision seen from two sides</b>. Both use the same margin, cut-off × s/√n.</p>
+<div class="tbl-wrap"><table><thead><tr><th>View</th><th>Centred on</th><th>Range</th><th>Reject H₀ when</th></tr></thead><tbody>
+<tr><td>Confidence interval</td><td>your x̄</td><td>x̄ ± margin</td><td>μ₀ is <b>outside</b> the CI</td></tr>
+<tr><td>Keep region</td><td>the H₀ value μ₀</td><td>μ₀ ± margin</td><td>x̄ lands <b>outside</b> it, in a reject region</td></tr>
+</tbody></table></div>
+<p>The keep region and the two reject regions touch at the cut-offs, with no gap. Both views always agree, because the distance between x̄ and μ₀ is the same whichever way you measure it.</p>
+<fig k="regions_margin" cap="Same data, two margins. A wider margin (fewer runs, larger s, or higher confidence) widens the CI and the keep region together, so the same x̄ no longer counts as significant."/>
+<div class="tbl-wrap"><table><thead><tr><th>The margin gets</th><th>Because of</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Wider</td><td>fewer runs, larger s, higher confidence (99%: 2.576), or t instead of z (fatter tails)</td><td>Less precise; harder to reject H₀</td></tr>
+<tr><td>Narrower from more runs or smaller s</td><td>more data</td><td>More power: real differences are caught more often</td></tr>
+<tr><td>Narrower from lower confidence</td><td>a smaller cut-off (90%: 1.645)</td><td>Rejects more often, but the Type I risk α goes up</td></tr>
+</tbody></table></div>
+<div class="box"><span class="bt">What “95% confidence” means</span><p>It describes the <b>method</b>: if you repeated the experiment many times, 95% of the intervals built this way would contain the true mean. It is not “95% sure that H₀ is true”. In the test, α = 5% is the false-alarm risk: if H₀ is true, you still reject it 5% of the time.</p></div>
+<div class="box"><span class="bt">How to word the conclusion</span><p>Reject: “At the 5% level, the mean differs significantly from μ₀.” Not rejected: “We fail to reject H₀; there is not enough evidence of a difference.” Never write “H₀ is true” or “the hypotheses were rejected”: a non-rejection is not proof.</p></div>
+</sec>
 <sec id="common-mistakes" t="Common mistakes">
 <div class="mist"><div><p><b>“Lowering α makes the test better.”</b> It trades false alarms for missed effects.</p></div><div><p><b>Confusing β with α.</b> α is about a true H₀; β about a false one.</p></div><div><p><b>“Not rejected, so H₀ is true.”</b> Maybe the test had low power.</p></div></div>
 </sec>

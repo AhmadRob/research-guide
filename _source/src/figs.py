@@ -705,4 +705,28 @@ def effect_vs_noise():
     p.add(f'<text x="{tx}" y="214" class="ft" style="fill:{ACC}">effects ≫ noise: real</text>')
     return p.svg("Run-to-run noise compared with the effect of memory at two levels of multiprogramming")
 
+def regions_margin():
+    W, H = 680, 330
+    X = lambda v: 60 + (v - 9) * 80
+    s = f'<svg viewBox="0 0 {W} {H}" class="gsvg" role="img" aria-label="Keep and reject regions around mu0 and the CI around x-bar, for a narrow and a wide margin">'
+    rows = [(1.15, "narrow (± 1.15): x̄ in a reject region, μ₀ outside the CI → reject", ACC),
+            (2.0, "wide (± 2.0): x̄ in the keep region, μ₀ inside the CI → don't reject", BLUE)]
+    for r, (m, cap, col) in enumerate(rows):
+        y = 40 + r * 158
+        lo, hi = 12 - m, 12 + m
+        s += _box(X(9), y, X(lo) - X(9), 30, _tint(ACC, 18), "none", 4, 0)
+        s += _box(X(lo), y, X(hi) - X(lo), 30, _tint(OK, 20), "none", 0, 0)
+        s += _box(X(hi), y, X(16) - X(hi), 30, _tint(ACC, 18), "none", 4, 0)
+        s += _t((X(9) + X(lo)) / 2, y + 15, "reject", "ft") + _t(X(12), y + 15, "keep H0", "ft") + _t((X(hi) + X(16)) / 2, y + 15, "reject", "ft")
+        s += _t(X(lo), y + 42, f"{lo:g}", "ft") + _t(X(hi), y + 42, f"{hi:g}", "ft")
+        s += f'<line x1="{X(12):.1f}" y1="{y + 30}" x2="{X(12):.1f}" y2="{y + 80}" stroke="{INK}" stroke-width="1.2" stroke-dasharray="4 4"/>'
+        cy = y + 66; a, b = 13.5 - m, min(13.5 + m, 16)
+        s += f'<line x1="{X(a):.1f}" y1="{cy}" x2="{X(b):.1f}" y2="{cy}" stroke="{col}" stroke-width="4" stroke-linecap="round"/>'
+        s += f'<circle cx="{X(13.5):.1f}" cy="{cy}" r="6" fill="{col}"/>'
+        s += _t(X(a) - 8, cy, "CI", "ft", "end", col=col, b=True)
+        s += _t(X(13.5), cy + 18, "x̄ = 13.5", "ft", col=col)
+        s += _t(X(12), y - 12, "μ₀ = 12 (keep region = μ₀ ± margin)", "ft")
+        s += _t(W / 2, y + 110, cap, "ft", col=INK)
+    return s + "</svg>"
+
 FIGS = {k: v for k, v in globals().items() if callable(v) and k not in ("P", "npdf", "tpdf", "ci_case_plot") and not k.startswith("_")}
